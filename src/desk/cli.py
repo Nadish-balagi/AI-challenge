@@ -1,0 +1,290 @@
+
+import argparse
+import json
+import logging
+import os
+import sys
+import time
+
+import boto3
+
+from dotenv import load_dotenv
+from botocore.config import Config
+from botocore.exceptions import (
+    ClientError,
+    BotoCoreError,
+    ConnectTimeoutError,
+    ReadTimeoutError,
+    ConnectionClosedError,
+    EndpointConnectionError,
+)
+
+load_dotenv()
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(levelname)s: %(message)s"
+)
+
+MAX_ATTEMPTS = 3
+BASE_DELAY = 1
+
+SYSTEM_PROMPT = """
+You are Desk, a helpful AI assistant.
+Answer questions clearly and accurately.
+
+"""
+
+
+def calculate_cost(input_tokens, output_tokens):
+
+    input_price = os.getenv("ANTHROPIC_INPUT_PRICE_PER_MILLION")
+    output_price = os.getenv("ANTHROPIC_OUTPUT_PRICE_PER_MILLION")
+
+    if not input_price or not output_price:
+        return None
+
+    try:
+        input_price = float(input_price)
+        output_price = float(output_price)
+
+        if input_price < 0 or output_price < 0:
+            return None
+
+    except ValueError:
+        return None
+
+    input_cost = (input_tokens / 1_000_000) * input_price
+    output_cost = (output_tokens / 1_000_000) * output_price
+
+    return input_cost + output_cost
+
+
+def print_usage(response, latency):
+
+    usage = response.get("usage", {})
+
+    input_tokens = usage.get("input_tokens", 0)
+    output_tokens = usage.get("output_tokens", 0)
+
+    cost = calculate_cost(input_tokens, output_tokens)
+
+    print("\n" + "-" * 40)
+    print("Usage Information")
+    print("-" * 40)
+
+    print(f"Input Tokens  : {input_tokens}")
+    print(f"Output Tokens : {output_tokens}")
+    print(f"Latency       : {latency:.2f} seconds")
+
+    if cost is not None:
+        print(f"Estimated Cost: ${cost:.8f}")
+    else:
+        print("Estimated Cost: Not configured")
+
+    print("-" * 40)
+
+
+def ask_model(question, model, temperature=None):
+
+    region = os.getenv("AWS_DEFAULT_REGION", "us-east-1")
+
+    try:
+        client = boto3.client(
+            "bedrock-runtime",
+            region_name=region,
+            config=Config(
+                connect_timeout=10,
+                read_timeout=60,
+                # This function owns retries; avoid nested SDK retries.
+                retries={"total_max_attempts": 1},
+            ),
+        )
+    except BotoCoreError as error:
+        logging.error("AWS client setup failed: %s", error)
+        return False
+
+    start_time = time.perf_counter()
+
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+
+        try:
+
+            request_body = {
+                "anthropic_version": "bedrock-2023-05-31",
+                "max_tokens": 1024,
+                "system": SYSTEM_PROMPT,
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": question
+                    }
+                ]
+            }
+
+            if temperature is not None:
+                request_body["temperature"] = temperature
+
+            logging.info(
+                "Calling Bedrock model %s in %s (attempt %d/%d); "
+                "waiting for response...",
+                model, region, attempt, MAX_ATTEMPTS,
+            )
+
+            response = client.invoke_model(
+                modelId=model,
+                contentType="application/json",
+                accept="application/json",
+                body=json.dumps(request_body)
+            )
+
+            result = json.loads(response["body"].read())
+
+            latency = time.perf_counter() - start_time
+
+            answer = "".join(
+                block["text"]
+                for block in result.get("content", [])
+                if block.get("type") == "text"
+            )
+
+            print("\nMr.N:")
+            print(answer)
+
+            print_usage(result, latency)
+
+            return True
+
+        except (
+            ConnectTimeoutError,
+            ReadTimeoutError,
+            ConnectionClosedError,
+            EndpointConnectionError,
+        ) as error:
+
+            logging.warning(
+                "Attempt %d/%d failed: %s",
+                attempt,
+                MAX_ATTEMPTS,
+                error
+            )
+
+        except ClientError as error:
+
+            error_code = error.response["Error"]["Code"]
+
+            retryable_errors = (
+                "ThrottlingException",
+                "TooManyRequestsException",
+                "ModelNotReadyException",
+                "ServiceUnavailableException",
+                "InternalServerException"
+            )
+
+            if error_code not in retryable_errors:
+                logging.error(
+                    "Bedrock error [%s]: %s",
+                    error_code,
+                    error.response["Error"].get("Message")
+                )
+                return False
+
+            logging.warning(
+                "Attempt %d/%d failed: %s",
+                attempt,
+                MAX_ATTEMPTS,
+                error
+            )
+
+        except BotoCoreError as error:
+
+            logging.error("AWS connection error: %s", error)
+            return False
+
+        except Exception as error:
+
+            logging.error("Unexpected error: %s", error)
+            return False
+
+        if attempt == MAX_ATTEMPTS:
+
+            print(
+                "\nError: Request failed after "
+                f"{MAX_ATTEMPTS} attempts."
+            )
+
+            return False
+
+        wait_time = BASE_DELAY * (2 ** (attempt - 1))
+
+        logging.info(
+            "Retrying in %d seconds...",
+            wait_time
+        )
+
+        time.sleep(wait_time)
+
+    return False
+
+
+def main():
+
+    parser = argparse.ArgumentParser(
+        description="Desk - A simple AI assistant"
+    )
+
+    subparsers = parser.add_subparsers(
+        dest="command",
+        required=True
+    )
+
+    ask_parser = subparsers.add_parser(
+        "ask",
+        help="Ask Desk a question"
+    )
+
+    ask_parser.add_argument(
+        "question",
+        help="Your question for Desk"
+    )
+
+    ask_parser.add_argument(
+        "--model",
+        default=os.getenv("ANTHROPIC_MODEL"),
+        help="Model to use"
+    )
+
+    ask_parser.add_argument(
+        "--temperature",
+        type=float,
+        default=None,
+        help="Temperature for models that support it (omitted by default)"
+    )
+
+    args = parser.parse_args()
+
+    if not args.model:
+        parser.error(
+            "Model is missing. Set ANTHROPIC_MODEL "
+            "or pass --model."
+        )
+
+    if args.temperature is not None and not 0 <= args.temperature <= 1:
+        parser.error(
+            "Temperature must be between 0 and 1."
+        )
+
+    if args.command == "ask":
+
+        success = ask_model(
+            args.question,
+            args.model,
+            args.temperature
+        )
+
+        if not success:
+            sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
