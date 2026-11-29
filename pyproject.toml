@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desk-ai"
+version = "0.1.0"
+description = "A simple CLI application for interacting with an LLM"
+requires-python = ">=3.11"
+dependencies = [
+    "boto3",
+    "openai",
+    "python-dotenv"
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+desk = "desk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
