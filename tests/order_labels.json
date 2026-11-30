@@ -1,0 +1,76 @@
+{
+  "email_001.eml": {
+    "customer": "Riverbend Energy", "intent": "other", "additional_intents": [],
+    "line_items": [{"sku": "MS-PIP-0363", "description": null, "quantity": 12, "unit": "each"}],
+    "requested_date": null, "urgency": "normal"
+  },
+  "email_002.eml": {
+    "customer": "Evergreen Packaging", "intent": "status", "additional_intents": [],
+    "line_items": [], "requested_date": null, "urgency": "urgent"
+  },
+  "email_003.eml": {
+    "customer": "Pioneer Process", "intent": "order", "additional_intents": [],
+    "line_items": [
+      {"sku": "MS-TOO-0279", "description": null, "quantity": 3, "unit": "each"},
+      {"sku": "MS-VAL-0210", "description": null, "quantity": 2, "unit": "each"}
+    ], "requested_date": null, "urgency": "normal"
+  },
+  "email_004.eml": {
+    "customer": "Delta Infrastructure", "intent": "return", "additional_intents": ["status", "other"],
+    "line_items": [{"sku": "MS-FAS-0347", "description": null, "quantity": 2, "unit": "each"}],
+    "requested_date": null, "urgency": "normal"
+  },
+  "email_005.eml": {
+    "customer": "Bluewater Utilities", "intent": "complaint", "additional_intents": [],
+    "line_items": [{"sku": null, "description": "Stainless Steel Circuit Breaker 2 in", "quantity": 1, "unit": "each"}],
+    "requested_date": null, "urgency": "normal"
+  },
+  "email_006.eml": {
+    "customer": "Orion Facilities", "intent": "status", "additional_intents": ["other"],
+    "line_items": [{"sku": null, "description": "stainless steel globe valve 3 in for the washdown line, maybe 1 inch", "quantity": 8, "unit": "each"}],
+    "requested_date": null, "urgency": "normal"
+  },
+  "email_007.eml": {
+    "customer": "Granite Works", "intent": "complaint", "additional_intents": [],
+    "line_items": [], "requested_date": null, "urgency": "normal"
+  },
+  "email_008.eml": {
+    "customer": "Sterling Components", "intent": "complaint", "additional_intents": [],
+    "line_items": [{"sku": "MS-CHE-0348", "description": null, "quantity": null, "unit": null}],
+    "requested_date": null, "urgency": "normal"
+  },
+  "email_009.eml": {
+    "customer": "Delta Infrastructure", "intent": "other", "additional_intents": [],
+    "line_items": [{"sku": "MS-PUM-0381", "description": null, "quantity": 60, "unit": "each"}],
+    "requested_date": null, "urgency": "normal"
+  },
+  "email_010.eml": {
+    "customer": "Cedar Chemicals", "intent": "order", "additional_intents": [],
+    "line_items": [{"sku": "MS-PUM-0361", "description": null, "quantity": 4, "unit": "each"}],
+    "requested_date": null, "urgency": "urgent"
+  },
+  "email_011.eml": {
+    "customer": "Beacon Waterworks", "intent": "other", "additional_intents": [],
+    "line_items": [{"sku": "MS-SAF-0356", "description": null, "quantity": 12, "unit": "each"}],
+    "requested_date": null, "urgency": "normal"
+  },
+  "email_012.eml": {
+    "customer": "Redwood Automation", "intent": "status", "additional_intents": ["other"],
+    "line_items": [], "requested_date": null, "urgency": "urgent"
+  },
+  "email_013.eml": {
+    "customer": "Pioneer Process", "intent": "status", "additional_intents": ["other"],
+    "line_items": [{"sku": null, "description": "brass lock nut 3/4 in for the washdown line, maybe 1 inch", "quantity": 8, "unit": "each"}],
+    "requested_date": null, "urgency": "normal"
+  },
+  "email_014.eml": {
+    "customer": "Cedar Chemicals", "intent": "return", "additional_intents": [],
+    "line_items": [{"sku": "MS-SEN-0294", "description": null, "quantity": 2, "unit": "each"}],
+    "requested_date": null, "urgency": "normal"
+  },
+  "email_015.eml": {
+    "customer": "Summit Fabrication", "intent": "complaint", "additional_intents": [],
+    "line_items": [{"sku": null, "description": "PVC Coolant 3 in", "quantity": 1, "unit": "each"}],
+    "requested_date": null, "urgency": "normal"
+  }
+}

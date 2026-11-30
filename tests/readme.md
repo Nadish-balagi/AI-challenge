@@ -1,5 +1,8 @@
 # Challenge 1 – Desk: One Call
 
+Historical Challenge 1 results. See [current instructions](../README.md) and
+[challenge notes](../NOTES.md) for the latest behavior and Challenge 3 commands.
+
 ## What I built
 
 For the first challenge, I built a simple command-line AI assistant called **Desk** using Python and Amazon Bedrock with Claude Sonnet 5.5.

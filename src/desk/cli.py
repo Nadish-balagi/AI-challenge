@@ -5,6 +5,7 @@ import logging
 import os
 import sys
 import time
+from pathlib import Path
 
 import boto3
 
@@ -257,6 +258,18 @@ def main():
         help="Start an interactive conversation"
     )
 
+    project = Path(__file__).resolve().parents[2]
+    seed = project.parent / "meridian_supply_seed_data"
+    extract_parser = subparsers.add_parser("extract", help="Extract schema-validated requests from email files")
+    extract_parser.add_argument("--emails-dir", type=Path, default=seed / "emails")
+    extract_parser.add_argument("--catalog", type=Path, default=seed / "catalog.csv")
+    extract_parser.add_argument("--output", type=Path, default=project / "src/results/ch03/results.jsonl")
+    extract_parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
+    accuracy_parser = subparsers.add_parser("accuracy", help="Score saved extraction results without model calls")
+    accuracy_parser.add_argument("--results", type=Path, default=project / "src/results/ch03/results.jsonl")
+    accuracy_parser.add_argument("--labels", type=Path, default=project / "tests/order_labels.json")
+    accuracy_parser.add_argument("--catalog", type=Path, default=seed / "catalog.csv")
+
     for command_parser in (ask_parser, chat_parser):
 
         command_parser.add_argument(
@@ -273,6 +286,23 @@ def main():
         )
 
     args = parser.parse_args()
+
+    if args.command in ("extract", "accuracy"):
+        if __package__:
+            from .structured import run_batch, accuracy_report
+        else:
+            from structured import run_batch, accuracy_report
+        try:
+            if args.command == "extract":
+                if not args.model:
+                    parser.error("Model is missing. Set ANTHROPIC_MODEL or pass --model.")
+                run_batch(args.emails_dir, args.catalog, args.output, args.model)
+            else:
+                accuracy_report(args.results, args.labels, args.catalog)
+        except (OSError, ValueError, BotoCoreError, ClientError) as error:
+            logging.error("%s", error)
+            sys.exit(1)
+        return
 
     if not args.model:
         parser.error(

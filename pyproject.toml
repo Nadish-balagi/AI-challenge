@@ -10,7 +10,8 @@ requires-python = ">=3.11"
 dependencies = [
     "boto3",
     "openai",
-    "python-dotenv"
+    "python-dotenv",
+    "pydantic>=2,<3"
 ]
 
 [project.optional-dependencies]
