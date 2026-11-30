@@ -19,6 +19,11 @@ from botocore.exceptions import (
     EndpointConnectionError,
 )
 
+if __package__:
+    from .conversation import start_chat
+else:
+    from conversation import start_chat
+
 load_dotenv()
 
 logging.basicConfig(
@@ -32,7 +37,7 @@ BASE_DELAY = 1
 SYSTEM_PROMPT = """
 You are Desk, a helpful AI assistant.
 Answer questions clearly and accurately.
-
+If you don't know something, say so.
 """
 
 
@@ -96,7 +101,6 @@ def ask_model(question, model, temperature=None):
             config=Config(
                 connect_timeout=10,
                 read_timeout=60,
-                # This function owns retries; avoid nested SDK retries.
                 retries={"total_max_attempts": 1},
             ),
         )
@@ -248,18 +252,25 @@ def main():
         help="Your question for Desk"
     )
 
-    ask_parser.add_argument(
-        "--model",
-        default=os.getenv("ANTHROPIC_MODEL"),
-        help="Model to use"
+    chat_parser = subparsers.add_parser(
+        "chat",
+        help="Start an interactive conversation"
     )
 
-    ask_parser.add_argument(
-        "--temperature",
-        type=float,
-        default=None,
-        help="Temperature for models that support it (omitted by default)"
-    )
+    for command_parser in (ask_parser, chat_parser):
+
+        command_parser.add_argument(
+            "--model",
+            default=os.getenv("ANTHROPIC_MODEL"),
+            help="Model to use"
+        )
+
+        command_parser.add_argument(
+            "--temperature",
+            type=float,
+            default=None,
+            help="Temperature for models that support it (omitted by default)"
+        )
 
     args = parser.parse_args()
 
@@ -284,6 +295,13 @@ def main():
 
         if not success:
             sys.exit(1)
+
+    elif args.command == "chat":
+
+        start_chat(
+            args.model,
+            args.temperature
+        )
 
 
 if __name__ == "__main__":

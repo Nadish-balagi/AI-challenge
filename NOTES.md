@@ -1,52 +1,90 @@
-# Challenge 1 - Desk: One Call
+﻿# Desk - Challenge Notes
 
-## What I built
+Built with Python, Boto3, Amazon Bedrock, and Claude Sonnet 5.5.
 
-A Python CLI that sends one question to Claude through Amazon Bedrock using
-`boto3`, then prints the answer, token usage, latency, and an estimated cost when
-prices are configured. Each invocation is independent; there is no conversation
-memory.
+## Challenge 1 - One Call
 
-Run from `src/desk`:
+I built `ask` to send one question and show the answer, token usage, latency,
+and estimated cost when prices are configured.
 
 ```powershell
 py cli.py ask "Explain AWS IAM in simple terms"
 ```
 
-## Break it results
+**What happened**
 
-The live observations below come from the terminal output shared during debugging
-and the existing record in `tests/notes.md`. Mocked checks were run locally without
-calling AWS.
+- The IAM question worked: 75 input tokens, 804 output tokens, 7.28 seconds,
+  and an estimated cost of $0.00819 at the configured prices.
+- Separate `ask` calls did not remember my name. Each call starts fresh.
+- When asked about an unknown Meridian return policy, Desk said it did not know.
+  That was one successful check, not a guarantee against invented answers.
+- The model rejected `temperature`, so it is now omitted unless explicitly supplied.
+- Added progress logs and timeouts because requests previously waited silently.
+- Mocked checks confirmed three connection attempts, immediate failure for access
+  denied, clean handling of missing credentials, and rejection of invalid temperatures.
+  Live outage and throttling recovery are still untested.
 
-| Check | Result | Fix or learning |
-| --- | --- | --- |
-| Normal question: explain AWS IAM | Existing notes report a successful answer: 75 input tokens, 804 output tokens, 7.28 seconds, estimated cost $0.00819. | Usage and cost reporting worked in that recorded run; cost depends on configured prices. |
-| Ask "My name is Ravi", then "What is my name?" in another invocation | Existing notes report that the second invocation did not remember Ravi. | Expected: each request sends only the current question. Memory would require storing and resending history. |
-| Ask for Meridian's return window for opened items | Existing notes report that the model admitted it did not know the policy. | One observed refusal to invent a policy; this does not establish that all answers are factual. |
-| Request appears to stop after `Found credentials in environment variables` | Observed in shared terminal output. That message alone did not identify the cause or confirm successful authentication. | Added per-attempt request logs, a 10-second connection timeout, and a 60-second read timeout. Disabled SDK retries so the CLI controls its three attempts. These are socket timeouts, not an overall request deadline. |
-| Send `temperature` to `global.anthropic.claude-sonnet-5-5` | Live request failed with `ValidationException`: temperature is deprecated for this model. | Omit temperature by default. Include it only when `--temperature` is explicitly supplied for a model that supports it. Explicitly supplying it to the rejecting model can still fail. |
-| Simulate an unreachable endpoint | Mocked check passed: three attempts, waits of 1 and 2 seconds, then failure. | Retry count is bounded and endpoint connection errors are handled. |
-| Simulate `AccessDeniedException` | Mocked check passed: one attempt, no retry. | Non-retryable service errors fail immediately. |
-| Simulate missing credentials during client creation | Mocked check passed: a logged setup error and a failure result. | Client setup errors are handled without an uncaught traceback. |
-| Inspect outgoing temperature values | Mocked checks passed: omitted by default; explicit `0` and `0.7` preserved. | A zero value must not be mistaken for an omitted value. |
-| Pass invalid temperatures: `-0.1`, `1.1`, `nan` | Mocked checks passed: argument parsing exits with code 2 before creating an AWS client. | Validate explicit values before sending a request. |
+**Learning:** Finding credentials does not mean a request succeeded. Clear logs
+and model-compatible parameters made failures easier to understand.
 
-## Verification limits and follow-up
+## Challenge 2 - Conversation and Memory
 
-- Mocked checks also verified answer rendering and the SDK timeout/retry configuration.
-- A successful live request after the temperature fix has not been verified in this session.
-- Live timeout, throttling, and retry recovery behavior remains unverified.
-- The hallucination observation was recorded with an earlier system prompt that
-  explicitly discouraged inventing facts. The current prompt only asks for clear,
-  accurate answers; repeat that check against the current version.
-- In PowerShell, run the command above without a trailing backslash. A backslash
-  is not PowerShell's line-continuation character.
+I added streaming chat, conversation history, session save/load, and a sliding window.
 
-## What I learned
+```powershell
+py cli.py chat
+```
 
-Finding credentials, reaching the service, and receiving a valid model response
-are separate steps. Progress logs make those steps easier to distinguish. Model
-parameters also vary by model, so optional generation controls should not be sent
-implicitly. Simulated failures help verify error handling without depending on a
-live outage or making paid model requests.
+**Save, reset, and load**
+
+I told Desk my name was Nadish and used `/save test`. After `/reset`, it did not
+know my name. After `/load test`, it answered: "Your name is Nadish, as you told
+me earlier." Saving and restoring the conversation worked.
+
+**Break it: extract order lines from five emails**
+
+`/emails` reads `email_001.eml` through `email_005.eml` directly from the seed
+folder and asks for JSON with `customer_name`, `order_id`, `product`, `quantity`,
+and `order_date`.
+
+| Check | Result across three live runs |
+| --- | --- |
+| Valid JSON using `json.loads()` | Passed all three |
+| Same five fields and correct types | Passed all three |
+| Products and quantities | MS-TOO-0279: 3; MS-VAL-0210: 2 |
+| Order ID | MS-10464 |
+| Missing order dates | Both null in every run |
+| Non-order emails excluded | Yes; only email 003 placed an order |
+| Customer name consistent | No: "Pioneer Process" vs "Pioneer Process Purchasing" |
+
+My later manual `/emails` run also returned the correct two lines, and the Python
+validator parsed them successfully. Email dates were not treated as order dates.
+Missing order IDs and varied date formats were not covered by these five files.
+
+**Learning:** Valid JSON can still contain differences in extracted values.
+When testing in Python, the complete JSON array belongs inside a string;
+`json.loads()` then converts JSON `null` to Python `None`.
+
+Local evidence: `results/order_emails_20261130_235538_327875/`
+(generated files are not committed).
+
+**Break it: 40-turn memory test - parked for Challenge 9**
+
+On December 1, I tested 40 exchanges through `cli.py chat`, then asked a recall
+question on turn 41. The history limit stayed at **4,000 estimated tokens**;
+the response limit stayed at **1,024 tokens**.
+
+- Turn 2: I said the secret project name was **Copper Finch**.
+- After turn 21: history reached 4,178 estimated tokens. Trimming removed the first
+  three exchanges, including the secret, leaving an estimate of 3,845 tokens.
+- After turn 40: 17 exchanges remained in the window.
+- Turn 41: Desk could not recall the name. It incorrectly claimed I had never
+  provided it and described a later question as "turn 2".
+
+**Learning:** Once old messages leave the window, Desk loses that context. It
+should acknowledge missing history rather than claim something never happened.
+The trim point depends on message length; 21 turns is not a fixed capacity.
+Keep this result for Challenge 9. No memory behavior was changed.
+
+Local evidence: `results/memory_20261201/terminal.txt` and `transcript.json`
+in the same folder (generated files are not committed).
