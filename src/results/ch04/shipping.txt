@@ -1,0 +1,63 @@
+Command: desk ask How long do domestic stock orders take to dispatch? --debug
+
+
+[policies/04_domestic_shipping.md#1] cosine similarity=0.6306
+# Domestic Shipping
+
+**Effective date:** 2026-03-01
+**Document ID:** POL-04
+
+Stock orders usually dispatch in 2–4 business days. Transit times are estimates. Tracking is supplied after carrier acceptance.
+
+For exceptions, escalate to Customer Operations.
+
+
+[policies/02_returns_2026.md#1] cosine similarity=0.4448
+# Returns Policy — Updated
+
+**Effective date:** 2026-07-01
+**Document ID:** POL-02
+
+This policy **supersedes the 2025 Returns Policy** for orders placed on or after the effective date. Unused, non-hazardous stock items may be returned within **14 calendar days** of delivery with authorization. A 15% restocking fee applies. Custom items are nonreturnable.
+
+For exceptions, escalate to Customer Operations.
+
+
+[policies/01_returns_2025.md#1] cosine similarity=0.4438
+# Returns Policy
+
+**Effective date:** 2025-01-01
+**Document ID:** POL-01
+
+Unused, non-hazardous stock items may be returned within **30 calendar days** of delivery with authorization. A 10% restocking fee applies. Custom items are nonreturnable.
+
+For exceptions, escalate to Customer Operations.
+
+
+[policies/09_order_changes.md#1] cosine similarity=0.4145
+# Order Changes and Cancellations
+
+**Effective date:** 2026-06-01
+**Document ID:** POL-09
+
+Customers may request changes before picking starts. After dispatch, returns policy applies. Cancellation of special-order items requires supplier consent.
+
+For exceptions, escalate to Customer Operations.
+
+
+Mr.N:
+Stock orders usually dispatch in 2–4 business days. [policies/04_domestic_shipping.md#1]
+
+Transit times are estimates, and tracking is supplied after carrier acceptance. [policies/04_domestic_shipping.md#1]
+
+----------------------------------------
+Usage Information
+----------------------------------------
+Input Tokens  : 858
+Output Tokens : 85
+Latency       : 2.12 seconds
+Estimated Cost: $0.00256600
+----------------------------------------
+
+INFO: Found credentials in environment variables.
+INFO: Calling Bedrock model global.anthropic.claude-sonnet-5-5 in us-east-1 (attempt 1/3); waiting for response...

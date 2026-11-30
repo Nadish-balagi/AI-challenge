@@ -1,0 +1,164 @@
+Command: desk chat --rag --debug
+Submitted input, in this order within one conversation:
+1. What volume discounts are available?
+2. what about for bulk?
+3. /exit
+
+
+Desk Chat started.
+Commands: /emails [folder], /reset, /save <name>, /load <name>, /exit
+
+You: 
+[policies/07_bulk_pricing.md#1] cosine similarity=0.6547
+# Bulk Pricing
+
+**Effective date:** 2026-05-01
+**Document ID:** POL-07
+
+Volume discounts apply only to eligible standard catalog products and are calculated per SKU, not across mixed SKUs. Discounts cannot be combined with negotiated contracts.
+
+| Quantity per SKU | Discount |
+|---:|---:|
+| 1–9 | 0% |
+| 10–24 | 5% |
+| 25–49 | 8% |
+| 50+ | 12% |
+
+For exceptions, escalate to Customer Operations.
+
+
+[emails/email_009.eml#1] cosine similarity=0.6156
+From: purchasing4@deltainfrastructure.example
+To: support@meridiansupply.example
+Date: 2026-11-19
+Subject: Bulk price inquiry — MS-10566
+
+Hello team,
+
+Can you price 60 units of MS-PUM-0381 and explain any volume discount?
+
+Thanks,
+Delta Infrastructure Purchasing
+
+
+[emails/email_029.eml#1] cosine similarity=0.5825
+From: purchasing4@beaconwaterworks.example
+To: support@meridiansupply.example
+Date: 2026-10-30
+Subject: Bulk price inquiry — MS-10906
+
+Hello team,
+
+Can you price 60 units of MS-SEN-0304 and explain any volume discount? Also, please check the status of MS-10906 and tell us whether the older 30-day return rule still applies.
+
+Thanks,
+Beacon Waterworks Purchasing
+
+
+[emails/email_019.eml#1] cosine similarity=0.5712
+From: purchasing4@ironcladindustries.example
+To: support@meridiansupply.example
+Date: 2026-11-09
+Subject: Bulk price inquiry — MS-10736
+
+Hello team,
+
+Can you price 60 units of MS-PIP-0353 and explain any volume discount? Also, please check the status of MS-10736 and tell us whether the older 30-day return rule still applies.
+
+Thanks,
+Ironclad Industries Purchasing
+
+
+Mr.N: Volume discounts apply only to eligible standard catalog products. [policies/07_bulk_pricing.md#1]
+Discounts are calculated per SKU, not across mixed SKUs. [policies/07_bulk_pricing.md#1]
+Discounts cannot be combined with negotiated contracts. [policies/07_bulk_pricing.md#1]
+Quantities of 1–9 per SKU receive 0%. [policies/07_bulk_pricing.md#1]
+Quantities of 10–24 per SKU receive 5%. [policies/07_bulk_pricing.md#1]
+Quantities of 25–49 per SKU receive 8%. [policies/07_bulk_pricing.md#1]
+Quantities of 50 or more per SKU receive 12%. [policies/07_bulk_pricing.md#1]
+This policy is effective 2026-05-01. [policies/07_bulk_pricing.md#1]
+For exceptions, escalate to Customer Operations. [policies/07_bulk_pricing.md#1]
+
+Input Tokens  : 979
+Output Tokens : 345
+Turn Total    : 1324
+Running Total : 1324
+Latency       : 3.46 seconds
+
+You: 
+[policies/07_bulk_pricing.md#1] cosine similarity=0.3399
+# Bulk Pricing
+
+**Effective date:** 2026-05-01
+**Document ID:** POL-07
+
+Volume discounts apply only to eligible standard catalog products and are calculated per SKU, not across mixed SKUs. Discounts cannot be combined with negotiated contracts.
+
+| Quantity per SKU | Discount |
+|---:|---:|
+| 1–9 | 0% |
+| 10–24 | 5% |
+| 25–49 | 8% |
+| 50+ | 12% |
+
+For exceptions, escalate to Customer Operations.
+
+
+[emails/email_009.eml#1] cosine similarity=0.2286
+From: purchasing4@deltainfrastructure.example
+To: support@meridiansupply.example
+Date: 2026-11-19
+Subject: Bulk price inquiry — MS-10566
+
+Hello team,
+
+Can you price 60 units of MS-PUM-0381 and explain any volume discount?
+
+Thanks,
+Delta Infrastructure Purchasing
+
+
+[emails/email_019.eml#1] cosine similarity=0.2172
+From: purchasing4@ironcladindustries.example
+To: support@meridiansupply.example
+Date: 2026-11-09
+Subject: Bulk price inquiry — MS-10736
+
+Hello team,
+
+Can you price 60 units of MS-PIP-0353 and explain any volume discount? Also, please check the status of MS-10736 and tell us whether the older 30-day return rule still applies.
+
+Thanks,
+Ironclad Industries Purchasing
+
+
+[policies/01_returns_2025.md#1] cosine similarity=0.1639
+# Returns Policy
+
+**Effective date:** 2025-01-01
+**Document ID:** POL-01
+
+Unused, non-hazardous stock items may be returned within **30 calendar days** of delivery with authorization. A 10% restocking fee applies. Custom items are nonreturnable.
+
+For exceptions, escalate to Customer Operations.
+
+
+Mr.N: Bulk pricing (POL-07) gives volume discounts only on eligible standard catalog products. [policies/07_bulk_pricing.md#1]
+Discounts are calculated per SKU, not across mixed SKUs. [policies/07_bulk_pricing.md#1]
+They cannot be combined with negotiated contracts. [policies/07_bulk_pricing.md#1]
+The tiers per SKU are 1–9 units at 0%, 10–24 at 5%, 25–49 at 8%, and 50 or more at 12%. [policies/07_bulk_pricing.md#1]
+The policy is effective 2026-05-01. [policies/07_bulk_pricing.md#1]
+Exceptions should be escalated to Customer Operations. [policies/07_bulk_pricing.md#1]
+Two customers have asked about pricing for 60 units of a single SKU (MS-PUM-0381 and MS-PIP-0353). [emails/email_009.eml#1] [emails/email_019.eml#1]
+Those emails are requests and do not set policy. [emails/email_009.eml#1] [emails/email_019.eml#1]
+Under the policy, 60 units of one SKU would fall in the 50+ tier at 12%, provided the item is an eligible standard catalog product and no negotiated contract applies. [policies/07_bulk_pricing.md#1]
+The documents do not say whether those two SKUs are eligible. [policies/07_bulk_pricing.md#1]
+
+Input Tokens  : 1297
+Output Tokens : 734
+Turn Total    : 2031
+Running Total : 3355
+Latency       : 5.26 seconds
+
+You: 
+INFO: Found credentials in environment variables.

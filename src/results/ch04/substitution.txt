@@ -1,0 +1,68 @@
+Command: desk ask Can I substitute a chemical component without written approval? --debug
+
+
+[policies/13_product_compatibility.md#1] cosine similarity=0.4882
+# Product Compatibility and Substitutions
+
+**Effective date:** 2026-10-01
+**Document ID:** POL-13
+
+Material, pressure rating, thread size and media compatibility must be confirmed before substitutions. Do not substitute a chemical or safety-critical component without written customer approval.
+
+For exceptions, escalate to Customer Operations.
+
+
+[policies/06_hazardous_goods.md#1] cosine similarity=0.3758
+# Hazardous Goods
+
+**Effective date:** 2026-04-01
+**Document ID:** POL-06
+
+Chemicals and pressurized products may require SDS review and approved carriers. Hazardous goods cannot be shipped by air without compliance approval and cannot be returned without written authorization.
+
+For exceptions, escalate to Customer Operations.
+
+
+[emails/email_014.eml#1] cosine similarity=0.3200
+From: purchasing4@cedarchemicals.example
+To: support@meridiansupply.example
+Date: 2026-11-14
+Subject: Return authorization — MS-10651
+
+Hello team,
+
+We want to return 2 units of MS-SEN-0294 from MS-10651. They are unopened. What is the process?
+
+Thanks,
+Cedar Chemicals Purchasing
+
+
+[policies/09_order_changes.md#1] cosine similarity=0.2870
+# Order Changes and Cancellations
+
+**Effective date:** 2026-06-01
+**Document ID:** POL-09
+
+Customers may request changes before picking starts. After dispatch, returns policy applies. Cancellation of special-order items requires supplier consent.
+
+For exceptions, escalate to Customer Operations.
+
+
+Mr.N:
+No. Chemical or safety-critical components must not be substituted without written customer approval. [policies/13_product_compatibility.md#1]
+
+Material, pressure rating, thread size and media compatibility must also be confirmed before any substitution. [policies/13_product_compatibility.md#1]
+
+For exceptions, escalate to Customer Operations. [policies/13_product_compatibility.md#1]
+
+----------------------------------------
+Usage Information
+----------------------------------------
+Input Tokens  : 843
+Output Tokens : 129
+Latency       : 2.71 seconds
+Estimated Cost: $0.00297600
+----------------------------------------
+
+INFO: Found credentials in environment variables.
+INFO: Calling Bedrock model global.anthropic.claude-sonnet-5-5 in us-east-1 (attempt 1/3); waiting for response...

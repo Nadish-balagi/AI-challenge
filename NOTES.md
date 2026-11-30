@@ -2,6 +2,80 @@
 
 Built with Python, Boto3, Amazon Bedrock, and Claude Sonnet 5.5.
 
+## Challenge 4 - Naive RAG
+
+Added one module, `rag.py`: fixed chunks of about 500 tokens with 50 overlap
+(2,000/200 characters), Chroma's local ONNX MiniLM embeddings, and persistent Chroma.
+It indexes both policy Markdown and email files from the seed folder.
+Stable IDs and hashes skip unchanged chunks; stale chunks are removed.
+
+`desk ask` retrieves four chunks and requests answers with `[path/to/file#chunk]`
+citations. Missing evidence should return `not in the documents`. Citation IDs
+are checked, but factual support needs manual review. `--debug` shows chunks and
+similarity. `desk chat --rag --debug` enables retrieval in chat; it does not
+rewrite vague follow-ups before searching.
+
+**To run:** install the updated project, run `desk ingest` twice, then use the
+README questions. The earlier Titan ingest failed because AWS denied embedding
+permission. Embeddings now run locally, with a model download on first use and no
+AWS embedding call. A separate collection avoids mixing old and new vectors.
+Claude still generates answers through the existing AWS setup. The local version
+has now been run by the user. Challenge 3 outputs were not changed.
+
+**Actual ingest output**
+
+```text
+Chunks: 43 | Updated: 43 | Unchanged: 0 | Removed: 0
+Chunks: 43 | Updated: 0 | Unchanged: 43 | Removed: 0
+```
+
+- Indexed 30 emails and 13 policies. Running ingest again added no duplicates.
+- Dated return question: correct 14-day window from delivery and 15% fee,
+  citing `[policies/02_returns_2026.md#1]` (rank 1, similarity 0.5529).
+- Table question: correct 8% discount for 30 units, citing
+  `[policies/07_bulk_pricing.md#1]` (rank 1, similarity 0.5169).
+- Exact SKU and France questions: both answered `not in the documents`.
+- Conflicting policies: retrieval found the 2026 policy but missed the 2025 one.
+  Desk abstained instead of comparing them. This break exposed a retrieval gap.
+- General return-window and vague bulk questions: relevant policies were in the
+  top four, but the displayed answer was `not in the documents`. The transcript
+  cannot distinguish model abstention from rejection by the citation check.
+- The original bulk question was the first message in a new chat. A subsequent
+  real two-turn test asked about volume discounts, then "what about for bulk?".
+  Both retrieved the bulk policy first and returned supported, cited discount tiers.
+- The remaining shipping test retrieved its policy first (0.6306) and correctly
+  answered 2–4 business days. Chemical substitution also ranked the correct policy
+  first (0.4882) and correctly required written customer approval.
+
+Selected actual answer:
+
+```text
+The discount tier for 25–49 units per SKU is 8%, so 30 units of one eligible SKU receives an 8% discount. [policies/07_bulk_pricing.md#1]
+```
+
+**Completed retrieval hit rate@4: 4/5 = 80%.** Dated returns, bulk pricing,
+shipping, and chemical substitution passed; comparing both returns policies
+failed. This is retrieval coverage on a tiny sample, not overall answer accuracy.
+The successful bulk follow-up is separate from the five-question score and does
+not establish general conversational retrieval quality.
+
+Actual answers from the remaining tests:
+
+```text
+Stock orders usually dispatch in 2–4 business days. [policies/04_domestic_shipping.md#1]
+No. Chemical or safety-critical components must not be substituted without written customer approval. [policies/13_product_compatibility.md#1]
+The tiers per SKU are 1–9 units at 0%, 10–24 at 5%, 25–49 at 8%, and 50 or more at 12%. [policies/07_bulk_pricing.md#1]
+```
+
+**Learning:** Finding the right text does not guarantee a useful answer. Mixed
+email/policy retrieval can miss one side of a policy conflict. Keep retrieval,
+answer quality, and citation checking as separate observations.
+
+[Full user-provided output](src/results/ch04/terminal.txt) is saved unchanged.
+Additional live outputs: [shipping](src/results/ch04/shipping.txt),
+[chemical substitution](src/results/ch04/substitution.txt), and
+[two-turn bulk chat](src/results/ch04/bulk_followup.txt). No application code changed.
+
 ## Challenge 1 - One Call
 
 I built `ask` to send one question and show the answer, token usage, latency,

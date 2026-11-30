@@ -82,7 +82,7 @@ def load_session(name):
     return data["messages"], data["total_tokens"]
 
 
-def start_chat(model, temperature=None):
+def start_chat(model, temperature=None, rag=False, debug=False):
 
     client = boto3.client(
         "bedrock-runtime",
@@ -173,6 +173,15 @@ def start_chat(model, temperature=None):
 
         try:
 
+            if rag:
+                if __package__:
+                    from .rag import grounded_question, cited_answer, SYSTEM_PROMPT as RAG_PROMPT
+                else:
+                    from rag import grounded_question, cited_answer, SYSTEM_PROMPT as RAG_PROMPT
+                question, citations = grounded_question(user_input, debug)
+                request_body["system"] = RAG_PROMPT
+                request_body["messages"] = [*messages[:-1], {"role": "user", "content": question}]
+
             start_time = time.perf_counter()
 
             response = client.invoke_model_with_response_stream(
@@ -203,12 +212,17 @@ def start_chat(model, temperature=None):
                     text = chunk["delta"].get("text", "")
 
                     answer += text
-                    print(text, end="", flush=True)
+                    if not rag:
+                        print(text, end="", flush=True)
 
                 elif chunk["type"] == "message_delta":
                     output_tokens = chunk["usage"].get("output_tokens", 0)
 
             latency = time.perf_counter() - start_time
+
+            if rag:
+                answer = cited_answer(answer, citations)
+                print(answer, end="", flush=True)
 
             print("\n")
 

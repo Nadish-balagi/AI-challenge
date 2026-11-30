@@ -2,6 +2,133 @@
 
 - [Challenge notes and Break it results](NOTES.md)
 
+## Challenge 4 - Naive RAG
+
+From `desk-ai` in the activated environment:
+
+```powershell
+py -m pip install -e .
+desk ingest
+desk ingest
+desk ask "What is the return window for an order placed on August 1, 2026?" --debug
+```
+
+If `desk` is unavailable, replace it with `py src/desk/cli.py`.
+Embeddings use Chroma's built-in local ONNX MiniLM model. The first embedding
+downloads its model files; after that, embedding and vector search run locally.
+No Titan permission or embedding API is needed. Answers still use the existing
+Claude model and AWS credentials from `.env`.
+
+`ingest` loads `policies/*.md` and `emails/*.eml` from the sibling
+`meridian_supply_seed_data` folder. Chunks are 2,000 characters with 200 overlap
+(roughly 500/50 tokens).
+Chroma stores vectors in `src/.chroma/`, ignored by Git. Stable chunk IDs, hashes,
+and upserts skip unchanged chunks; stale chunks are deleted. The second unchanged
+ingest should show the same count and `Updated: 0`, without embedding again.
+`--data-dir PATH` selects another seed folder containing `policies/` and `emails/`.
+The `documents_local` collection is separate from the earlier Titan collection,
+so no manual deletion or migration is needed after the denied AWS attempt.
+
+`ask` now retrieves the top four chunks and answers only from that context with
+citations such as `[policies/02_returns_2026.md#1]` or `[emails/email_003.eml#1]`. Missing evidence should produce
+`not in the documents`. Missing or unknown citation IDs also cause that fallback.
+Citation IDs are checked in code; whether they support the claims needs manual
+review. `--debug` prints the chunks and cosine similarity, not an accuracy score.
+
+Break checks:
+
+```powershell
+desk ask "Find the exact SKU MS-VLV-0200." --debug
+desk ask "What discount applies to 30 units of one eligible SKU?" --debug
+desk ask "How do the 2025 and 2026 return windows and fees differ?" --debug
+desk ask "What is the capital of France?"
+desk chat --rag --debug
+```
+
+In RAG chat, ask about volume discounts, then `what about for bulk?`. Retrieval
+uses only the latest question, so record whether the vague follow-up loses
+context. RAG answers are buffered for citation checks; plain `desk chat` behaves
+as before. Policies and emails are indexed, not the catalog, so the exact SKU query
+should abstain if those documents have no evidence. Email statements are not
+company policy. Check that return answers apply
+the effective date and supersession rule, rather than silently choose one policy.
+
+Measure retrieval using these questions with `--debug`:
+
+| Question | Required retrieved source(s) |
+| --- | --- |
+| Return window for an order placed on August 1, 2026? | 02_returns_2026.md |
+| How long do domestic stock orders take to dispatch? | 04_domestic_shipping.md |
+| What discount applies to 30 units of one eligible SKU? | 07_bulk_pricing.md (table) |
+| How do the 2025 and 2026 return windows and fees differ? | Both 01_returns_2025.md and 02_returns_2026.md |
+| Can I substitute a chemical component without written approval? | 13_product_compatibility.md |
+
+A hit requires all relevant evidence in the top four chunks.
+**Retrieval hit rate@4 = hits / 5 × 100%.** Check answer/citation correctness and
+out-of-scope abstention separately. The Titan ingest attempt was denied by AWS;
+the local embedding results are recorded below.
+
+Reference: [Chroma persistence](https://docs.trychroma.com/docs/run-chroma/persistent-client).
+
+### Challenge 4 - Actual results
+
+Full output, including retrieved chunks, similarity scores, answers, and usage:
+[saved terminal transcript](src/results/ch04/terminal.txt).
+
+```text
+First ingest:
+Chunks: 43 | Updated: 43 | Unchanged: 0 | Removed: 0
+Second ingest:
+Chunks: 43 | Updated: 0 | Unchanged: 43 | Removed: 0
+```
+
+All 30 emails and 13 policies were indexed. Re-ingest created no duplicates.
+
+| Question | Observed result |
+| --- | --- |
+| What is the return window? | Updated policy appeared fourth (0.2361); answer was `not in the documents`, despite relevant evidence being retrieved. |
+| Return window for an order placed on August 1, 2026? | Updated policy ranked first (0.5529). Answer correctly gave 14 days from delivery, authorization, and a 15% fee with citations. |
+| Find the exact SKU MS-VLV-0200. | Retrieved unrelated emails and answered `not in the documents`. Appropriate for the indexed evidence. |
+| What discount applies to 30 units of one eligible SKU? | Bulk policy ranked first (0.5169). Answer correctly gave 8% and cited the table. |
+| How do the 2025 and 2026 return windows and fees differ? | Only the updated policy was retrieved; the older policy was missing. Answer was `not in the documents`. Retrieval failed to supply both sides. |
+| What is the capital of France? | Answer was `not in the documents`, as required. |
+| what about for bulk? | Bulk policy ranked first (0.3399), but answer was `not in the documents`. This was the first question in a new chat, so it did not test follow-up memory. |
+| How long do domestic stock orders take to dispatch? | Shipping policy ranked first (0.6306). Correct answer: 2–4 business days, with citations. |
+| Can I substitute a chemical component without written approval? | Compatibility policy ranked first (0.4882). Correct answer: no; written customer approval is required, with citations. |
+| What volume discounts are available? → what about for bulk? | Both messages were sent in one RAG chat. Bulk policy ranked first for both (0.6547 and 0.3399). Both answers gave the documented tiers with citations. |
+
+Selected actual answers:
+
+```text
+Unused, non-hazardous stock items may be returned within 14 calendar days of delivery with authorization [policies/02_returns_2026.md#1].
+A 15% restocking fee applies, and custom items are nonreturnable [policies/02_returns_2026.md#1].
+
+The discount tier for 25–49 units per SKU is 8%, so 30 units of one eligible SKU receives an 8% discount. [policies/07_bulk_pricing.md#1]
+```
+
+**Completed retrieval hit rate@4: 4/5 = 80%.** Dated returns, discount table,
+domestic shipping, and chemical substitution passed; the comparison failed to
+retrieve both return policies. This small result is not overall system accuracy.
+The two relevant-context abstentions may come from generation or citation checks;
+the transcript does not preserve the raw pre-check answer, so the cause is unknown.
+The subsequent real two-turn bulk test succeeded. That shows this particular
+follow-up worked, not that retrieval generally resolves conversational references.
+
+Actual answers from the remaining tests:
+
+```text
+Stock orders usually dispatch in 2–4 business days. [policies/04_domestic_shipping.md#1]
+
+No. Chemical or safety-critical components must not be substituted without written customer approval. [policies/13_product_compatibility.md#1]
+
+Bulk pricing (POL-07) gives volume discounts only on eligible standard catalog products. [policies/07_bulk_pricing.md#1]
+The tiers per SKU are 1–9 units at 0%, 10–24 at 5%, 25–49 at 8%, and 50 or more at 12%. [policies/07_bulk_pricing.md#1]
+```
+
+Full additional outputs: [shipping](src/results/ch04/shipping.txt),
+[chemical substitution](src/results/ch04/substitution.txt), and
+[two-turn bulk chat](src/results/ch04/bulk_followup.txt).
+
 ## Challenge 3 - Structured outputs
 
 Install the added dependency once, from the `desk-ai` folder:

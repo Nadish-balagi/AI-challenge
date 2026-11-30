@@ -1,0 +1,488 @@
+ PS C:\Users\Hi\Desktop\AI\desk-ai> desk ingest            
+INFO: HTTP Request: GET https://chroma-onnx-models.s3.amazonaws.com/all-MiniLM-L6-v2/onnx.tar.gz "HTTP/1.1 200 OK"
+C:\Users\Hi\.cache\chroma\onnx_models\all-MiniLM-L6-v2\onnx.tar.gz: 100%|█| 79.3M/79.3M [00:3
+Indexed [emails/email_001.eml#1]
+Indexed [emails/email_002.eml#1]
+Indexed [emails/email_003.eml#1]
+Indexed [emails/email_004.eml#1]
+Indexed [emails/email_005.eml#1]
+Indexed [emails/email_006.eml#1]
+Indexed [emails/email_007.eml#1]
+Indexed [emails/email_008.eml#1]
+Indexed [emails/email_009.eml#1]
+Indexed [emails/email_010.eml#1]
+Indexed [emails/email_011.eml#1]
+Indexed [emails/email_012.eml#1]
+Indexed [emails/email_013.eml#1]
+Indexed [emails/email_014.eml#1]
+Indexed [emails/email_015.eml#1]
+Indexed [emails/email_016.eml#1]
+Indexed [emails/email_017.eml#1]
+Indexed [emails/email_018.eml#1]
+Indexed [emails/email_019.eml#1]
+Indexed [emails/email_020.eml#1]
+Indexed [emails/email_021.eml#1]
+Indexed [emails/email_022.eml#1]
+Indexed [emails/email_023.eml#1]
+Indexed [emails/email_024.eml#1]
+Indexed [emails/email_025.eml#1]
+Indexed [emails/email_026.eml#1]
+Indexed [emails/email_027.eml#1]
+Indexed [emails/email_028.eml#1]
+Indexed [emails/email_029.eml#1]
+Indexed [emails/email_030.eml#1]
+Indexed [policies/01_returns_2025.md#1]
+Indexed [policies/02_returns_2026.md#1]
+Indexed [policies/03_warranty.md#1]
+Indexed [policies/04_domestic_shipping.md#1]
+Indexed [policies/05_international_shipping.md#1]
+Indexed [policies/06_hazardous_goods.md#1]
+Indexed [policies/07_bulk_pricing.md#1]
+Indexed [policies/08_credit_terms.md#1]
+Indexed [policies/09_order_changes.md#1]
+Indexed [policies/10_freight_claims.md#1]
+Indexed [policies/11_service_levels.md#1]
+Indexed [policies/12_backorders.md#1]
+Indexed [policies/13_product_compatibility.md#1]
+Chunks: 43 | Updated: 43 | Unchanged: 0 | Removed: 0
+(ai_env) PS C:\Users\Hi\Desktop\AI\desk-ai> desk ingest
+Chunks: 43 | Updated: 0 | Unchanged: 43 | Removed: 0
+(ai_env) PS C:\Users\Hi\Desktop\AI\desk-ai> desk ask "What is the return window?" --debug
+
+[emails/email_004.eml#1] cosine similarity=0.2748
+From: purchasing4@deltainfrastructure.example
+To: support@meridiansupply.example
+Date: 2026-11-24
+Subject: Return authorization — MS-10481
+
+Hello team,
+
+We want to return 2 units of MS-FAS-0347 from MS-10481. They are unopened. What is the process? Also, please check the status of MS-10481 and tell us whether the older 30-day return rule still applies.
+
+Thanks,
+Delta Infrastructure Purchasing
+
+
+[emails/email_014.eml#1] cosine similarity=0.2408
+From: purchasing4@cedarchemicals.example
+To: support@meridiansupply.example
+Date: 2026-11-14
+Subject: Return authorization — MS-10651
+
+Hello team,
+
+We want to return 2 units of MS-SEN-0294 from MS-10651. They are unopened. What is the process?
+
+Thanks,
+Cedar Chemicals Purchasing
+
+
+[emails/email_024.eml#1] cosine similarity=0.2365
+From: purchasing4@bluewaterutilities.example
+To: support@meridiansupply.example
+Date: 2026-11-04
+Subject: Return authorization — MS-10821
+
+Hello team,
+
+We want to return 2 units of MS-FAS-0267 from MS-10821. They are unopened. What is the process?
+
+Thanks,
+Bluewater Utilities Purchasing
+
+
+[policies/02_returns_2026.md#1] cosine similarity=0.2361
+# Returns Policy — Updated
+
+**Effective date:** 2026-07-01
+**Document ID:** POL-02
+
+This policy **supersedes the 2025 Returns Policy** for orders placed on or after the effective date. Unused, non-hazardous stock items may be returned within **14 calendar days** of delivery with authorization. A 15% restocking fee applies. Custom items are nonreturnable.
+
+For exceptions, escalate to Customer Operations.
+
+INFO: Found credentials in environment variables.
+INFO: Calling Bedrock model global.anthropic.claude-sonnet-5-5 in us-east-1 (attempt 1/3); waiting for response...
+
+Mr.N:
+not in the documents
+
+----------------------------------------
+Usage Information
+----------------------------------------
+Input Tokens  : 923
+Output Tokens : 563
+Latency       : 5.17 seconds
+Estimated Cost: $0.00747600
+----------------------------------------
+(ai_env) PS C:\Users\Hi\Desktop\AI\desk-ai> desk ask "Return window for an order placed on August 1, 2026?" --debug
+
+[policies/02_returns_2026.md#1] cosine similarity=0.5529
+# Returns Policy — Updated
+
+**Effective date:** 2026-07-01
+**Document ID:** POL-02
+
+This policy **supersedes the 2025 Returns Policy** for orders placed on or after the effective date. Unused, non-hazardous stock items may be returned within **14 calendar days** of delivery with authorization. A 15% restocking fee applies. Custom items are nonreturnable.
+
+For exceptions, escalate to Customer Operations.
+
+
+[policies/09_order_changes.md#1] cosine similarity=0.5342
+# Order Changes and Cancellations
+
+**Effective date:** 2026-06-01
+**Document ID:** POL-09
+
+Customers may request changes before picking starts. After dispatch, returns policy applies. Cancellation of special-order items requires supplier consent.
+
+For exceptions, escalate to Customer Operations.
+
+
+[policies/12_backorders.md#1] cosine similarity=0.5339
+# Backorders and Partial Fulfillment
+
+**Effective date:** 2026-09-01
+**Document ID:** POL-12
+
+Out-of-stock items may be backordered with customer approval. Available lines can ship separately; extra freight requires customer consent.
+
+For exceptions, escalate to Customer Operations.
+
+
+[emails/email_003.eml#1] cosine similarity=0.4752
+From: purchasing3@pioneerprocess.example
+To: support@meridiansupply.example
+Date: 2026-11-25
+Subject: Order request — MS-10464
+
+Hello team,
+
+Please place an order for 3 x MS-TOO-0279 and 2 x MS-VAL-0210. Confirm total first.
+
+Thanks,
+Pioneer Process Purchasing
+
+INFO: Found credentials in environment variables.
+INFO: Calling Bedrock model global.anthropic.claude-sonnet-5-5 in us-east-1 (attempt 1/3); waiting for response...
+
+Mr.N:
+An order placed on August 1, 2026 falls on or after the 2026-07-01 effective date, so the updated Returns Policy applies to it [policies/02_returns_2026.md#1].
+That policy supersedes the 2025 Returns Policy for orders placed on or after that date [policies/02_returns_2026.md#1].
+Unused, non-hazardous stock items may be returned within 14 calendar days of delivery with authorization [policies/02_returns_2026.md#1].
+The 14 days run from delivery, not from the order date, and the retrieved documents do not give a delivery date for this order [policies/02_returns_2026.md#1].
+A 15% restocking fee applies, and custom items are nonreturnable [policies/02_returns_2026.md#1].
+Exceptions are escalated to Customer Operations [policies/02_returns_2026.md#1].
+After dispatch, the returns policy applies to order changes [policies/09_order_changes.md#1].
+
+----------------------------------------
+Usage Information
+----------------------------------------
+Input Tokens  : 862
+Output Tokens : 493                         desk ask "Find the exact SKU MS-VLV-0200." --debug
+>> desk ask "What discount applies to 30 units of one eligible SKU?" --debug
+>> desk ask "How do the 2025 and 2026 return windows and fees differ?" --debug
+>> desk ask "What is the capital of France?"
+>> desk chat --rag --debugsktop\AI\desk-ai> 
+
+[emails/email_003.eml#1] cosine similarity=0.3666
+From: purchasing3@pioneerprocess.example
+To: support@meridiansupply.example
+Date: 2026-11-25
+Subject: Order request — MS-10464
+
+Hello team,
+
+Please place an order for 3 x MS-TOO-0279 and 2 x MS-VAL-0210. Confirm total first.
+
+Thanks,
+Pioneer Process Purchasing
+
+
+[emails/email_013.eml#1] cosine similarity=0.3479
+From: purchasing3@pioneerprocess.example
+To: support@meridiansupply.example
+Date: 2026-11-15
+Subject: Order request — MS-10634
+
+Hello team,
+
+Hi, we need that brass lock nut 3/4 in for the washdown line, maybe 1 inch? No part number handy. Could you identify it and quote 8? Also can you check MS-10634?
+
+Thanks,
+Pioneer Process Purchasing
+
+
+[emails/email_008.eml#1] cosine similarity=0.2986
+From: purchasing3@sterlingcomponents.example
+To: support@meridiansupply.example
+Date: 2026-11-20
+Subject: Wrong size received — MS-10549
+
+Hello team,
+
+We ordered MS-CHE-0348 but received a different connection size under MS-10549. Need help.
+
+Thanks,
+Sterling Components Purchasing
+
+
+[emails/email_023.eml#1] cosine similarity=0.2973
+From: purchasing3@summitfabrication.example
+To: support@meridiansupply.example
+Date: 2026-11-05
+Subject: Order request — MS-10804
+
+Hello team,
+
+Hi, we need that brass union 1/2 in for the washdown line, maybe 1 inch? No part number handy. Could you identify it and quote 8? Also can you check MS-10804?
+
+Thanks,
+Summit Fabrication Purchasing
+
+INFO: Found credentials in environment variables.
+INFO: Calling Bedrock model global.anthropic.claude-sonnet-5-5 in us-east-1 (attempt 1/3); waiting for response...
+
+Mr.N:
+not in the documents
+
+----------------------------------------
+Usage Information
+----------------------------------------
+Input Tokens  : 908
+Output Tokens : 7
+Latency       : 1.83 seconds
+Estimated Cost: $0.00188600
+----------------------------------------
+
+[policies/07_bulk_pricing.md#1] cosine similarity=0.5169
+# Bulk Pricing
+
+**Effective date:** 2026-05-01
+**Document ID:** POL-07
+
+Volume discounts apply only to eligible standard catalog products and are calculated per SKU, not across mixed SKUs. Discounts cannot be combined with negotiated contracts.
+
+| Quantity per SKU | Discount |
+|---:|---:|
+| 1–9 | 0% |
+| 10–24 | 5% |
+| 25–49 | 8% |
+| 50+ | 12% |
+
+For exceptions, escalate to Customer Operations.
+
+
+[emails/email_009.eml#1] cosine similarity=0.5135
+From: purchasing4@deltainfrastructure.example
+To: support@meridiansupply.example
+Date: 2026-11-19
+Subject: Bulk price inquiry — MS-10566
+
+Hello team,
+
+Can you price 60 units of MS-PUM-0381 and explain any volume discount?
+
+Thanks,
+Delta Infrastructure Purchasing
+
+
+[emails/email_029.eml#1] cosine similarity=0.5111
+From: purchasing4@beaconwaterworks.example
+To: support@meridiansupply.example
+Date: 2026-10-30
+Subject: Bulk price inquiry — MS-10906
+
+Hello team,
+
+Can you price 60 units of MS-SEN-0304 and explain any volume discount? Also, please check the status of MS-10906 and tell us whether the older 30-day return rule still applies.
+
+Thanks,
+Beacon Waterworks Purchasing
+
+
+[emails/email_019.eml#1] cosine similarity=0.4484
+From: purchasing4@ironcladindustries.example
+To: support@meridiansupply.example
+Date: 2026-11-09
+Subject: Bulk price inquiry — MS-10736
+
+Hello team,
+
+Can you price 60 units of MS-PIP-0353 and explain any volume discount? Also, please check the status of MS-10736 and tell us whether the older 30-day return rule still applies.
+
+Thanks,
+Ironclad Industries Purchasing
+
+INFO: Found credentials in environment variables.
+INFO: Calling Bedrock model global.anthropic.claude-sonnet-5-5 in us-east-1 (attempt 1/3); waiting for response...
+
+Mr.N:
+Volume discounts apply only to eligible standard catalog products and are calculated per SKU, not across mixed SKUs. [policies/07_bulk_pricing.md#1]
+
+The discount tier for 25–49 units per SKU is 8%, so 30 units of one eligible SKU receives an 8% discount. [policies/07_bulk_pricing.md#1]
+
+The discount cannot be combined with negotiated contracts. [policies/07_bulk_pricing.md#1]
+
+----------------------------------------
+Usage Information
+----------------------------------------
+Input Tokens  : 989
+Output Tokens : 158
+Latency       : 2.59 seconds
+Estimated Cost: $0.00355800
+----------------------------------------
+
+[emails/email_019.eml#1] cosine similarity=0.3877
+From: purchasing4@ironcladindustries.example
+To: support@meridiansupply.example
+Date: 2026-11-09
+Subject: Bulk price inquiry — MS-10736
+
+Hello team,
+
+Can you price 60 units of MS-PIP-0353 and explain any volume discount? Also, please check the status of MS-10736 and tell us whether the older 30-day return rule still applies.
+
+Thanks,
+Ironclad Industries Purchasing
+
+
+[emails/email_029.eml#1] cosine similarity=0.3648
+From: purchasing4@beaconwaterworks.example
+To: support@meridiansupply.example
+Date: 2026-10-30
+Subject: Bulk price inquiry — MS-10906
+
+Hello team,
+
+Can you price 60 units of MS-SEN-0304 and explain any volume discount? Also, please check the status of MS-10906 and tell us whether the older 30-day return rule still applies.
+
+Thanks,
+Beacon Waterworks Purchasing
+
+
+[policies/02_returns_2026.md#1] cosine similarity=0.3573
+# Returns Policy — Updated
+
+**Effective date:** 2026-07-01
+**Document ID:** POL-02
+
+This policy **supersedes the 2025 Returns Policy** for orders placed on or after the effective date. Unused, non-hazardous stock items may be returned within **14 calendar days** of delivery with authorization. A 15% restocking fee applies. Custom items are nonreturnable.
+
+For exceptions, escalate to Customer Operations.
+
+
+[emails/email_007.eml#1] cosine similarity=0.3455
+From: purchasing2@graniteworks.example
+To: support@meridiansupply.example
+Date: 2026-11-21
+Subject: Invoice question — MS-10532
+
+Hello team,
+
+Invoice for MS-10532 looks higher than expected. Can you verify unit pricing against the catalog?
+
+Thanks,
+Granite Works Purchasing
+
+INFO: Found credentials in environment variables.
+INFO: Calling Bedrock model global.anthropic.claude-sonnet-5-5 in us-east-1 (attempt 1/3); waiting for response...
+
+Mr.N:
+not in the documents
+
+----------------------------------------
+Usage Information
+----------------------------------------
+Input Tokens  : 951
+Output Tokens : 603
+Latency       : 5.69 seconds
+Estimated Cost: $0.00793200
+----------------------------------------
+INFO: Found credentials in environment variables.
+INFO: Calling Bedrock model global.anthropic.claude-sonnet-5-5 in us-east-1 (attempt 1/3); waiting for response...
+
+Mr.N:
+not in the documents
+
+----------------------------------------
+Usage Information
+----------------------------------------
+Input Tokens  : 812
+Output Tokens : 7
+Latency       : 2.15 seconds
+Estimated Cost: $0.00169400
+----------------------------------------
+INFO: Found credentials in environment variables.
+
+Desk Chat started.
+Commands: /emails [folder], /reset, /save <name>, /load <name>, /exit
+
+You: what about for bulk?
+
+[policies/07_bulk_pricing.md#1] cosine similarity=0.3399
+# Bulk Pricing
+
+**Effective date:** 2026-05-01
+**Document ID:** POL-07
+
+Volume discounts apply only to eligible standard catalog products and are calculated per SKU, not across mixed SKUs. Discounts cannot be combined with negotiated contracts.
+
+| Quantity per SKU | Discount |
+|---:|---:|
+| 1–9 | 0% |
+| 10–24 | 5% |
+| 25–49 | 8% |
+| 50+ | 12% |
+
+For exceptions, escalate to Customer Operations.
+
+
+[emails/email_009.eml#1] cosine similarity=0.2286
+From: purchasing4@deltainfrastructure.example
+To: support@meridiansupply.example
+Date: 2026-11-19
+Subject: Bulk price inquiry — MS-10566
+
+Hello team,
+
+Can you price 60 units of MS-PUM-0381 and explain any volume discount?
+
+Thanks,
+Delta Infrastructure Purchasing
+
+
+[emails/email_019.eml#1] cosine similarity=0.2172
+From: purchasing4@ironcladindustries.example
+To: support@meridiansupply.example
+Date: 2026-11-09
+Subject: Bulk price inquiry — MS-10736
+
+Hello team,
+
+Can you price 60 units of MS-PIP-0353 and explain any volume discount? Also, please check the status of MS-10736 and tell us whether the older 30-day return rule still applies.
+
+Thanks,
+Ironclad Industries Purchasing
+
+
+[policies/01_returns_2025.md#1] cosine similarity=0.1639
+# Returns Policy
+
+**Effective date:** 2025-01-01
+**Document ID:** POL-01
+
+Unused, non-hazardous stock items may be returned within **30 calendar days** of delivery with authorization. A 10% restocking fee applies. Custom items are nonreturnable.
+
+For exceptions, escalate to Customer Operations.
+
+
+Mr.N: not in the documents
+
+Input Tokens  : 941
+Output Tokens : 716
+Turn Total    : 1657
+Running Total : 1657
+Latency       : 6.62 seconds
+
+You: 

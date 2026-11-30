@@ -91,7 +91,7 @@ def print_usage(response, latency):
     print("-" * 40)
 
 
-def ask_model(question, model, temperature=None):
+def ask_model(question, model, temperature=None, system_prompt=SYSTEM_PROMPT, citations=None):
 
     region = os.getenv("AWS_DEFAULT_REGION", "us-east-1")
 
@@ -118,7 +118,7 @@ def ask_model(question, model, temperature=None):
             request_body = {
                 "anthropic_version": "bedrock-2023-05-31",
                 "max_tokens": 1024,
-                "system": SYSTEM_PROMPT,
+                "system": system_prompt,
                 "messages": [
                     {
                         "role": "user",
@@ -152,6 +152,13 @@ def ask_model(question, model, temperature=None):
                 for block in result.get("content", [])
                 if block.get("type") == "text"
             )
+
+            if citations is not None:
+                if __package__:
+                    from .rag import cited_answer
+                else:
+                    from rag import cited_answer
+                answer = cited_answer(answer, citations)
 
             print("\nMr.N:")
             print(answer)
@@ -260,6 +267,11 @@ def main():
 
     project = Path(__file__).resolve().parents[2]
     seed = project.parent / "meridian_supply_seed_data"
+    ingest_parser = subparsers.add_parser("ingest", help="Embed policies and emails locally into Chroma")
+    ingest_parser.add_argument("--data-dir", type=Path, default=seed)
+    ask_parser.add_argument("--debug", action="store_true", help="Show retrieved chunks and cosine similarity")
+    chat_parser.add_argument("--rag", action="store_true", help="Retrieve policies for each chat question")
+    chat_parser.add_argument("--debug", action="store_true", help="Show retrieved chunks in RAG chat")
     extract_parser = subparsers.add_parser("extract", help="Extract schema-validated requests from email files")
     extract_parser.add_argument("--emails-dir", type=Path, default=seed / "emails")
     extract_parser.add_argument("--catalog", type=Path, default=seed / "catalog.csv")
@@ -286,6 +298,18 @@ def main():
         )
 
     args = parser.parse_args()
+
+    if args.command == "ingest":
+        if __package__:
+            from .rag import ingest
+        else:
+            from rag import ingest
+        try:
+            ingest(args.data_dir)
+        except (OSError, ValueError, BotoCoreError, ClientError) as error:
+            logging.error("%s", error)
+            sys.exit(1)
+        return
 
     if args.command in ("extract", "accuracy"):
         if __package__:
@@ -316,12 +340,16 @@ def main():
         )
 
     if args.command == "ask":
-
-        success = ask_model(
-            args.question,
-            args.model,
-            args.temperature
-        )
+        if __package__:
+            from .rag import grounded_question, SYSTEM_PROMPT as RAG_PROMPT
+        else:
+            from rag import grounded_question, SYSTEM_PROMPT as RAG_PROMPT
+        try:
+            question, citations = grounded_question(args.question, args.debug)
+            success = ask_model(question, args.model, args.temperature, RAG_PROMPT, citations)
+        except (OSError, ValueError, BotoCoreError, ClientError) as error:
+            logging.error("%s", error)
+            success = False
 
         if not success:
             sys.exit(1)
@@ -330,7 +358,9 @@ def main():
 
         start_chat(
             args.model,
-            args.temperature
+            args.temperature,
+            rag=args.rag,
+            debug=args.debug,
         )
 
 
