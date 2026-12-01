@@ -1,0 +1,116 @@
+{
+  "run_id": "3b9882e33a504ee183fd47af56416a9a",
+  "question": "Get order MS-99999.",
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "responses": [
+    {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_bdrk_74hm7hfjkp3hpcbedjxnfgxq675qy6ssuibozbl2mlfg2fut7xna",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_014Abu53zu1MgEUjxWc1HQnS",
+          "name": "get_order",
+          "input": {
+            "order_id": "MS-99999"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2096,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 53,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_bdrk_5swmrgnric6ebver3iy3nrrfkvkacvxlh6tuokljdekdkqn6mr3a",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I couldn't find order MS-99999. The lookup in orders.db returned ORDER_NOT_FOUND, so no order with that reference exists in the database.\n\nPlease check the reference and send it again. It should look like MS- followed by 5 digits. If you have a different order number, I can look that one up."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2212,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 96,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    }
+  ],
+  "tool_results": [
+    {
+      "id": "toolu_bdrk_014Abu53zu1MgEUjxWc1HQnS",
+      "tool": "get_order",
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "ORDER_NOT_FOUND",
+          "message": "Order MS-99999 was not found in orders.db"
+        }
+      }
+    }
+  ],
+  "answer": "I couldn't find order MS-99999. The lookup in orders.db returned ORDER_NOT_FOUND, so no order with that reference exists in the database.\n\nPlease check the reference and send it again. It should look like MS- followed by 5 digits. If you have a different order number, I can look that one up.",
+  "ok": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Get order MS-99999."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_014Abu53zu1MgEUjxWc1HQnS",
+          "name": "get_order",
+          "input": {
+            "order_id": "MS-99999"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_bdrk_014Abu53zu1MgEUjxWc1HQnS",
+          "content": "{\"ok\": false, \"error\": {\"code\": \"ORDER_NOT_FOUND\", \"message\": \"Order MS-99999 was not found in orders.db\"}}",
+          "is_error": true
+        }
+      ]
+    }
+  ]
+}

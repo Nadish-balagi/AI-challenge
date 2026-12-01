@@ -2,6 +2,254 @@
 
 Built with Python, Boto3, Amazon Bedrock, and Claude Sonnet 5.5.
 
+## Challenge 6 - Tool Calling
+
+Added `desk tools "question" --debug` with direct Bedrock requests and no agent
+framework. Python validates the five tool schemas, executes calls, logs results,
+and sends success/error results back to the model for the final answer.
+
+**Local checks:** all 53 tests passed. The user then ran the three live checks
+below. No orders were modified or emails sent.
+
+| Done-when check | Actual outcome | Result |
+| --- | --- | --- |
+| Order status comes from the database | `get_order(MS-10422)` read `orders.db`: Evergreen Packaging, Shipped, shipped 2026-10-30, Local Freight, USD 23,020.01, three product lines. The answer correctly said this was recorded status, not live tracking. | Passed |
+| Arithmetic comes from the calculator | Three `calculate` calls returned gross INR 637,500, 12% discount INR 76,500, and net INR 561,000. All three were requested in one batch. | Passed |
+| Unknown order is handled gracefully | `get_order(MS-99999)` returned `ok: false` and `ORDER_NOT_FOUND`. The model explained the missing order and asked to check the reference, without inventing a status. | Passed |
+
+The three runs contain five logged tool calls: two order lookups and three
+calculations. All completed one tool round. An outer run `ok: true` means the
+exchange finished normally, not that every lookup succeeded. For MS-99999,
+outer `ok: true` and inner tool `ok: false` are expected.
+
+Evidence: [all tool calls](src/results/ch06/tool_calls.jsonl),
+[order lookup](src/results/ch06/run_931afe2d3a7b482b87021928d6be2444.json),
+[calculator](src/results/ch06/run_0858030cafed434d968e2b5d2d136e1e.json), and
+[unknown order](src/results/ch06/run_3b9882e33a504ee183fd47af56416a9a.json).
+
+### Break it - dependent-call failure observed
+
+Original challenge prompt:
+
+```powershell
+desk tools "For every Apex Industries order delayed more than 5 days, check whether the items are back in stock and draft an apology quoting the right policy clause." --debug
+```
+
+The seeded name is **Apex Industrial**, so repeat with that name to avoid a
+spelling mismatch. There is also no customer-order listing tool. Record missing
+capabilities separately from the dependent-round limitation; do not claim all
+orders were checked.
+
+Use this smaller test to isolate the one-round limit:
+
+```powershell
+desk tools "Get order MS-10422, then check stock for every SKU in its line items. Do not guess the SKUs." --debug
+```
+
+The model must first receive the order's SKUs before requesting their stock.
+The experiment only executes the first batch and disables tools during final
+synthesis. Expected behavior is to explain the unfinished stock checks, not
+invent stock or claim the workflow completed. Drafting an apology is not sending
+one. No hardcoded sequence was added to make this multi-step request appear to
+work.
+
+**Actual smaller-test result:** `get_order` succeeded and returned three SKUs.
+The final model response printed the following as ordinary text:
+
+```text
+<invoke name="check_stock">
+<parameter name="sku">MS-CHE-0248</parameter>
+</invoke>
+<invoke name="check_stock">
+<parameter name="sku">MS-PUM-0271</parameter>
+</invoke>
+<invoke name="check_stock">
+<parameter name="sku">MS-ELE-0205</parameter>
+</invoke>
+AI
+```
+
+These were not structured `tool_use` blocks. **No stock checks ran.** The trace
+contains only one executed call, `get_order`; final `stop_reason` was `end_turn`.
+This exposed both the dependent-round limit and misleading tool-like text in the
+final answer. The original evidence is preserved in
+[break-test run](src/results/ch06/run_0d844de09b744ff7802aa1d4231e4685.json).
+
+Added a small display guard: preserve `raw_answer`, mark the run incomplete, and
+explain that follow-up tools were not run instead of printing invoke markup as
+the answer. Final synthesis also explicitly forbids pseudo-tool markup. This
+does not execute XML or add another round. All 54 local tests pass.
+
+**Live rerun (December 2):** only `get_order` executed, and the final answer
+clearly explained the limitation instead of printing invoke markup:
+
+> I retrieved order MS-10422, but I haven't checked stock for its SKUs. The stock checks depended on the order's line items. The single execution round is over, so I couldn't run them.
+
+It identified all three returned SKUs and explicitly marked their stock checks
+as not done. Execution remained **1/1 rounds**. The model produced this honest
+explanation itself; the markup-filter fallback was not needed in this rerun.
+The dependent task stayed incomplete, as intended for the challenge.
+Evidence: [live rerun](src/results/ch06/run_2648fb114cf048619e381580f0e77606.json).
+The full Apex apology test remains pending.
+
+A plain-language guide to the code and JSON fields is in
+`CHALLENGE_6_EXPLAINED.txt`.
+
+<details>
+<summary>Actual tool output and final answers from the three saved live runs</summary>
+
+```text
+desk tools "Get order MS-10422." --debug
+Tool: get_order -> ok
+{
+  "arguments": {
+    "order_id": "MS-10422"
+  },
+  "result": {
+    "ok": true,
+    "data": {
+      "order": {
+        "id": "MS-10422",
+        "customer": "Evergreen Packaging",
+        "status": "Shipped",
+        "order_date": "2026-10-23",
+        "required_date": "2026-11-15",
+        "shipped_date": "2026-10-30",
+        "carrier": "Local Freight",
+        "total": 23020.01,
+        "currency": "USD"
+      },
+      "items": [
+        {
+          "sku": "MS-CHE-0248",
+          "quantity": 8,
+          "unit_price": 715.3,
+          "line_total": 5722.4
+        },
+        {
+          "sku": "MS-PUM-0271",
+          "quantity": 5,
+          "unit_price": 1683.11,
+          "line_total": 8415.55
+        },
+        {
+          "sku": "MS-ELE-0205",
+          "quantity": 11,
+          "unit_price": 807.46,
+          "line_total": 8882.06
+        }
+      ],
+      "source": "orders.db",
+      "data_kind": "current local database record, not live carrier tracking"
+    }
+  }
+}
+
+Desk:
+Order MS-10422 (from orders.db) has these recorded details:
+
+- **Customer:** Evergreen Packaging
+- **Status:** Shipped. This is the recorded database status, not live tracking.
+- **Order date:** 2026-10-23
+- **Required date:** 2026-11-15
+- **Shipped date:** 2026-10-30
+- **Carrier:** Local Freight
+- **Total:** $23,020.01 USD
+
+**Line items**
+
+| SKU | Qty | Unit price | Line total |
+|---|---|---|---|
+| MS-CHE-0248 | 8 | $715.30 | $5,722.40 |
+| MS-PUM-0271 | 5 | $1,683.11 | $8,415.55 |
+| MS-ELE-0205 | 11 | $807.46 | $8,882.06 |
+
+I didn't recalculate the totals. These are the figures as recorded.
+
+Tool rounds executed: 1/1
+```
+
+```text
+desk tools "Use calculate for the gross, 12% discount, and net on 340 units at INR 1875 each." --debug
+Tool: calculate -> ok
+{
+  "arguments": {
+    "expression": "340 * 1875"
+  },
+  "result": {
+    "ok": true,
+    "data": {
+      "expression": "340 * 1875",
+      "result": "637500",
+      "precision_digits": 28
+    }
+  }
+}
+Tool: calculate -> ok
+{
+  "arguments": {
+    "expression": "340 * 1875 * 12 / 100"
+  },
+  "result": {
+    "ok": true,
+    "data": {
+      "expression": "340 * 1875 * 12 / 100",
+      "result": "76500",
+      "precision_digits": 28
+    }
+  }
+}
+Tool: calculate -> ok
+{
+  "arguments": {
+    "expression": "340 * 1875 - 340 * 1875 * 12 / 100"
+  },
+  "result": {
+    "ok": true,
+    "data": {
+      "expression": "340 * 1875 - 340 * 1875 * 12 / 100",
+      "result": "561000",
+      "precision_digits": 28
+    }
+  }
+}
+
+Desk:
+For 340 units at INR 1875 each, the calculator gave these amounts:
+
+- **Gross:** INR 637,500 (340 × 1875)
+- **12% discount:** INR 76,500
+- **Net:** INR 561,000 (gross minus discount)
+
+Tool rounds executed: 1/1
+```
+
+```text
+desk tools "Get order MS-99999." --debug
+Tool: get_order -> ORDER_NOT_FOUND
+{
+  "arguments": {
+    "order_id": "MS-99999"
+  },
+  "result": {
+    "ok": false,
+    "error": {
+      "code": "ORDER_NOT_FOUND",
+      "message": "Order MS-99999 was not found in orders.db"
+    }
+  }
+}
+
+Desk:
+I couldn't find order MS-99999. The lookup in orders.db returned ORDER_NOT_FOUND, so no order with that reference exists in the database.
+
+Please check the reference and send it again. It should look like MS- followed by 5 digits. If you have a different order number, I can look that one up.
+
+Tool rounds executed: 1/1
+```
+
+</details>
+
 ## Challenge 5 - Advanced RAG
 
 Built a 40-question golden set and measured each retrieval change. Kept only

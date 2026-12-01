@@ -256,7 +256,7 @@ def features_for(profile="selected"):
     return features
 
 
-def retrieve(question, features=(), history=(), model=None):
+def retrieve(question, features=(), history=(), model=None, kinds=None):
     query = _normalize(question)
     if "rewrite" in features and history:
         query = model_text("Rewrite the latest question as one standalone search query using the conversation. "
@@ -269,6 +269,8 @@ def retrieve(question, features=(), history=(), model=None):
     layout = "structure" if "structure" in features else "fixed"
     rows = corpus(layout)
     active = current_documents(rows, query) if "latest" in features else rows
+    if kinds is not None:
+        active = [row for row in active if row["metadata"]["kind"] in kinds]
     if not active:
         return {"query": query, "chunks": []}
     options = {}

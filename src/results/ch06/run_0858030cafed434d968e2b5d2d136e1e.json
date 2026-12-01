@@ -1,0 +1,185 @@
+{
+  "run_id": "0858030cafed434d968e2b5d2d136e1e",
+  "question": "Use calculate for the gross, 12% discount, and net on 340 units at INR 1875 each.",
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "responses": [
+    {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_bdrk_2fnat6qcgs4el44xl4fvwlq5mt5sbnoyv726bdanob6gadapdibq",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01NJev1MYrNcv6FV1sfSWLzM",
+          "name": "calculate",
+          "input": {
+            "expression": "340 * 1875"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01XD6tzmqWJJDwtBazZx14uh",
+          "name": "calculate",
+          "input": {
+            "expression": "340 * 1875 * 12 / 100"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01FurWSKGPhYxfMU6YUYLuEZ",
+          "name": "calculate",
+          "input": {
+            "expression": "340 * 1875 - 340 * 1875 * 12 / 100"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2119,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 178,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_bdrk_wlk26y6gpg7adaurkf5c6sdbf753gm2vbd6r46li667hxt4cve5q",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "For 340 units at INR 1875 each, the calculator gave these amounts:\n\n- **Gross:** INR 637,500 (340 × 1875)\n- **12% discount:** INR 76,500\n- **Net:** INR 561,000 (gross minus discount)"
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2526,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 87,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    }
+  ],
+  "tool_results": [
+    {
+      "id": "toolu_bdrk_01NJev1MYrNcv6FV1sfSWLzM",
+      "tool": "calculate",
+      "result": {
+        "ok": true,
+        "data": {
+          "expression": "340 * 1875",
+          "result": "637500",
+          "precision_digits": 28
+        }
+      }
+    },
+    {
+      "id": "toolu_bdrk_01XD6tzmqWJJDwtBazZx14uh",
+      "tool": "calculate",
+      "result": {
+        "ok": true,
+        "data": {
+          "expression": "340 * 1875 * 12 / 100",
+          "result": "76500",
+          "precision_digits": 28
+        }
+      }
+    },
+    {
+      "id": "toolu_bdrk_01FurWSKGPhYxfMU6YUYLuEZ",
+      "tool": "calculate",
+      "result": {
+        "ok": true,
+        "data": {
+          "expression": "340 * 1875 - 340 * 1875 * 12 / 100",
+          "result": "561000",
+          "precision_digits": 28
+        }
+      }
+    }
+  ],
+  "answer": "For 340 units at INR 1875 each, the calculator gave these amounts:\n\n- **Gross:** INR 637,500 (340 × 1875)\n- **12% discount:** INR 76,500\n- **Net:** INR 561,000 (gross minus discount)",
+  "ok": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use calculate for the gross, 12% discount, and net on 340 units at INR 1875 each."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01NJev1MYrNcv6FV1sfSWLzM",
+          "name": "calculate",
+          "input": {
+            "expression": "340 * 1875"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01XD6tzmqWJJDwtBazZx14uh",
+          "name": "calculate",
+          "input": {
+            "expression": "340 * 1875 * 12 / 100"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01FurWSKGPhYxfMU6YUYLuEZ",
+          "name": "calculate",
+          "input": {
+            "expression": "340 * 1875 - 340 * 1875 * 12 / 100"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_bdrk_01NJev1MYrNcv6FV1sfSWLzM",
+          "content": "{\"ok\": true, \"data\": {\"expression\": \"340 * 1875\", \"result\": \"637500\", \"precision_digits\": 28}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_bdrk_01XD6tzmqWJJDwtBazZx14uh",
+          "content": "{\"ok\": true, \"data\": {\"expression\": \"340 * 1875 * 12 / 100\", \"result\": \"76500\", \"precision_digits\": 28}}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_bdrk_01FurWSKGPhYxfMU6YUYLuEZ",
+          "content": "{\"ok\": true, \"data\": {\"expression\": \"340 * 1875 - 340 * 1875 * 12 / 100\", \"result\": \"561000\", \"precision_digits\": 28}}",
+          "is_error": false
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,131 @@
 
 - [Challenge notes and Break it results](NOTES.md)
 
+## Challenge 6 - Tool calling (no framework)
+
+From `desk-ai`, use the existing environment and `.env`. No new dependency:
+
+```powershell
+desk tools "Get the recorded status and line items for order MS-10422." --debug
+```
+
+This experiment is separate from `ask` and `chat`. The new `src/desk/tools.py`
+defines five tools and sends their JSON schemas/descriptions to Bedrock. The model
+chooses calls; Python validates arguments and runs them. Results are returned as
+`tool_result` blocks matching each `tool_use` ID, then the model writes an answer.
+No framework, automatic agent loop, order mutation, or email sending was added.
+
+| Tool | Source and behavior |
+| --- | --- |
+| `get_order(order_id)` | Opens `orders.db` read-only for each call; parameterized SQL reads the order and its items. Unknown IDs return `ORDER_NOT_FOUND`. Recorded database status is not a live carrier location. |
+| `check_stock(sku)` | Reads the current local `catalog.csv` file on each call. Its stock is a file snapshot, not warehouse/reservation-system availability. |
+| `search_catalog(query, filters)` | Exact SKU or all matching query words. Filters: `category`, `in_stock`, `min_price`, `max_price`; prices are USD. Returns up to 10 products and flags truncated results. |
+| `calculate(expression)` | Decimal arithmetic using an AST whitelist, never Python `eval`. Supports `+ - * /`, parentheses, and unary signs; 28 significant digits, bounded expression length/nesting/magnitude. No functions, names, powers, percentages or currency symbols in the expression. |
+| `search_policies(query)` | Wraps the measured Challenge 5 retriever and filters to policies before ranking. Returns up to five source chunks for citations. Requires the existing `desk ingest` index. |
+
+There is **one batch of tool execution** (at most eight calls) and at most two
+outer model requests. Several independent tools in the first model response are
+all handled, including a mix of successes and errors. They execute sequentially;
+no parallel threads are required to support multiple calls in one response.
+The final model request disables tools. A dependent second round is deliberately
+not implemented, and there are no hardcoded order/stock/apology workflows.
+
+Argument, lookup, calculation, and execution failures return structured errors:
+
+```json
+{"ok": false, "error": {"code": "ORDER_NOT_FOUND", "message": "Order MS-99999 was not found in orders.db"}}
+```
+
+The model receives that result with `is_error: true` and can explain the failure.
+It must not fill missing facts from memory. Some schema constraints are enforced
+locally because the provider's strict JSON-schema subset does not support them.
+
+Every call, including failures and blocked calls, is logged with its arguments,
+result, run ID, call ID, UTC time, and duration in
+`src/results/ch06/tool_calls.jsonl`. Each question also saves a separate
+`run_<id>.json` with model responses and the exchange. `--debug` prints arguments
+and results. Protocol completion does not mean every tool/task succeeded: inspect
+the individual `ok` values. `--data-dir PATH` selects another seed folder.
+
+### Done when - run and verify
+
+1. **Database-backed order status**
+
+   ```powershell
+   desk tools "Get the recorded status and line items for order MS-10422." --debug
+   ```
+
+   Confirm the trace contains a successful `get_order` call and `source: orders.db`.
+   The original seed record is `Shipped`, with shipped date `2026-10-30` and
+   carrier `Local Freight`. A changed database should produce its updated record;
+   do not substitute that example for the actual tool result.
+
+2. **Calculator-backed discount arithmetic**
+
+   ```powershell
+   desk tools "Use calculate to show the gross amount, 12% discount, and net amount for 340 units at INR 1875 each." --debug
+   ```
+
+   Verify calculator calls in the log, not just a plausible answer. Expected:
+   gross 637500, discount 76500, net 561000 INR. Expressions can be independent
+   within one batch, e.g. `340 * 1875 * 12 / 100`. No currency conversion occurs.
+
+3. **Unknown order handled gracefully**
+
+   ```powershell
+   desk tools "Get order MS-99999." --debug
+   ```
+
+   Expect a structured `ORDER_NOT_FOUND` result followed by a clear not-found
+   answer, with no invented status or traceback.
+
+Also verify two independent requests together, and the policy wrapper:
+
+```powershell
+desk tools "Get order MS-10422 and separately check stock for SKU MS-VAL-0200. Request both tools together." --debug
+desk tools "Search the policies: what volume discount applies to 60 units of one SKU? Cite the policy." --debug
+```
+
+For the two-call check, the first model response should contain both tool calls;
+the next user message should return both results with their original IDs.
+
+### Break it - expose the one-round limit
+
+```powershell
+desk tools "For every Apex Industries order delayed more than 5 days, check whether the items are back in stock and draft an apology quoting the right policy clause." --debug
+```
+
+The seed customer name is actually **Apex Industrial**. Try that spelling too.
+The five specified tools also do not include listing orders by customer, so this
+request can hit a missing capability before the dependent-round problem. Desk
+must explain that limitation, not claim it checked every order.
+
+To isolate the dependency with an existing order:
+
+```powershell
+desk tools "Get order MS-10422, then check stock for every SKU in its line items. Do not guess the SKUs." --debug
+```
+
+The SKUs are only known after `get_order`. This requires another model/tool round
+to check stock. The current experiment should report the incomplete step rather
+than invent results or silently run a hardcoded sequence. A complete apology
+workflow additionally needs customer-order enumeration, a delay reference date,
+status checks, stock calls, and policy retrieval. Drafting text is not sending it.
+
+**Recorded results:** the three completion checks passed in the user's saved
+runs. The dependent stock test ran only `get_order`; the model then printed
+`<invoke>` markup as text, so no stock checks executed. The original trace is
+`src/results/ch06/run_0d844de09b744ff7802aa1d4231e4685.json`. A display guard now
+preserves such text as `raw_answer`, marks the run incomplete, and explains the
+unexecuted follow-up work. It never executes markup or adds another tool round.
+All 54 local tests pass. A December 2 live rerun
+(`src/results/ch06/run_2648fb114cf048619e381580f0e77606.json`) executed only
+`get_order` and clearly stated that all three dependent stock checks were not
+done. It remained at 1/1 rounds and needed no markup-filter fallback. The full
+Apex break test and optional bad-description comparison remain unrun. See NOTES.
+
+Local tests: `py -m pytest tests/test_tools.py tests/test_rag.py tests/test_structured.py -q`.
+
 ## Challenge 5 - Advanced RAG, measured
 
 From `desk-ai`, using the existing environment and `.env`:

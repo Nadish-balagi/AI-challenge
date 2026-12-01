@@ -267,6 +267,11 @@ def main():
 
     project = Path(__file__).resolve().parents[2]
     seed = project.parent / "meridian_supply_seed_data"
+    tools_parser = subparsers.add_parser("tools", help="Run one direct model/tool round trip (Challenge 6)")
+    tools_parser.add_argument("question")
+    tools_parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
+    tools_parser.add_argument("--data-dir", type=Path, default=seed)
+    tools_parser.add_argument("--debug", action="store_true", help="Print tool arguments and structured results")
     ingest_parser = subparsers.add_parser("ingest", help="Build fixed and structured indexes for policies, emails, and catalog")
     ingest_parser.add_argument("--data-dir", type=Path, default=seed)
     ask_parser.add_argument("--debug", action="store_true", help="Show standalone query, selected features, chunks, and ranking scores")
@@ -307,6 +312,22 @@ def main():
         )
 
     args = parser.parse_args()
+
+    if args.command == "tools":
+        if not args.model:
+            parser.error("Set ANTHROPIC_MODEL or pass --model.")
+        if __package__:
+            from .tools import run_tools
+        else:
+            from tools import run_tools
+        try:
+            result = run_tools(args.question, args.model, args.debug, args.data_dir)
+        except (OSError, ValueError) as error:
+            logging.error("%s", error)
+            sys.exit(1)
+        if not result["ok"]:
+            sys.exit(1)
+        return
 
     if args.command == "rag-eval":
         if __package__:

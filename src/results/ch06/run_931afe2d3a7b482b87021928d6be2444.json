@@ -1,0 +1,147 @@
+{
+  "run_id": "931afe2d3a7b482b87021928d6be2444",
+  "question": "Get order MS-10422.",
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "responses": [
+    {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_bdrk_tkxs2ijmbwf4ki5d4qxjy4ruualeuqasx3qrpujto7jtnyxp7wja",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01VKsLyoM7X3HSGyF8rNis2K",
+          "name": "get_order",
+          "input": {
+            "order_id": "MS-10422"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": "tool_use",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2096,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 53,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_bdrk_czansq5binu53oxodzckoeexh23lkwm7arnxs4bhks2dgisrvu3q",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Order MS-10422 (from orders.db) has these recorded details:\n\n- **Customer:** Evergreen Packaging\n- **Status:** Shipped. This is the recorded database status, not live tracking.\n- **Order date:** 2026-10-23\n- **Required date:** 2026-11-15\n- **Shipped date:** 2026-10-30\n- **Carrier:** Local Freight\n- **Total:** $23,020.01 USD\n\n**Line items**\n\n| SKU | Qty | Unit price | Line total |\n|---|---|---|---|\n| MS-CHE-0248 | 8 | $715.30 | $5,722.40 |\n| MS-PUM-0271 | 5 | $1,683.11 | $8,415.55 |\n| MS-ELE-0205 | 11 | $807.46 | $8,882.06 |\n\nI didn't recalculate the totals. These are the figures as recorded."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2453,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 298,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    }
+  ],
+  "tool_results": [
+    {
+      "id": "toolu_bdrk_01VKsLyoM7X3HSGyF8rNis2K",
+      "tool": "get_order",
+      "result": {
+        "ok": true,
+        "data": {
+          "order": {
+            "id": "MS-10422",
+            "customer": "Evergreen Packaging",
+            "status": "Shipped",
+            "order_date": "2026-10-23",
+            "required_date": "2026-11-15",
+            "shipped_date": "2026-10-30",
+            "carrier": "Local Freight",
+            "total": 23020.01,
+            "currency": "USD"
+          },
+          "items": [
+            {
+              "sku": "MS-CHE-0248",
+              "quantity": 8,
+              "unit_price": 715.3,
+              "line_total": 5722.4
+            },
+            {
+              "sku": "MS-PUM-0271",
+              "quantity": 5,
+              "unit_price": 1683.11,
+              "line_total": 8415.55
+            },
+            {
+              "sku": "MS-ELE-0205",
+              "quantity": 11,
+              "unit_price": 807.46,
+              "line_total": 8882.06
+            }
+          ],
+          "source": "orders.db",
+          "data_kind": "current local database record, not live carrier tracking"
+        }
+      }
+    }
+  ],
+  "answer": "Order MS-10422 (from orders.db) has these recorded details:\n\n- **Customer:** Evergreen Packaging\n- **Status:** Shipped. This is the recorded database status, not live tracking.\n- **Order date:** 2026-10-23\n- **Required date:** 2026-11-15\n- **Shipped date:** 2026-10-30\n- **Carrier:** Local Freight\n- **Total:** $23,020.01 USD\n\n**Line items**\n\n| SKU | Qty | Unit price | Line total |\n|---|---|---|---|\n| MS-CHE-0248 | 8 | $715.30 | $5,722.40 |\n| MS-PUM-0271 | 5 | $1,683.11 | $8,415.55 |\n| MS-ELE-0205 | 11 | $807.46 | $8,882.06 |\n\nI didn't recalculate the totals. These are the figures as recorded.",
+  "ok": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Get order MS-10422."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01VKsLyoM7X3HSGyF8rNis2K",
+          "name": "get_order",
+          "input": {
+            "order_id": "MS-10422"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_bdrk_01VKsLyoM7X3HSGyF8rNis2K",
+          "content": "{\"ok\": true, \"data\": {\"order\": {\"id\": \"MS-10422\", \"customer\": \"Evergreen Packaging\", \"status\": \"Shipped\", \"order_date\": \"2026-10-23\", \"required_date\": \"2026-11-15\", \"shipped_date\": \"2026-10-30\", \"carrier\": \"Local Freight\", \"total\": 23020.01, \"currency\": \"USD\"}, \"items\": [{\"sku\": \"MS-CHE-0248\", \"quantity\": 8, \"unit_price\": 715.3, \"line_total\": 5722.4}, {\"sku\": \"MS-PUM-0271\", \"quantity\": 5, \"unit_price\": 1683.11, \"line_total\": 8415.55}, {\"sku\": \"MS-ELE-0205\", \"quantity\": 11, \"unit_price\": 807.46, \"line_total\": 8882.06}], \"source\": \"orders.db\", \"data_kind\": \"current local database record, not live carrier tracking\"}}",
+          "is_error": false
+        }
+      ]
+    }
+  ]
+}
