@@ -2,6 +2,269 @@
 
 Built with Python, Boto3, Amazon Bedrock, and Claude Sonnet 5.5.
 
+## Challenge 5 - Advanced RAG
+
+Built a 40-question golden set and measured each retrieval change. Kept only
+steps that improved recall, or MRR at the same recall, without errors.
+
+| Step | Recall@5 | MRR@5 | Errors | Kept |
+| --- | ---: | ---: | ---: | --- |
+| Baseline | 0.863 | 0.720 | 0 | Yes |
+| Structure-aware chunks | 0.900 | 0.754 | 0 | Yes |
+| Hybrid search | 0.900 | 0.805 | 0 | Yes |
+| LLM reranking | 0.950 | 0.933 | 1 | No |
+| Query rewriting | 0.975 | 0.900 | 0 | Yes |
+| Effective-date filtering | 0.975 | 0.927 | 0 | Yes |
+
+**Result:** recall reached **97.5%**, above the 85% target. Selected structure,
+hybrid search, rewriting, and date filtering. Reranking was excluded because it
+had an error. These are scores on the golden set used for selection, not held-out
+accuracy; the old Challenge 4 top-four score is not directly comparable.
+
+LLM-judged faithfulness was **1.000 on 38/40 answers**, with two abstentions and
+no generation/judge errors. Five assistant source reviews averaged **0.960**;
+these are explicitly marked assistant-reviewed, not independent human reviews.
+The 2025 policy answer lost points for an overly broad claim about later changes.
+
+**Verified terminal answers**
+
+- Exact SKU `MS-VAL-0200`: **Stainless Steel Ball Valve 1/2 in**, **439.22 USD**,
+  citing `[catalog.csv/MS-VAL-0200#1]`. The exact catalog row ranked first.
+- Current returns policy: **POL-02**, effective **2026-07-01**, supersedes the
+  2025 policy for orders placed on or after that date. The answer cited
+  `[policies/02_returns_2026.md#1]`, gave the 14-day window and 15% fee, and did
+  not assume the order date for MS-10481.
+
+**Learning:** structure helped recall, hybrid search improved ranking, rewriting
+helped follow-ups, and date filtering improved MRR. A higher-scoring reranker was
+not kept with an execution error. Citation correctness and useful answers still
+need review even when retrieval scores are high.
+
+Results are in `src/results/ch05/`. Use `desk rag-eval --report` to print them
+without model calls. The live tracking, discount arithmetic, and cancellation
+break tests are still pending, as is an independent human spot check. Arithmetic
+reference: 340 ? ?1,875 = ?637,500; 12% off = ?76,500; net = ?561,000.
+No tracking or cancellation tool was added. PDF parsing remains optional.
+
+<details>
+<summary>Actual terminal output: report, exact SKU, and current policy</summary>
+
+```text
+(ai_env) PS C:\Users\Hi\Desktop\AI\desk-ai> desk rag-eval --report
+| Step | Recall@5 | MRR@5 | Errors | Keep? |
+| --- | ---: | ---: | ---: | --- |
+| baseline | 0.863 | 0.720 | 0 | yes |
+| structure | 0.900 | 0.754 | 0 | yes |
+| hybrid | 0.900 | 0.805 | 0 | yes |
+| rerank | 0.950 | 0.933 | 1 | no |
+| rewrite | 0.975 | 0.900 | 0 | yes |
+| latest | 0.975 | 0.927 | 0 | yes |
+Selected: structure, hybrid, rewrite, latest
+Recall >= 0.85: met
+LLM-judged faithfulness: 1.000
+Faithfulness coverage: 38 / 40
+Abstentions: 2
+Generation/judge errors: 0
+Manual review file: C:\Users\Hi\Desktop\AI\desk-ai\src\results\ch05\manual_spotcheck.json
+Manual spot checks: 5/5 completed
+Manual mean score: 0.960
+Saved: C:\Users\Hi\Desktop\AI\desk-ai\src\results\ch05
+(ai_env) PS C:\Users\Hi\Desktop\AI\desk-ai> desk ask "Find exact SKU MS-VAL-0200 and give its name and unit price." --debug
+>> 
+Retrieval features: structure, hybrid, rewrite, latest
+Search query: Find exact SKU MS-VAL-0200 and give its name and unit price.
+
+[catalog.csv/MS-VAL-0200#1] ranking score=0.0328
+Document: Stainless Steel Ball Valve 1/2 in
+Source: catalog.csv/MS-VAL-0200
+Section: Document
+Effective date: not specified
+
+SKU: MS-VAL-0200
+Product: Stainless Steel Ball Valve 1/2 in
+Category: Valves
+Unit price (USD): 439.22
+Stock snapshot: 215
+Specs: {"brand": "Meridian Supply", "material": "Stainless Steel", "rating": "40 bar", "size": "1/2 in"}
+
+[catalog.csv/MS-ELE-0365#1] ranking score=0.0161
+Document: Stainless Steel Contactor 2 in
+Source: catalog.csv/MS-ELE-0365
+Section: Document
+Effective date: not specified
+
+SKU: MS-ELE-0365
+Product: Stainless Steel Contactor 2 in
+Category: Electrical
+Unit price (USD): 434.08
+Stock snapshot: 135
+Specs: {"brand": "Meridian Supply", "material": "Stainless Steel", "rating": "25 bar", "size": "2 in"}
+
+[policies/06_hazardous_goods.md#1] ranking score=0.0161
+Document: Hazardous Goods
+Source: policies/06_hazardous_goods.md
+Section: Hazardous Goods
+Effective date: 2026-04-01
+
+**Effective date:** 2026-04-01
+**Document ID:** POL-06
+
+Chemicals and pressurized products may require SDS review and approved carriers. Hazardous goods cannot be shipped by air without compliance approval and cannot be returned without written authorization.
+
+For exceptions, escalate to Customer Operations.
+
+[catalog.csv/MS-ELE-0245#1] ranking score=0.0159
+Document: Stainless Steel Contactor 2 in
+Source: catalog.csv/MS-ELE-0245
+Section: Document
+Effective date: not specified
+
+SKU: MS-ELE-0245
+Product: Stainless Steel Contactor 2 in
+Category: Electrical
+Unit price (USD): 503.64
+Stock snapshot: 182
+Specs: {"brand": "Meridian Supply", "material": "Stainless Steel", "rating": "16 bar", "size": "2 in"}
+
+[policies/10_freight_claims.md#1] ranking score=0.0159
+Document: Freight Damage and Shortage Claims
+Source: policies/10_freight_claims.md
+Section: Freight Damage and Shortage Claims
+Effective date: 2026-03-15
+
+**Effective date:** 2026-03-15
+**Document ID:** POL-10
+
+Visible damage must be recorded on proof of delivery. Report concealed damage or shortages within 5 business days with photos and packing slip.
+
+For exceptions, escalate to Customer Operations.
+INFO: Found credentials in environment variables.
+INFO: Calling Bedrock model global.anthropic.claude-sonnet-5-5 in us-east-1 (attempt 1/3); waiting for response...
+
+Mr.N:
+The SKU MS-VAL-0200 is named Stainless Steel Ball Valve 1/2 in. [catalog.csv/MS-VAL-0200#1]
+Its unit price is 439.22 USD. [catalog.csv/MS-VAL-0200#1]
+
+----------------------------------------
+Usage Information
+----------------------------------------
+Input Tokens  : 1457
+Output Tokens : 93
+Latency       : 1.83 seconds
+Estimated Cost: $0.00384400
+----------------------------------------    desk ask "Which return policy is current, and what does it supersede?" --debugai> 
+Retrieval features: structure, hybrid, rewrite, latest
+Search query: Which return policy is current, and what does it supersede?
+
+[emails/email_004.eml#1] ranking score=0.0323
+Document: Return authorization — MS-10481
+Source: emails/email_004.eml
+Section: Document
+Effective date: not specified
+
+From: purchasing4@deltainfrastructure.example
+To: support@meridiansupply.example
+Date: 2026-11-24
+Subject: Return authorization — MS-10481
+
+Hello team,
+
+We want to return 2 units of MS-FAS-0347 from MS-10481. They are unopened. What is the process? Also, please check the status of MS-10481 and tell us whether the older 30-day return rule still applies.
+
+Thanks,
+Delta Infrastructure Purchasing
+
+[policies/02_returns_2026.md#1] ranking score=0.0315
+Document: Returns Policy — Updated
+Source: policies/02_returns_2026.md
+Section: Returns Policy — Updated
+Effective date: 2026-07-01
+
+**Effective date:** 2026-07-01
+**Document ID:** POL-02
+
+This policy **supersedes the 2025 Returns Policy** for orders placed on or after the effective date. Unused, non-hazardous stock items may be returned within **14 calendar days** of delivery with authorization. A 15% restocking fee applies. Custom items are nonreturnable.
+
+For exceptions, escalate to Customer Operations.
+
+[policies/09_order_changes.md#1] ranking score=0.0315
+Document: Order Changes and Cancellations
+Source: policies/09_order_changes.md
+Section: Order Changes and Cancellations
+Effective date: 2026-06-01
+
+**Effective date:** 2026-06-01
+**Document ID:** POL-09
+
+Customers may request changes before picking starts. After dispatch, returns policy applies. Cancellation of special-order items requires supplier consent.
+
+For exceptions, escalate to Customer Operations.
+
+[emails/email_024.eml#1] ranking score=0.0308
+Document: Return authorization — MS-10821
+Source: emails/email_024.eml
+Section: Document
+Effective date: not specified
+
+From: purchasing4@bluewaterutilities.example
+To: support@meridiansupply.example
+Date: 2026-11-04
+Subject: Return authorization — MS-10821
+
+Hello team,
+
+We want to return 2 units of MS-FAS-0267 from MS-10821. They are unopened. What is the process?
+
+Thanks,
+Bluewater Utilities Purchasing
+
+[emails/email_014.eml#1] ranking score=0.0306
+Document: Return authorization — MS-10651
+Source: emails/email_014.eml
+Section: Document
+Effective date: not specified
+
+From: purchasing4@cedarchemicals.example
+To: support@meridiansupply.example
+Date: 2026-11-14
+Subject: Return authorization — MS-10651
+
+Hello team,
+
+We want to return 2 units of MS-SEN-0294 from MS-10651. They are unopened. What is the process?
+
+Thanks,
+Cedar Chemicals Purchasing
+INFO: Found credentials in environment variables.
+INFO: Calling Bedrock model global.anthropic.claude-sonnet-5-5 in us-east-1 (attempt 1/3); waiting for response...
+
+Mr.N:
+The current returns policy is POL-02, which has an effective date of 2026-07-01. [policies/02_returns_2026.md#1]
+
+It supersedes the 2025 Returns Policy for orders placed on or after that effective date. [policies/02_returns_2026.md#1]
+
+Under POL-02, unused, non-hazardous stock items may be returned within 14 calendar days of delivery with authorization. [policies/02_returns_2026.md#1]
+
+A 15% restocking fee applies, and custom items are nonreturnable. [policies/02_returns_2026.md#1]
+
+The retrieved documents do not include the 2025 policy text, so the older 30-day rule mentioned in a customer email is not confirmed by any policy chunk here. [emails/email_004.eml#1]
+
+The documents do not state the order date for MS-10481, so I cannot say which policy applies to that order. [emails/email_004.eml#1]
+
+If the order was placed on or after 2026-07-01, POL-02 applies. [policies/02_returns_2026.md#1]
+
+----------------------------------------
+Usage Information
+----------------------------------------
+Input Tokens  : 1468
+Output Tokens : 342
+Latency       : 3.32 seconds
+Estimated Cost: $0.00635600
+----------------------------------------
+```
+
+</details>
+
 ## Challenge 4 - Naive RAG
 
 Added one module, `rag.py`: fixed chunks of about 500 tokens with 50 overlap

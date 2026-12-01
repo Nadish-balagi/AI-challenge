@@ -1,0 +1,13 @@
+{
+  "features": [
+    "structure",
+    "hybrid",
+    "rewrite",
+    "latest"
+  ],
+  "metrics": {
+    "recall_at5": 0.975,
+    "mrr": 0.9270833333333334
+  },
+  "golden_sha256": "6367890f9fcc60fe1a18f1d5f41e44234afe752fa67788a7e9486aace381269d"
+}

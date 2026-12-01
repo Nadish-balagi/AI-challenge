@@ -82,7 +82,7 @@ def load_session(name):
     return data["messages"], data["total_tokens"]
 
 
-def start_chat(model, temperature=None, rag=False, debug=False):
+def start_chat(model, temperature=None, rag=False, debug=False, profile="selected"):
 
     client = boto3.client(
         "bedrock-runtime",
@@ -178,7 +178,7 @@ def start_chat(model, temperature=None, rag=False, debug=False):
                     from .rag import grounded_question, cited_answer, SYSTEM_PROMPT as RAG_PROMPT
                 else:
                     from rag import grounded_question, cited_answer, SYSTEM_PROMPT as RAG_PROMPT
-                question, citations = grounded_question(user_input, debug)
+                question, citations = grounded_question(user_input, debug, history=messages[:-1], model=model, profile=profile)
                 request_body["system"] = RAG_PROMPT
                 request_body["messages"] = [*messages[:-1], {"role": "user", "content": question}]
 

@@ -267,9 +267,9 @@ def main():
 
     project = Path(__file__).resolve().parents[2]
     seed = project.parent / "meridian_supply_seed_data"
-    ingest_parser = subparsers.add_parser("ingest", help="Embed policies and emails locally into Chroma")
+    ingest_parser = subparsers.add_parser("ingest", help="Build fixed and structured indexes for policies, emails, and catalog")
     ingest_parser.add_argument("--data-dir", type=Path, default=seed)
-    ask_parser.add_argument("--debug", action="store_true", help="Show retrieved chunks and cosine similarity")
+    ask_parser.add_argument("--debug", action="store_true", help="Show standalone query, selected features, chunks, and ranking scores")
     chat_parser.add_argument("--rag", action="store_true", help="Retrieve policies for each chat question")
     chat_parser.add_argument("--debug", action="store_true", help="Show retrieved chunks in RAG chat")
     extract_parser = subparsers.add_parser("extract", help="Extract schema-validated requests from email files")
@@ -281,8 +281,17 @@ def main():
     accuracy_parser.add_argument("--results", type=Path, default=project / "src/results/ch03/results.jsonl")
     accuracy_parser.add_argument("--labels", type=Path, default=project / "tests/order_labels.json")
     accuracy_parser.add_argument("--catalog", type=Path, default=seed / "catalog.csv")
+    eval_parser = subparsers.add_parser("rag-eval", help="Measure retrieval ablations on the 40-question golden set")
+    eval_parser.add_argument("--golden", type=Path, default=project / "tests/rag_golden.json")
+    eval_parser.add_argument("--output-dir", type=Path, default=project / "src/results/ch05")
+    eval_parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
+    eval_parser.add_argument("--judge", action="store_true", help="Also generate answers, judge faithfulness, and prepare five manual checks")
+    eval_parser.add_argument("--report", action="store_true", help="Print a saved report without model calls")
 
     for command_parser in (ask_parser, chat_parser):
+
+        command_parser.add_argument("--profile", choices=("selected", "baseline", "advanced"), default="selected",
+                                    help="Use measured accepted features, baseline, or all advanced features")
 
         command_parser.add_argument(
             "--model",
@@ -298,6 +307,23 @@ def main():
         )
 
     args = parser.parse_args()
+
+    if args.command == "rag-eval":
+        if __package__:
+            from .rag_eval import evaluate, print_report
+        else:
+            from rag_eval import evaluate, print_report
+        try:
+            if args.report:
+                print_report(args.output_dir)
+            else:
+                if not args.model:
+                    parser.error("Set ANTHROPIC_MODEL or pass --model for reranking, rewriting, and judging.")
+                evaluate(args.model, args.golden, args.output_dir, args.judge)
+        except (OSError, ValueError, BotoCoreError, ClientError) as error:
+            logging.error("%s", error)
+            sys.exit(1)
+        return
 
     if args.command == "ingest":
         if __package__:
@@ -345,7 +371,7 @@ def main():
         else:
             from rag import grounded_question, SYSTEM_PROMPT as RAG_PROMPT
         try:
-            question, citations = grounded_question(args.question, args.debug)
+            question, citations = grounded_question(args.question, args.debug, model=args.model, profile=args.profile)
             success = ask_model(question, args.model, args.temperature, RAG_PROMPT, citations)
         except (OSError, ValueError, BotoCoreError, ClientError) as error:
             logging.error("%s", error)
@@ -361,6 +387,7 @@ def main():
             args.temperature,
             rag=args.rag,
             debug=args.debug,
+            profile=args.profile,
         )
 
 

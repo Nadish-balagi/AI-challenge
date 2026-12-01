@@ -1,0 +1,5914 @@
+{
+  "questions": 40,
+  "golden_sha256": "6367890f9fcc60fe1a18f1d5f41e44234afe752fa67788a7e9486aace381269d",
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "steps": [
+    {
+      "step": "baseline",
+      "features": [],
+      "recall_at5": 0.8625,
+      "mrr": 0.7195833333333332,
+      "errors": 0,
+      "kept": true,
+      "queries": [
+        {
+          "id": "q01",
+          "question": "What is the current return window for unused stock items?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/12_backorders.md#1",
+            "emails/email_004.eml#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "What is the current return window for unused stock items?"
+        },
+        {
+          "id": "q02",
+          "question": "What return window applied to orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What return window applied to orders placed in 2025?"
+        },
+        {
+          "id": "q03",
+          "question": "What restocking fee applies under the updated returns policy?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_019.eml#1",
+            "emails/email_004.eml#1",
+            "emails/email_029.eml#1"
+          ],
+          "query": "What restocking fee applies under the updated returns policy?"
+        },
+        {
+          "id": "q04",
+          "question": "What was the restocking fee for orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_003.eml#1",
+            "emails/email_019.eml#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "What was the restocking fee for orders placed in 2025?"
+        },
+        {
+          "id": "q05",
+          "question": "Under the updated policy, can custom items be returned?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "Under the updated policy, can custom items be returned?"
+        },
+        {
+          "id": "q06",
+          "question": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other.",
+          "relevant": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "emails/email_019.eml#1",
+            "policies/03_warranty.md#1",
+            "emails/email_017.eml#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other."
+        },
+        {
+          "id": "q07",
+          "question": "How many months after delivery are manufacturing defects covered?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "query": "How many months after delivery are manufacturing defects covered?"
+        },
+        {
+          "id": "q08",
+          "question": "Does warranty cover wear, incorrect installation or chemical incompatibility?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/13_product_compatibility.md#1",
+            "policies/10_freight_claims.md#1",
+            "emails/email_015.eml#1",
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "query": "Does warranty cover wear, incorrect installation or chemical incompatibility?"
+        },
+        {
+          "id": "q09",
+          "question": "What evidence is required for a warranty claim?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/11_service_levels.md#1",
+            "emails/email_015.eml#1",
+            "policies/01_returns_2025.md#1"
+          ],
+          "query": "What evidence is required for a warranty claim?"
+        },
+        {
+          "id": "q10",
+          "question": "How long do domestic stock orders take to dispatch?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "How long do domestic stock orders take to dispatch?"
+        },
+        {
+          "id": "q11",
+          "question": "When is tracking supplied after a domestic shipment?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "policies/05_international_shipping.md#1",
+            "emails/email_002.eml#1",
+            "policies/02_returns_2026.md#1",
+            "policies/10_freight_claims.md#1"
+          ],
+          "query": "When is tracking supplied after a domestic shipment?"
+        },
+        {
+          "id": "q12",
+          "question": "What details are required for export orders?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "policies/12_backorders.md#1",
+            "emails/email_003.eml#1",
+            "emails/email_014.eml#1",
+            "emails/email_020.eml#1"
+          ],
+          "query": "What details are required for export orders?"
+        },
+        {
+          "id": "q13",
+          "question": "Who pays import duties and taxes unless the quote says otherwise?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "emails/email_027.eml#1",
+            "emails/email_001.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_017.eml#1"
+          ],
+          "query": "Who pays import duties and taxes unless the quote says otherwise?"
+        },
+        {
+          "id": "q14",
+          "question": "Can hazardous goods be shipped by air without compliance approval?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/12_backorders.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/05_international_shipping.md#1"
+          ],
+          "query": "Can hazardous goods be shipped by air without compliance approval?"
+        },
+        {
+          "id": "q15",
+          "question": "What authorization is needed to return hazardous goods?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "What authorization is needed to return hazardous goods?"
+        },
+        {
+          "id": "q16",
+          "question": "What discount applies to 30 units of one eligible SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "catalog.csv/MS-FIT-0372#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "What discount applies to 30 units of one eligible SKU?"
+        },
+        {
+          "id": "q17",
+          "question": "What volume discount applies to 60 units of one SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_009.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "catalog.csv/MS-CHE-0358#1"
+          ],
+          "query": "What volume discount applies to 60 units of one SKU?"
+        },
+        {
+          "id": "q18",
+          "question": "Can a volume discount be combined with a negotiated contract?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_009.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_007.eml#1"
+          ],
+          "query": "Can a volume discount be combined with a negotiated contract?"
+        },
+        {
+          "id": "q19",
+          "question": "Are volume discounts calculated across mixed SKUs or separately per SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "catalog.csv/MS-FIT-0372#1"
+          ],
+          "query": "Are volume discounts calculated across mixed SKUs or separately per SKU?"
+        },
+        {
+          "id": "q20",
+          "question": "What payment terms do approved business accounts receive?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_024.eml#1",
+            "emails/email_004.eml#1",
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "query": "What payment terms do approved business accounts receive?"
+        },
+        {
+          "id": "q21",
+          "question": "Do new customer accounts receive credit before approval?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "policies/11_service_levels.md#1",
+            "emails/email_024.eml#1",
+            "policies/09_order_changes.md#1",
+            "policies/01_returns_2025.md#1"
+          ],
+          "query": "Do new customer accounts receive credit before approval?"
+        },
+        {
+          "id": "q22",
+          "question": "When can an order be changed, and what happens after dispatch?",
+          "relevant": [
+            "policies/09_order_changes.md#1"
+          ],
+          "retrieved": [
+            "policies/09_order_changes.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/12_backorders.md#1",
+            "policies/01_returns_2025.md#1"
+          ],
+          "query": "When can an order be changed, and what happens after dispatch?"
+        },
+        {
+          "id": "q23",
+          "question": "How soon must concealed freight damage or shortages be reported and with what evidence?",
+          "relevant": [
+            "policies/10_freight_claims.md#1"
+          ],
+          "retrieved": [
+            "policies/10_freight_claims.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "How soon must concealed freight damage or shortages be reported and with what evidence?"
+        },
+        {
+          "id": "q24",
+          "question": "What is the first-response target when production has stopped?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/11_service_levels.md#1",
+            "emails/email_012.eml#1",
+            "emails/email_002.eml#1",
+            "emails/email_022.eml#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "What is the first-response target when production has stopped?"
+        },
+        {
+          "id": "q25",
+          "question": "What is the response target for a leak or exposure?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-CHE-0338#1",
+            "catalog.csv/MS-CHE-0218#1",
+            "catalog.csv/MS-SAF-0386#1",
+            "catalog.csv/MS-SAF-0266#1",
+            "policies/10_freight_claims.md#1"
+          ],
+          "query": "What is the response target for a leak or exposure?"
+        },
+        {
+          "id": "q26",
+          "question": "Can available lines ship separately from backordered items, and who approves extra freight?",
+          "relevant": [
+            "policies/12_backorders.md#1"
+          ],
+          "retrieved": [
+            "policies/12_backorders.md#1",
+            "emails/email_020.eml#1",
+            "emails/email_024.eml#1",
+            "emails/email_010.eml#1",
+            "emails/email_030.eml#1"
+          ],
+          "query": "Can available lines ship separately from backordered items, and who approves extra freight?"
+        },
+        {
+          "id": "q27",
+          "question": "Can a chemical or safety-critical component be substituted without written customer approval?",
+          "relevant": [
+            "policies/13_product_compatibility.md#1"
+          ],
+          "retrieved": [
+            "policies/13_product_compatibility.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/03_warranty.md#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "Can a chemical or safety-critical component be substituted without written customer approval?"
+        },
+        {
+          "id": "q28",
+          "question": "Find exact SKU MS-VAL-0200 and give its product name and unit price.",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-ELE-0245#1",
+            "catalog.csv/MS-ELE-0205#1",
+            "catalog.csv/MS-ELE-0325#1",
+            "catalog.csv/MS-VAL-0280#1",
+            "catalog.csv/MS-VAL-0230#1"
+          ],
+          "query": "Find exact SKU MS-VAL-0200 and give its product name and unit price."
+        },
+        {
+          "id": "q29",
+          "question": "What is the stock recorded in the catalog for MS-PUM-0201?",
+          "relevant": [
+            "catalog.csv/MS-PUM-0201#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-PUM-0221#1",
+            "catalog.csv/MS-PUM-0341#1",
+            "catalog.csv/MS-PUM-0301#1",
+            "catalog.csv/MS-PUM-0271#1",
+            "catalog.csv/MS-PUM-0351#1"
+          ],
+          "query": "What is the stock recorded in the catalog for MS-PUM-0201?"
+        },
+        {
+          "id": "q30",
+          "question": "What material and size are specified for MS-FIT-0202?",
+          "relevant": [
+            "catalog.csv/MS-FIT-0202#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-FIT-0212#1",
+            "catalog.csv/MS-FIT-0362#1",
+            "catalog.csv/MS-FIT-0302#1",
+            "catalog.csv/MS-FIT-0202#1",
+            "catalog.csv/MS-FIT-0262#1"
+          ],
+          "query": "What material and size are specified for MS-FIT-0202?"
+        },
+        {
+          "id": "q31",
+          "question": "What pressure rating is listed for MS-VAL-0200?",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-SEN-0284#1",
+            "catalog.csv/MS-SEN-0204#1",
+            "catalog.csv/MS-SEN-0364#1",
+            "catalog.csv/MS-SEN-0244#1",
+            "catalog.csv/MS-SEN-0324#1"
+          ],
+          "query": "What pressure rating is listed for MS-VAL-0200?"
+        },
+        {
+          "id": "q32",
+          "question": "Which products and quantities did Pioneer Process request under MS-10464?",
+          "relevant": [
+            "emails/email_003.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_003.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_013.eml#1",
+            "emails/email_027.eml#1",
+            "emails/email_017.eml#1"
+          ],
+          "query": "Which products and quantities did Pioneer Process request under MS-10464?"
+        },
+        {
+          "id": "q33",
+          "question": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?",
+          "relevant": [
+            "emails/email_006.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_006.eml#1",
+            "catalog.csv/MS-VAL-0240#1",
+            "catalog.csv/MS-VAL-0340#1",
+            "catalog.csv/MS-VAL-0290#1",
+            "catalog.csv/MS-VAL-0390#1"
+          ],
+          "query": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?"
+        },
+        {
+          "id": "q34",
+          "question": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?",
+          "relevant": [
+            "emails/email_029.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_021.eml#1",
+            "emails/email_011.eml#1",
+            "catalog.csv/MS-SEN-0294#1",
+            "catalog.csv/MS-SEN-0374#1"
+          ],
+          "query": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?"
+        },
+        {
+          "id": "q35",
+          "question": "What went wrong with the goods received under MS-10549?",
+          "relevant": [
+            "emails/email_008.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_007.eml#1",
+            "emails/email_008.eml#1",
+            "emails/email_017.eml#1",
+            "emails/email_025.eml#1",
+            "emails/email_029.eml#1"
+          ],
+          "query": "What went wrong with the goods received under MS-10549?"
+        },
+        {
+          "id": "q36",
+          "question": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?",
+          "relevant": [
+            "emails/email_012.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_012.eml#1",
+            "emails/email_002.eml#1",
+            "emails/email_022.eml#1",
+            "emails/email_016.eml#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?"
+        },
+        {
+          "id": "q37",
+          "question": "What about for 30?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_009.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "catalog.csv/MS-PIP-0233#1"
+          ],
+          "query": "What about for 30?"
+        },
+        {
+          "id": "q38",
+          "question": "What documents do I need?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "policies/11_service_levels.md#1",
+            "emails/email_024.eml#1",
+            "policies/01_returns_2025.md#1",
+            "policies/03_warranty.md#1"
+          ],
+          "query": "What documents do I need?"
+        },
+        {
+          "id": "q39",
+          "question": "Who pays them?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "emails/email_007.eml#1",
+            "emails/email_024.eml#1",
+            "emails/email_017.eml#1",
+            "emails/email_009.eml#1",
+            "catalog.csv/MS-FAS-0257#1"
+          ],
+          "query": "Who pays them?"
+        },
+        {
+          "id": "q40",
+          "question": "And if my order was placed on August 1, 2026?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_003.eml#1",
+            "policies/05_international_shipping.md#1"
+          ],
+          "query": "And if my order was placed on August 1, 2026?"
+        }
+      ]
+    },
+    {
+      "step": "structure",
+      "features": [
+        "structure"
+      ],
+      "recall_at5": 0.9,
+      "mrr": 0.7541666666666667,
+      "errors": 0,
+      "kept": true,
+      "queries": [
+        {
+          "id": "q01",
+          "question": "What is the current return window for unused stock items?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/12_backorders.md#1",
+            "emails/email_019.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "What is the current return window for unused stock items?"
+        },
+        {
+          "id": "q02",
+          "question": "What return window applied to orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_003.eml#1"
+          ],
+          "query": "What return window applied to orders placed in 2025?"
+        },
+        {
+          "id": "q03",
+          "question": "What restocking fee applies under the updated returns policy?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_019.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What restocking fee applies under the updated returns policy?"
+        },
+        {
+          "id": "q04",
+          "question": "What was the restocking fee for orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "emails/email_003.eml#1",
+            "policies/01_returns_2025.md#1",
+            "policies/12_backorders.md#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "What was the restocking fee for orders placed in 2025?"
+        },
+        {
+          "id": "q05",
+          "question": "Under the updated policy, can custom items be returned?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "Under the updated policy, can custom items be returned?"
+        },
+        {
+          "id": "q06",
+          "question": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other.",
+          "relevant": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/03_warranty.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/08_credit_terms.md#1"
+          ],
+          "query": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other."
+        },
+        {
+          "id": "q07",
+          "question": "How many months after delivery are manufacturing defects covered?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "query": "How many months after delivery are manufacturing defects covered?"
+        },
+        {
+          "id": "q08",
+          "question": "Does warranty cover wear, incorrect installation or chemical incompatibility?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/13_product_compatibility.md#1",
+            "policies/10_freight_claims.md#1",
+            "emails/email_015.eml#1",
+            "emails/email_025.eml#1"
+          ],
+          "query": "Does warranty cover wear, incorrect installation or chemical incompatibility?"
+        },
+        {
+          "id": "q09",
+          "question": "What evidence is required for a warranty claim?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/11_service_levels.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "What evidence is required for a warranty claim?"
+        },
+        {
+          "id": "q10",
+          "question": "How long do domestic stock orders take to dispatch?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "How long do domestic stock orders take to dispatch?"
+        },
+        {
+          "id": "q11",
+          "question": "When is tracking supplied after a domestic shipment?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "policies/05_international_shipping.md#1",
+            "emails/email_002.eml#1",
+            "emails/email_022.eml#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "When is tracking supplied after a domestic shipment?"
+        },
+        {
+          "id": "q12",
+          "question": "What details are required for export orders?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "policies/12_backorders.md#1",
+            "emails/email_003.eml#1",
+            "emails/email_014.eml#1",
+            "emails/email_023.eml#1"
+          ],
+          "query": "What details are required for export orders?"
+        },
+        {
+          "id": "q13",
+          "question": "Who pays import duties and taxes unless the quote says otherwise?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "emails/email_001.eml#1",
+            "policies/12_backorders.md#1",
+            "emails/email_027.eml#1",
+            "emails/email_002.eml#1"
+          ],
+          "query": "Who pays import duties and taxes unless the quote says otherwise?"
+        },
+        {
+          "id": "q14",
+          "question": "Can hazardous goods be shipped by air without compliance approval?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "policies/12_backorders.md#1",
+            "policies/05_international_shipping.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Can hazardous goods be shipped by air without compliance approval?"
+        },
+        {
+          "id": "q15",
+          "question": "What authorization is needed to return hazardous goods?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_014.eml#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What authorization is needed to return hazardous goods?"
+        },
+        {
+          "id": "q16",
+          "question": "What discount applies to 30 units of one eligible SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "catalog.csv/MS-SEN-0394#1"
+          ],
+          "query": "What discount applies to 30 units of one eligible SKU?"
+        },
+        {
+          "id": "q17",
+          "question": "What volume discount applies to 60 units of one SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_009.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "catalog.csv/MS-FIT-0372#1"
+          ],
+          "query": "What volume discount applies to 60 units of one SKU?"
+        },
+        {
+          "id": "q18",
+          "question": "Can a volume discount be combined with a negotiated contract?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_027.eml#1"
+          ],
+          "query": "Can a volume discount be combined with a negotiated contract?"
+        },
+        {
+          "id": "q19",
+          "question": "Are volume discounts calculated across mixed SKUs or separately per SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "catalog.csv/MS-FIT-0372#1"
+          ],
+          "query": "Are volume discounts calculated across mixed SKUs or separately per SKU?"
+        },
+        {
+          "id": "q20",
+          "question": "What payment terms do approved business accounts receive?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "emails/email_024.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What payment terms do approved business accounts receive?"
+        },
+        {
+          "id": "q21",
+          "question": "Do new customer accounts receive credit before approval?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "policies/11_service_levels.md#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_024.eml#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "Do new customer accounts receive credit before approval?"
+        },
+        {
+          "id": "q22",
+          "question": "When can an order be changed, and what happens after dispatch?",
+          "relevant": [
+            "policies/09_order_changes.md#1"
+          ],
+          "retrieved": [
+            "policies/09_order_changes.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/12_backorders.md#1",
+            "policies/01_returns_2025.md#1"
+          ],
+          "query": "When can an order be changed, and what happens after dispatch?"
+        },
+        {
+          "id": "q23",
+          "question": "How soon must concealed freight damage or shortages be reported and with what evidence?",
+          "relevant": [
+            "policies/10_freight_claims.md#1"
+          ],
+          "retrieved": [
+            "policies/10_freight_claims.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/12_backorders.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "How soon must concealed freight damage or shortages be reported and with what evidence?"
+        },
+        {
+          "id": "q24",
+          "question": "What is the first-response target when production has stopped?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/11_service_levels.md#1",
+            "emails/email_012.eml#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_022.eml#1",
+            "emails/email_002.eml#1"
+          ],
+          "query": "What is the first-response target when production has stopped?"
+        },
+        {
+          "id": "q25",
+          "question": "What is the response target for a leak or exposure?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/10_freight_claims.md#1",
+            "policies/11_service_levels.md#1",
+            "catalog.csv/MS-CHE-0338#1",
+            "catalog.csv/MS-CHE-0218#1",
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "query": "What is the response target for a leak or exposure?"
+        },
+        {
+          "id": "q26",
+          "question": "Can available lines ship separately from backordered items, and who approves extra freight?",
+          "relevant": [
+            "policies/12_backorders.md#1"
+          ],
+          "retrieved": [
+            "policies/12_backorders.md#1",
+            "policies/05_international_shipping.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/10_freight_claims.md#1"
+          ],
+          "query": "Can available lines ship separately from backordered items, and who approves extra freight?"
+        },
+        {
+          "id": "q27",
+          "question": "Can a chemical or safety-critical component be substituted without written customer approval?",
+          "relevant": [
+            "policies/13_product_compatibility.md#1"
+          ],
+          "retrieved": [
+            "policies/13_product_compatibility.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "emails/email_010.eml#1",
+            "policies/03_warranty.md#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "Can a chemical or safety-critical component be substituted without written customer approval?"
+        },
+        {
+          "id": "q28",
+          "question": "Find exact SKU MS-VAL-0200 and give its product name and unit price.",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-VAL-0200#1",
+            "catalog.csv/MS-VAL-0230#1",
+            "catalog.csv/MS-ELE-0365#1",
+            "catalog.csv/MS-VAL-0350#1",
+            "catalog.csv/MS-VAL-0300#1"
+          ],
+          "query": "Find exact SKU MS-VAL-0200 and give its product name and unit price."
+        },
+        {
+          "id": "q29",
+          "question": "What is the stock recorded in the catalog for MS-PUM-0201?",
+          "relevant": [
+            "catalog.csv/MS-PUM-0201#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-PUM-0221#1",
+            "catalog.csv/MS-PUM-0341#1",
+            "catalog.csv/MS-PUM-0301#1",
+            "catalog.csv/MS-PUM-0271#1",
+            "catalog.csv/MS-PUM-0311#1"
+          ],
+          "query": "What is the stock recorded in the catalog for MS-PUM-0201?"
+        },
+        {
+          "id": "q30",
+          "question": "What material and size are specified for MS-FIT-0202?",
+          "relevant": [
+            "catalog.csv/MS-FIT-0202#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-FIT-0212#1",
+            "catalog.csv/MS-FIT-0302#1",
+            "catalog.csv/MS-FIT-0252#1",
+            "catalog.csv/MS-FIT-0202#1",
+            "catalog.csv/MS-FIT-0352#1"
+          ],
+          "query": "What material and size are specified for MS-FIT-0202?"
+        },
+        {
+          "id": "q31",
+          "question": "What pressure rating is listed for MS-VAL-0200?",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-SEN-0284#1",
+            "catalog.csv/MS-SEN-0204#1",
+            "catalog.csv/MS-SEN-0244#1",
+            "catalog.csv/MS-SEN-0364#1",
+            "catalog.csv/MS-SEN-0324#1"
+          ],
+          "query": "What pressure rating is listed for MS-VAL-0200?"
+        },
+        {
+          "id": "q32",
+          "question": "Which products and quantities did Pioneer Process request under MS-10464?",
+          "relevant": [
+            "emails/email_003.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_013.eml#1",
+            "emails/email_003.eml#1",
+            "emails/email_009.eml#1",
+            "emails/email_017.eml#1"
+          ],
+          "query": "Which products and quantities did Pioneer Process request under MS-10464?"
+        },
+        {
+          "id": "q33",
+          "question": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?",
+          "relevant": [
+            "emails/email_006.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_006.eml#1",
+            "catalog.csv/MS-VAL-0240#1",
+            "catalog.csv/MS-VAL-0390#1",
+            "catalog.csv/MS-VAL-0290#1",
+            "catalog.csv/MS-VAL-0340#1"
+          ],
+          "query": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?"
+        },
+        {
+          "id": "q34",
+          "question": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?",
+          "relevant": [
+            "emails/email_029.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_021.eml#1",
+            "emails/email_011.eml#1",
+            "catalog.csv/MS-SEN-0334#1",
+            "catalog.csv/MS-SEN-0324#1"
+          ],
+          "query": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?"
+        },
+        {
+          "id": "q35",
+          "question": "What went wrong with the goods received under MS-10549?",
+          "relevant": [
+            "emails/email_008.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_008.eml#1",
+            "emails/email_007.eml#1",
+            "emails/email_025.eml#1",
+            "policies/10_freight_claims.md#1",
+            "emails/email_017.eml#1"
+          ],
+          "query": "What went wrong with the goods received under MS-10549?"
+        },
+        {
+          "id": "q36",
+          "question": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?",
+          "relevant": [
+            "emails/email_012.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_012.eml#1",
+            "emails/email_016.eml#1",
+            "emails/email_002.eml#1",
+            "emails/email_022.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?"
+        },
+        {
+          "id": "q37",
+          "question": "What about for 30?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_009.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "catalog.csv/MS-PIP-0313#1"
+          ],
+          "query": "What about for 30?"
+        },
+        {
+          "id": "q38",
+          "question": "What documents do I need?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "emails/email_024.eml#1",
+            "policies/05_international_shipping.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_011.eml#1",
+            "policies/11_service_levels.md#1"
+          ],
+          "query": "What documents do I need?"
+        },
+        {
+          "id": "q39",
+          "question": "Who pays them?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "emails/email_007.eml#1",
+            "policies/10_freight_claims.md#1",
+            "policies/08_credit_terms.md#1",
+            "emails/email_017.eml#1",
+            "emails/email_024.eml#1"
+          ],
+          "query": "Who pays them?"
+        },
+        {
+          "id": "q40",
+          "question": "And if my order was placed on August 1, 2026?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1",
+            "emails/email_003.eml#1",
+            "policies/02_returns_2026.md#1",
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "query": "And if my order was placed on August 1, 2026?"
+        }
+      ]
+    },
+    {
+      "step": "hybrid",
+      "features": [
+        "structure",
+        "hybrid"
+      ],
+      "recall_at5": 0.9,
+      "mrr": 0.805,
+      "errors": 0,
+      "kept": true,
+      "queries": [
+        {
+          "id": "q01",
+          "question": "What is the current return window for unused stock items?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_014.eml#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "What is the current return window for unused stock items?"
+        },
+        {
+          "id": "q02",
+          "question": "What return window applied to orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_024.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "What return window applied to orders placed in 2025?"
+        },
+        {
+          "id": "q03",
+          "question": "What restocking fee applies under the updated returns policy?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_019.eml#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "What restocking fee applies under the updated returns policy?"
+        },
+        {
+          "id": "q04",
+          "question": "What was the restocking fee for orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_007.eml#1",
+            "emails/email_017.eml#1",
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "query": "What was the restocking fee for orders placed in 2025?"
+        },
+        {
+          "id": "q05",
+          "question": "Under the updated policy, can custom items be returned?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/12_backorders.md#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "Under the updated policy, can custom items be returned?"
+        },
+        {
+          "id": "q06",
+          "question": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other.",
+          "relevant": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_019.eml#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_029.eml#1"
+          ],
+          "query": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other."
+        },
+        {
+          "id": "q07",
+          "question": "How many months after delivery are manufacturing defects covered?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "query": "How many months after delivery are manufacturing defects covered?"
+        },
+        {
+          "id": "q08",
+          "question": "Does warranty cover wear, incorrect installation or chemical incompatibility?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/13_product_compatibility.md#1",
+            "policies/10_freight_claims.md#1",
+            "catalog.csv/MS-SAF-0336#1",
+            "catalog.csv/MS-SAF-0216#1"
+          ],
+          "query": "Does warranty cover wear, incorrect installation or chemical incompatibility?"
+        },
+        {
+          "id": "q09",
+          "question": "What evidence is required for a warranty claim?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/11_service_levels.md#1",
+            "emails/email_002.eml#1"
+          ],
+          "query": "What evidence is required for a warranty claim?"
+        },
+        {
+          "id": "q10",
+          "question": "How long do domestic stock orders take to dispatch?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/05_international_shipping.md#1",
+            "policies/01_returns_2025.md#1"
+          ],
+          "query": "How long do domestic stock orders take to dispatch?"
+        },
+        {
+          "id": "q11",
+          "question": "When is tracking supplied after a domestic shipment?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "emails/email_002.eml#1",
+            "emails/email_022.eml#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_012.eml#1"
+          ],
+          "query": "When is tracking supplied after a domestic shipment?"
+        },
+        {
+          "id": "q12",
+          "question": "What details are required for export orders?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "emails/email_014.eml#1",
+            "policies/04_domestic_shipping.md#1",
+            "emails/email_024.eml#1",
+            "emails/email_003.eml#1"
+          ],
+          "query": "What details are required for export orders?"
+        },
+        {
+          "id": "q13",
+          "question": "Who pays import duties and taxes unless the quote says otherwise?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "emails/email_001.eml#1",
+            "emails/email_019.eml#1",
+            "policies/12_backorders.md#1",
+            "policies/10_freight_claims.md#1"
+          ],
+          "query": "Who pays import duties and taxes unless the quote says otherwise?"
+        },
+        {
+          "id": "q14",
+          "question": "Can hazardous goods be shipped by air without compliance approval?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "policies/12_backorders.md#1",
+            "policies/05_international_shipping.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Can hazardous goods be shipped by air without compliance approval?"
+        },
+        {
+          "id": "q15",
+          "question": "What authorization is needed to return hazardous goods?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "emails/email_014.eml#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_024.eml#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What authorization is needed to return hazardous goods?"
+        },
+        {
+          "id": "q16",
+          "question": "What discount applies to 30 units of one eligible SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_009.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What discount applies to 30 units of one eligible SKU?"
+        },
+        {
+          "id": "q17",
+          "question": "What volume discount applies to 60 units of one SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_009.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_029.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What volume discount applies to 60 units of one SKU?"
+        },
+        {
+          "id": "q18",
+          "question": "Can a volume discount be combined with a negotiated contract?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "Can a volume discount be combined with a negotiated contract?"
+        },
+        {
+          "id": "q19",
+          "question": "Are volume discounts calculated across mixed SKUs or separately per SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Are volume discounts calculated across mixed SKUs or separately per SKU?"
+        },
+        {
+          "id": "q20",
+          "question": "What payment terms do approved business accounts receive?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "emails/email_024.eml#1",
+            "emails/email_014.eml#1",
+            "policies/11_service_levels.md#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What payment terms do approved business accounts receive?"
+        },
+        {
+          "id": "q21",
+          "question": "Do new customer accounts receive credit before approval?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/11_service_levels.md#1",
+            "policies/12_backorders.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Do new customer accounts receive credit before approval?"
+        },
+        {
+          "id": "q22",
+          "question": "When can an order be changed, and what happens after dispatch?",
+          "relevant": [
+            "policies/09_order_changes.md#1"
+          ],
+          "retrieved": [
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1",
+            "emails/email_003.eml#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "When can an order be changed, and what happens after dispatch?"
+        },
+        {
+          "id": "q23",
+          "question": "How soon must concealed freight damage or shortages be reported and with what evidence?",
+          "relevant": [
+            "policies/10_freight_claims.md#1"
+          ],
+          "retrieved": [
+            "policies/10_freight_claims.md#1",
+            "policies/12_backorders.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1"
+          ],
+          "query": "How soon must concealed freight damage or shortages be reported and with what evidence?"
+        },
+        {
+          "id": "q24",
+          "question": "What is the first-response target when production has stopped?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/11_service_levels.md#1",
+            "emails/email_012.eml#1",
+            "emails/email_022.eml#1",
+            "emails/email_002.eml#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "What is the first-response target when production has stopped?"
+        },
+        {
+          "id": "q25",
+          "question": "What is the response target for a leak or exposure?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/11_service_levels.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/02_returns_2026.md#1",
+            "catalog.csv/MS-CHE-0338#1",
+            "emails/email_012.eml#1"
+          ],
+          "query": "What is the response target for a leak or exposure?"
+        },
+        {
+          "id": "q26",
+          "question": "Can available lines ship separately from backordered items, and who approves extra freight?",
+          "relevant": [
+            "policies/12_backorders.md#1"
+          ],
+          "retrieved": [
+            "policies/12_backorders.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "Can available lines ship separately from backordered items, and who approves extra freight?"
+        },
+        {
+          "id": "q27",
+          "question": "Can a chemical or safety-critical component be substituted without written customer approval?",
+          "relevant": [
+            "policies/13_product_compatibility.md#1"
+          ],
+          "retrieved": [
+            "policies/13_product_compatibility.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/11_service_levels.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "Can a chemical or safety-critical component be substituted without written customer approval?"
+        },
+        {
+          "id": "q28",
+          "question": "Find exact SKU MS-VAL-0200 and give its product name and unit price.",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-VAL-0200#1",
+            "catalog.csv/MS-VAL-0230#1",
+            "policies/13_product_compatibility.md#1",
+            "catalog.csv/MS-ELE-0365#1",
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "query": "Find exact SKU MS-VAL-0200 and give its product name and unit price."
+        },
+        {
+          "id": "q29",
+          "question": "What is the stock recorded in the catalog for MS-PUM-0201?",
+          "relevant": [
+            "catalog.csv/MS-PUM-0201#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-PUM-0221#1",
+            "emails/email_004.eml#1",
+            "catalog.csv/MS-PUM-0341#1",
+            "emails/email_014.eml#1",
+            "catalog.csv/MS-PUM-0301#1"
+          ],
+          "query": "What is the stock recorded in the catalog for MS-PUM-0201?"
+        },
+        {
+          "id": "q30",
+          "question": "What material and size are specified for MS-FIT-0202?",
+          "relevant": [
+            "catalog.csv/MS-FIT-0202#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-FIT-0202#1",
+            "catalog.csv/MS-FIT-0212#1",
+            "policies/03_warranty.md#1",
+            "catalog.csv/MS-FIT-0302#1",
+            "policies/05_international_shipping.md#1"
+          ],
+          "query": "What material and size are specified for MS-FIT-0202?"
+        },
+        {
+          "id": "q31",
+          "question": "What pressure rating is listed for MS-VAL-0200?",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-VAL-0200#1",
+            "catalog.csv/MS-SEN-0204#1",
+            "catalog.csv/MS-SEN-0244#1",
+            "catalog.csv/MS-SEN-0284#1",
+            "catalog.csv/MS-SEN-0364#1"
+          ],
+          "query": "What pressure rating is listed for MS-VAL-0200?"
+        },
+        {
+          "id": "q32",
+          "question": "Which products and quantities did Pioneer Process request under MS-10464?",
+          "relevant": [
+            "emails/email_003.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_003.eml#1",
+            "emails/email_013.eml#1",
+            "emails/email_023.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "Which products and quantities did Pioneer Process request under MS-10464?"
+        },
+        {
+          "id": "q33",
+          "question": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?",
+          "relevant": [
+            "emails/email_006.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_006.eml#1",
+            "catalog.csv/MS-VAL-0240#1",
+            "catalog.csv/MS-VAL-0340#1",
+            "catalog.csv/MS-VAL-0390#1",
+            "catalog.csv/MS-VAL-0330#1"
+          ],
+          "query": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?"
+        },
+        {
+          "id": "q34",
+          "question": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?",
+          "relevant": [
+            "emails/email_029.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_011.eml#1",
+            "emails/email_021.eml#1",
+            "emails/email_026.eml#1",
+            "catalog.csv/MS-SEN-0304#1"
+          ],
+          "query": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?"
+        },
+        {
+          "id": "q35",
+          "question": "What went wrong with the goods received under MS-10549?",
+          "relevant": [
+            "emails/email_008.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_008.eml#1",
+            "emails/email_018.eml#1",
+            "policies/10_freight_claims.md#1",
+            "emails/email_025.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "What went wrong with the goods received under MS-10549?"
+        },
+        {
+          "id": "q36",
+          "question": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?",
+          "relevant": [
+            "emails/email_012.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_012.eml#1",
+            "emails/email_016.eml#1",
+            "emails/email_002.eml#1",
+            "emails/email_004.eml#1",
+            "emails/email_022.eml#1"
+          ],
+          "query": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?"
+        },
+        {
+          "id": "q37",
+          "question": "What about for 30?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "catalog.csv/MS-TOO-0239#1",
+            "emails/email_004.eml#1",
+            "policies/08_credit_terms.md#1"
+          ],
+          "query": "What about for 30?"
+        },
+        {
+          "id": "q38",
+          "question": "What documents do I need?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "emails/email_024.eml#1",
+            "emails/email_014.eml#1",
+            "emails/email_011.eml#1",
+            "emails/email_004.eml#1",
+            "emails/email_001.eml#1"
+          ],
+          "query": "What documents do I need?"
+        },
+        {
+          "id": "q39",
+          "question": "Who pays them?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "emails/email_007.eml#1",
+            "policies/10_freight_claims.md#1",
+            "policies/08_credit_terms.md#1",
+            "emails/email_017.eml#1",
+            "emails/email_024.eml#1"
+          ],
+          "query": "Who pays them?"
+        },
+        {
+          "id": "q40",
+          "question": "And if my order was placed on August 1, 2026?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/09_order_changes.md#1",
+            "emails/email_002.eml#1",
+            "emails/email_003.eml#1",
+            "emails/email_022.eml#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "And if my order was placed on August 1, 2026?"
+        }
+      ]
+    },
+    {
+      "step": "rerank",
+      "features": [
+        "structure",
+        "hybrid",
+        "rerank"
+      ],
+      "recall_at5": 0.95,
+      "mrr": 0.9333333333333333,
+      "errors": 1,
+      "kept": false,
+      "queries": [
+        {
+          "id": "q01",
+          "question": "What is the current return window for unused stock items?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_004.eml#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "What is the current return window for unused stock items?"
+        },
+        {
+          "id": "q02",
+          "question": "What return window applied to orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_004.eml#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_025.eml#1"
+          ],
+          "query": "What return window applied to orders placed in 2025?"
+        },
+        {
+          "id": "q03",
+          "question": "What restocking fee applies under the updated returns policy?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_004.eml#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_024.eml#1"
+          ],
+          "query": "What restocking fee applies under the updated returns policy?"
+        },
+        {
+          "id": "q04",
+          "question": "What was the restocking fee for orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "What was the restocking fee for orders placed in 2025?"
+        },
+        {
+          "id": "q05",
+          "question": "Under the updated policy, can custom items be returned?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "Under the updated policy, can custom items be returned?"
+        },
+        {
+          "id": "q06",
+          "question": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other.",
+          "relevant": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_019.eml#1",
+            "emails/email_004.eml#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other."
+        },
+        {
+          "id": "q07",
+          "question": "How many months after delivery are manufacturing defects covered?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_015.eml#1"
+          ],
+          "query": "How many months after delivery are manufacturing defects covered?"
+        },
+        {
+          "id": "q08",
+          "question": "Does warranty cover wear, incorrect installation or chemical incompatibility?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/13_product_compatibility.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Does warranty cover wear, incorrect installation or chemical incompatibility?"
+        },
+        {
+          "id": "q09",
+          "question": "What evidence is required for a warranty claim?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/10_freight_claims.md#1",
+            "emails/email_015.eml#1",
+            "emails/email_025.eml#1",
+            "emails/email_005.eml#1"
+          ],
+          "query": "What evidence is required for a warranty claim?"
+        },
+        {
+          "id": "q10",
+          "question": "How long do domestic stock orders take to dispatch?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "policies/12_backorders.md#1",
+            "policies/05_international_shipping.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/11_service_levels.md#1"
+          ],
+          "query": "How long do domestic stock orders take to dispatch?"
+        },
+        {
+          "id": "q11",
+          "question": "When is tracking supplied after a domestic shipment?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "emails/email_002.eml#1",
+            "emails/email_022.eml#1",
+            "emails/email_012.eml#1",
+            "policies/11_service_levels.md#1"
+          ],
+          "query": "When is tracking supplied after a domestic shipment?"
+        },
+        {
+          "id": "q12",
+          "question": "What details are required for export orders?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1",
+            "emails/email_003.eml#1"
+          ],
+          "query": "What details are required for export orders?"
+        },
+        {
+          "id": "q13",
+          "question": "Who pays import duties and taxes unless the quote says otherwise?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/12_backorders.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Who pays import duties and taxes unless the quote says otherwise?"
+        },
+        {
+          "id": "q14",
+          "question": "Can hazardous goods be shipped by air without compliance approval?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "policies/05_international_shipping.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/13_product_compatibility.md#1"
+          ],
+          "query": "Can hazardous goods be shipped by air without compliance approval?"
+        },
+        {
+          "id": "q15",
+          "question": "What authorization is needed to return hazardous goods?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "emails/email_014.eml#1",
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "What authorization is needed to return hazardous goods?"
+        },
+        {
+          "id": "q16",
+          "question": "What discount applies to 30 units of one eligible SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_009.eml#1",
+            "emails/email_001.eml#1"
+          ],
+          "query": "What discount applies to 30 units of one eligible SKU?"
+        },
+        {
+          "id": "q17",
+          "question": "What volume discount applies to 60 units of one SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_001.eml#1"
+          ],
+          "query": "What volume discount applies to 60 units of one SKU?"
+        },
+        {
+          "id": "q18",
+          "question": "Can a volume discount be combined with a negotiated contract?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_027.eml#1"
+          ],
+          "query": "Can a volume discount be combined with a negotiated contract?"
+        },
+        {
+          "id": "q19",
+          "question": "Are volume discounts calculated across mixed SKUs or separately per SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "Are volume discounts calculated across mixed SKUs or separately per SKU?"
+        },
+        {
+          "id": "q20",
+          "question": "What payment terms do approved business accounts receive?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "policies/07_bulk_pricing.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/11_service_levels.md#1"
+          ],
+          "query": "What payment terms do approved business accounts receive?"
+        },
+        {
+          "id": "q21",
+          "question": "Do new customer accounts receive credit before approval?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1",
+            "policies/11_service_levels.md#1",
+            "policies/05_international_shipping.md#1"
+          ],
+          "query": "Do new customer accounts receive credit before approval?"
+        },
+        {
+          "id": "q22",
+          "question": "When can an order be changed, and what happens after dispatch?",
+          "relevant": [
+            "policies/09_order_changes.md#1"
+          ],
+          "retrieved": [
+            "policies/09_order_changes.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "When can an order be changed, and what happens after dispatch?"
+        },
+        {
+          "id": "q23",
+          "question": "How soon must concealed freight damage or shortages be reported and with what evidence?",
+          "relevant": [
+            "policies/10_freight_claims.md#1"
+          ],
+          "retrieved": [
+            "policies/10_freight_claims.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/11_service_levels.md#1",
+            "policies/03_warranty.md#1",
+            "policies/05_international_shipping.md#1"
+          ],
+          "query": "How soon must concealed freight damage or shortages be reported and with what evidence?"
+        },
+        {
+          "id": "q24",
+          "question": "What is the first-response target when production has stopped?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/11_service_levels.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/12_backorders.md#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_012.eml#1"
+          ],
+          "query": "What is the first-response target when production has stopped?"
+        },
+        {
+          "id": "q25",
+          "question": "What is the response target for a leak or exposure?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/11_service_levels.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/13_product_compatibility.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "What is the response target for a leak or exposure?"
+        },
+        {
+          "id": "q26",
+          "question": "Can available lines ship separately from backordered items, and who approves extra freight?",
+          "relevant": [
+            "policies/12_backorders.md#1"
+          ],
+          "retrieved": [
+            "policies/12_backorders.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/05_international_shipping.md#1"
+          ],
+          "query": "Can available lines ship separately from backordered items, and who approves extra freight?"
+        },
+        {
+          "id": "q27",
+          "question": "Can a chemical or safety-critical component be substituted without written customer approval?",
+          "relevant": [
+            "policies/13_product_compatibility.md#1"
+          ],
+          "retrieved": [
+            "policies/13_product_compatibility.md#1",
+            "policies/12_backorders.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/03_warranty.md#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "Can a chemical or safety-critical component be substituted without written customer approval?"
+        },
+        {
+          "id": "q28",
+          "question": "Find exact SKU MS-VAL-0200 and give its product name and unit price.",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-VAL-0200#1",
+            "catalog.csv/MS-VAL-0230#1",
+            "catalog.csv/MS-VAL-0350#1",
+            "catalog.csv/MS-VAL-0300#1",
+            "catalog.csv/MS-VAL-0250#1"
+          ],
+          "query": "Find exact SKU MS-VAL-0200 and give its product name and unit price."
+        },
+        {
+          "id": "q29",
+          "question": "What is the stock recorded in the catalog for MS-PUM-0201?",
+          "relevant": [
+            "catalog.csv/MS-PUM-0201#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-PUM-0201#1",
+            "catalog.csv/MS-PUM-0211#1",
+            "catalog.csv/MS-PUM-0221#1",
+            "catalog.csv/MS-PUM-0251#1",
+            "catalog.csv/MS-PUM-0261#1"
+          ],
+          "query": "What is the stock recorded in the catalog for MS-PUM-0201?"
+        },
+        {
+          "id": "q30",
+          "question": "What material and size are specified for MS-FIT-0202?",
+          "relevant": [
+            "catalog.csv/MS-FIT-0202#1"
+          ],
+          "retrieved": [],
+          "error": "Reranker must return five unique candidate IDs"
+        },
+        {
+          "id": "q31",
+          "question": "What pressure rating is listed for MS-VAL-0200?",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-VAL-0200#1",
+            "catalog.csv/MS-VAL-0230#1",
+            "catalog.csv/MS-VAL-0320#1",
+            "catalog.csv/MS-VAL-0350#1",
+            "policies/13_product_compatibility.md#1"
+          ],
+          "query": "What pressure rating is listed for MS-VAL-0200?"
+        },
+        {
+          "id": "q32",
+          "question": "Which products and quantities did Pioneer Process request under MS-10464?",
+          "relevant": [
+            "emails/email_003.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_003.eml#1",
+            "emails/email_013.eml#1",
+            "emails/email_009.eml#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_021.eml#1"
+          ],
+          "query": "Which products and quantities did Pioneer Process request under MS-10464?"
+        },
+        {
+          "id": "q33",
+          "question": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?",
+          "relevant": [
+            "emails/email_006.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_006.eml#1",
+            "catalog.csv/MS-VAL-0330#1",
+            "catalog.csv/MS-VAL-0280#1",
+            "catalog.csv/MS-VAL-0230#1",
+            "catalog.csv/MS-VAL-0380#1"
+          ],
+          "query": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?"
+        },
+        {
+          "id": "q34",
+          "question": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?",
+          "relevant": [
+            "emails/email_029.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "catalog.csv/MS-SEN-0304#1",
+            "emails/email_019.eml#1",
+            "emails/email_009.eml#1",
+            "catalog.csv/MS-SEN-0334#1"
+          ],
+          "query": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?"
+        },
+        {
+          "id": "q35",
+          "question": "What went wrong with the goods received under MS-10549?",
+          "relevant": [
+            "emails/email_008.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_008.eml#1",
+            "emails/email_018.eml#1",
+            "emails/email_028.eml#1",
+            "policies/10_freight_claims.md#1",
+            "emails/email_025.eml#1"
+          ],
+          "query": "What went wrong with the goods received under MS-10549?"
+        },
+        {
+          "id": "q36",
+          "question": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?",
+          "relevant": [
+            "emails/email_012.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_012.eml#1",
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_016.eml#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?"
+        },
+        {
+          "id": "q37",
+          "question": "What about for 30?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/01_returns_2025.md#1",
+            "policies/08_credit_terms.md#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_029.eml#1",
+            "catalog.csv/MS-FAS-0317#1"
+          ],
+          "query": "What about for 30?"
+        },
+        {
+          "id": "q38",
+          "question": "What documents do I need?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "emails/email_024.eml#1",
+            "emails/email_004.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "What documents do I need?"
+        },
+        {
+          "id": "q39",
+          "question": "Who pays them?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "policies/08_credit_terms.md#1",
+            "policies/12_backorders.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Who pays them?"
+        },
+        {
+          "id": "q40",
+          "question": "And if my order was placed on August 1, 2026?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_012.eml#1",
+            "policies/09_order_changes.md#1",
+            "policies/11_service_levels.md#1"
+          ],
+          "query": "And if my order was placed on August 1, 2026?"
+        }
+      ]
+    },
+    {
+      "step": "rewrite",
+      "features": [
+        "structure",
+        "hybrid",
+        "rewrite"
+      ],
+      "recall_at5": 0.975,
+      "mrr": 0.9,
+      "errors": 0,
+      "kept": true,
+      "queries": [
+        {
+          "id": "q01",
+          "question": "What is the current return window for unused stock items?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_014.eml#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "What is the current return window for unused stock items?"
+        },
+        {
+          "id": "q02",
+          "question": "What return window applied to orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_024.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "What return window applied to orders placed in 2025?"
+        },
+        {
+          "id": "q03",
+          "question": "What restocking fee applies under the updated returns policy?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_019.eml#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "What restocking fee applies under the updated returns policy?"
+        },
+        {
+          "id": "q04",
+          "question": "What was the restocking fee for orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_007.eml#1",
+            "emails/email_017.eml#1",
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "query": "What was the restocking fee for orders placed in 2025?"
+        },
+        {
+          "id": "q05",
+          "question": "Under the updated policy, can custom items be returned?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/12_backorders.md#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "Under the updated policy, can custom items be returned?"
+        },
+        {
+          "id": "q06",
+          "question": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other.",
+          "relevant": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_019.eml#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_029.eml#1"
+          ],
+          "query": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other."
+        },
+        {
+          "id": "q07",
+          "question": "How many months after delivery are manufacturing defects covered?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "query": "How many months after delivery are manufacturing defects covered?"
+        },
+        {
+          "id": "q08",
+          "question": "Does warranty cover wear, incorrect installation or chemical incompatibility?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/13_product_compatibility.md#1",
+            "policies/10_freight_claims.md#1",
+            "catalog.csv/MS-SAF-0336#1",
+            "catalog.csv/MS-SAF-0216#1"
+          ],
+          "query": "Does warranty cover wear, incorrect installation or chemical incompatibility?"
+        },
+        {
+          "id": "q09",
+          "question": "What evidence is required for a warranty claim?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/11_service_levels.md#1",
+            "emails/email_002.eml#1"
+          ],
+          "query": "What evidence is required for a warranty claim?"
+        },
+        {
+          "id": "q10",
+          "question": "How long do domestic stock orders take to dispatch?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/05_international_shipping.md#1",
+            "policies/01_returns_2025.md#1"
+          ],
+          "query": "How long do domestic stock orders take to dispatch?"
+        },
+        {
+          "id": "q11",
+          "question": "When is tracking supplied after a domestic shipment?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "emails/email_002.eml#1",
+            "emails/email_022.eml#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_012.eml#1"
+          ],
+          "query": "When is tracking supplied after a domestic shipment?"
+        },
+        {
+          "id": "q12",
+          "question": "What details are required for export orders?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "emails/email_014.eml#1",
+            "policies/04_domestic_shipping.md#1",
+            "emails/email_024.eml#1",
+            "emails/email_003.eml#1"
+          ],
+          "query": "What details are required for export orders?"
+        },
+        {
+          "id": "q13",
+          "question": "Who pays import duties and taxes unless the quote says otherwise?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "emails/email_001.eml#1",
+            "emails/email_019.eml#1",
+            "policies/12_backorders.md#1",
+            "policies/10_freight_claims.md#1"
+          ],
+          "query": "Who pays import duties and taxes unless the quote says otherwise?"
+        },
+        {
+          "id": "q14",
+          "question": "Can hazardous goods be shipped by air without compliance approval?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "policies/12_backorders.md#1",
+            "policies/05_international_shipping.md#1",
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Can hazardous goods be shipped by air without compliance approval?"
+        },
+        {
+          "id": "q15",
+          "question": "What authorization is needed to return hazardous goods?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "emails/email_014.eml#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_024.eml#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What authorization is needed to return hazardous goods?"
+        },
+        {
+          "id": "q16",
+          "question": "What discount applies to 30 units of one eligible SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_009.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What discount applies to 30 units of one eligible SKU?"
+        },
+        {
+          "id": "q17",
+          "question": "What volume discount applies to 60 units of one SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_009.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_029.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What volume discount applies to 60 units of one SKU?"
+        },
+        {
+          "id": "q18",
+          "question": "Can a volume discount be combined with a negotiated contract?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "Can a volume discount be combined with a negotiated contract?"
+        },
+        {
+          "id": "q19",
+          "question": "Are volume discounts calculated across mixed SKUs or separately per SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Are volume discounts calculated across mixed SKUs or separately per SKU?"
+        },
+        {
+          "id": "q20",
+          "question": "What payment terms do approved business accounts receive?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "emails/email_024.eml#1",
+            "emails/email_014.eml#1",
+            "policies/11_service_levels.md#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What payment terms do approved business accounts receive?"
+        },
+        {
+          "id": "q21",
+          "question": "Do new customer accounts receive credit before approval?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/11_service_levels.md#1",
+            "policies/12_backorders.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Do new customer accounts receive credit before approval?"
+        },
+        {
+          "id": "q22",
+          "question": "When can an order be changed, and what happens after dispatch?",
+          "relevant": [
+            "policies/09_order_changes.md#1"
+          ],
+          "retrieved": [
+            "policies/09_order_changes.md#1",
+            "policies/12_backorders.md#1",
+            "emails/email_003.eml#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "When can an order be changed, and what happens after dispatch?"
+        },
+        {
+          "id": "q23",
+          "question": "How soon must concealed freight damage or shortages be reported and with what evidence?",
+          "relevant": [
+            "policies/10_freight_claims.md#1"
+          ],
+          "retrieved": [
+            "policies/10_freight_claims.md#1",
+            "policies/12_backorders.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1"
+          ],
+          "query": "How soon must concealed freight damage or shortages be reported and with what evidence?"
+        },
+        {
+          "id": "q24",
+          "question": "What is the first-response target when production has stopped?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/11_service_levels.md#1",
+            "emails/email_012.eml#1",
+            "emails/email_022.eml#1",
+            "emails/email_002.eml#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "What is the first-response target when production has stopped?"
+        },
+        {
+          "id": "q25",
+          "question": "What is the response target for a leak or exposure?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/11_service_levels.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/02_returns_2026.md#1",
+            "catalog.csv/MS-CHE-0338#1",
+            "emails/email_012.eml#1"
+          ],
+          "query": "What is the response target for a leak or exposure?"
+        },
+        {
+          "id": "q26",
+          "question": "Can available lines ship separately from backordered items, and who approves extra freight?",
+          "relevant": [
+            "policies/12_backorders.md#1"
+          ],
+          "retrieved": [
+            "policies/12_backorders.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_019.eml#1"
+          ],
+          "query": "Can available lines ship separately from backordered items, and who approves extra freight?"
+        },
+        {
+          "id": "q27",
+          "question": "Can a chemical or safety-critical component be substituted without written customer approval?",
+          "relevant": [
+            "policies/13_product_compatibility.md#1"
+          ],
+          "retrieved": [
+            "policies/13_product_compatibility.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/11_service_levels.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "Can a chemical or safety-critical component be substituted without written customer approval?"
+        },
+        {
+          "id": "q28",
+          "question": "Find exact SKU MS-VAL-0200 and give its product name and unit price.",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-VAL-0200#1",
+            "catalog.csv/MS-VAL-0230#1",
+            "policies/13_product_compatibility.md#1",
+            "catalog.csv/MS-ELE-0365#1",
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "query": "Find exact SKU MS-VAL-0200 and give its product name and unit price."
+        },
+        {
+          "id": "q29",
+          "question": "What is the stock recorded in the catalog for MS-PUM-0201?",
+          "relevant": [
+            "catalog.csv/MS-PUM-0201#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-PUM-0221#1",
+            "emails/email_004.eml#1",
+            "catalog.csv/MS-PUM-0341#1",
+            "emails/email_014.eml#1",
+            "catalog.csv/MS-PUM-0301#1"
+          ],
+          "query": "What is the stock recorded in the catalog for MS-PUM-0201?"
+        },
+        {
+          "id": "q30",
+          "question": "What material and size are specified for MS-FIT-0202?",
+          "relevant": [
+            "catalog.csv/MS-FIT-0202#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-FIT-0202#1",
+            "catalog.csv/MS-FIT-0212#1",
+            "policies/03_warranty.md#1",
+            "catalog.csv/MS-FIT-0302#1",
+            "policies/05_international_shipping.md#1"
+          ],
+          "query": "What material and size are specified for MS-FIT-0202?"
+        },
+        {
+          "id": "q31",
+          "question": "What pressure rating is listed for MS-VAL-0200?",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-VAL-0200#1",
+            "catalog.csv/MS-SEN-0204#1",
+            "catalog.csv/MS-SEN-0244#1",
+            "catalog.csv/MS-SEN-0284#1",
+            "catalog.csv/MS-SEN-0364#1"
+          ],
+          "query": "What pressure rating is listed for MS-VAL-0200?"
+        },
+        {
+          "id": "q32",
+          "question": "Which products and quantities did Pioneer Process request under MS-10464?",
+          "relevant": [
+            "emails/email_003.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_003.eml#1",
+            "emails/email_013.eml#1",
+            "emails/email_023.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "Which products and quantities did Pioneer Process request under MS-10464?"
+        },
+        {
+          "id": "q33",
+          "question": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?",
+          "relevant": [
+            "emails/email_006.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_006.eml#1",
+            "catalog.csv/MS-VAL-0240#1",
+            "catalog.csv/MS-VAL-0340#1",
+            "catalog.csv/MS-VAL-0390#1",
+            "catalog.csv/MS-VAL-0330#1"
+          ],
+          "query": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?"
+        },
+        {
+          "id": "q34",
+          "question": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?",
+          "relevant": [
+            "emails/email_029.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_011.eml#1",
+            "emails/email_021.eml#1",
+            "emails/email_026.eml#1",
+            "catalog.csv/MS-SEN-0304#1"
+          ],
+          "query": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?"
+        },
+        {
+          "id": "q35",
+          "question": "What went wrong with the goods received under MS-10549?",
+          "relevant": [
+            "emails/email_008.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_008.eml#1",
+            "emails/email_018.eml#1",
+            "policies/10_freight_claims.md#1",
+            "emails/email_025.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "What went wrong with the goods received under MS-10549?"
+        },
+        {
+          "id": "q36",
+          "question": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?",
+          "relevant": [
+            "emails/email_012.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_012.eml#1",
+            "emails/email_016.eml#1",
+            "emails/email_002.eml#1",
+            "emails/email_004.eml#1",
+            "emails/email_022.eml#1"
+          ],
+          "query": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?"
+        },
+        {
+          "id": "q37",
+          "question": "What about for 30?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_009.eml#1",
+            "emails/email_012.eml#1"
+          ],
+          "query": "What is the volume discount per SKU for a quantity of 30?"
+        },
+        {
+          "id": "q38",
+          "question": "What documents do I need?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "emails/email_021.eml#1",
+            "emails/email_011.eml#1",
+            "policies/01_returns_2025.md#1",
+            "policies/11_service_levels.md#1"
+          ],
+          "query": "Documents required to submit a manufacturing-defect warranty claim"
+        },
+        {
+          "id": "q39",
+          "question": "Who pays them?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "emails/email_002.eml#1",
+            "emails/email_022.eml#1",
+            "policies/10_freight_claims.md#1",
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "query": "Who is responsible for paying import duties and taxes on an international shipment?"
+        },
+        {
+          "id": "q40",
+          "question": "And if my order was placed on August 1, 2026?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_024.eml#1",
+            "emails/email_012.eml#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "What return window applies to orders placed on August 1, 2026?"
+        }
+      ]
+    },
+    {
+      "step": "latest",
+      "features": [
+        "structure",
+        "hybrid",
+        "rewrite",
+        "latest"
+      ],
+      "recall_at5": 0.975,
+      "mrr": 0.9270833333333334,
+      "errors": 0,
+      "kept": true,
+      "queries": [
+        {
+          "id": "q01",
+          "question": "What is the current return window for unused stock items?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_014.eml#1",
+            "emails/email_019.eml#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "What is the current return window for unused stock items?"
+        },
+        {
+          "id": "q02",
+          "question": "What return window applied to orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/01_returns_2025.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_024.eml#1",
+            "emails/email_014.eml#1",
+            "emails/email_012.eml#1"
+          ],
+          "query": "What return window applied to orders placed in 2025?"
+        },
+        {
+          "id": "q03",
+          "question": "What restocking fee applies under the updated returns policy?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_019.eml#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_029.eml#1"
+          ],
+          "query": "What restocking fee applies under the updated returns policy?"
+        },
+        {
+          "id": "q04",
+          "question": "What was the restocking fee for orders placed in 2025?",
+          "relevant": [
+            "policies/01_returns_2025.md#1"
+          ],
+          "retrieved": [
+            "policies/01_returns_2025.md#1",
+            "emails/email_007.eml#1",
+            "emails/email_017.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_003.eml#1"
+          ],
+          "query": "What was the restocking fee for orders placed in 2025?"
+        },
+        {
+          "id": "q05",
+          "question": "Under the updated policy, can custom items be returned?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/12_backorders.md#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_019.eml#1",
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "query": "Under the updated policy, can custom items be returned?"
+        },
+        {
+          "id": "q06",
+          "question": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other.",
+          "relevant": [
+            "policies/01_returns_2025.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "policies/01_returns_2025.md#1",
+            "emails/email_019.eml#1",
+            "policies/09_order_changes.md#1",
+            "emails/email_029.eml#1"
+          ],
+          "query": "Compare the 2025 and 2026 return windows and fees, and explain which policy supersedes the other."
+        },
+        {
+          "id": "q07",
+          "question": "How many months after delivery are manufacturing defects covered?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "How many months after delivery are manufacturing defects covered?"
+        },
+        {
+          "id": "q08",
+          "question": "Does warranty cover wear, incorrect installation or chemical incompatibility?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/13_product_compatibility.md#1",
+            "policies/10_freight_claims.md#1",
+            "catalog.csv/MS-SAF-0336#1",
+            "catalog.csv/MS-SAF-0216#1"
+          ],
+          "query": "Does warranty cover wear, incorrect installation or chemical incompatibility?"
+        },
+        {
+          "id": "q09",
+          "question": "What evidence is required for a warranty claim?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/11_service_levels.md#1",
+            "emails/email_002.eml#1",
+            "policies/10_freight_claims.md#1"
+          ],
+          "query": "What evidence is required for a warranty claim?"
+        },
+        {
+          "id": "q10",
+          "question": "How long do domestic stock orders take to dispatch?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/05_international_shipping.md#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "How long do domestic stock orders take to dispatch?"
+        },
+        {
+          "id": "q11",
+          "question": "When is tracking supplied after a domestic shipment?",
+          "relevant": [
+            "policies/04_domestic_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/04_domestic_shipping.md#1",
+            "emails/email_002.eml#1",
+            "emails/email_022.eml#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_012.eml#1"
+          ],
+          "query": "When is tracking supplied after a domestic shipment?"
+        },
+        {
+          "id": "q12",
+          "question": "What details are required for export orders?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "emails/email_014.eml#1",
+            "policies/04_domestic_shipping.md#1",
+            "emails/email_003.eml#1",
+            "emails/email_024.eml#1"
+          ],
+          "query": "What details are required for export orders?"
+        },
+        {
+          "id": "q13",
+          "question": "Who pays import duties and taxes unless the quote says otherwise?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "emails/email_001.eml#1",
+            "emails/email_019.eml#1",
+            "policies/12_backorders.md#1",
+            "policies/10_freight_claims.md#1"
+          ],
+          "query": "Who pays import duties and taxes unless the quote says otherwise?"
+        },
+        {
+          "id": "q14",
+          "question": "Can hazardous goods be shipped by air without compliance approval?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "policies/06_hazardous_goods.md#1",
+            "policies/12_backorders.md#1",
+            "policies/05_international_shipping.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/10_freight_claims.md#1"
+          ],
+          "query": "Can hazardous goods be shipped by air without compliance approval?"
+        },
+        {
+          "id": "q15",
+          "question": "What authorization is needed to return hazardous goods?",
+          "relevant": [
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "retrieved": [
+            "emails/email_014.eml#1",
+            "policies/06_hazardous_goods.md#1",
+            "emails/email_024.eml#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What authorization is needed to return hazardous goods?"
+        },
+        {
+          "id": "q16",
+          "question": "What discount applies to 30 units of one eligible SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What discount applies to 30 units of one eligible SKU?"
+        },
+        {
+          "id": "q17",
+          "question": "What volume discount applies to 60 units of one SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "emails/email_009.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_029.eml#1",
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What volume discount applies to 60 units of one SKU?"
+        },
+        {
+          "id": "q18",
+          "question": "Can a volume discount be combined with a negotiated contract?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "Can a volume discount be combined with a negotiated contract?"
+        },
+        {
+          "id": "q19",
+          "question": "Are volume discounts calculated across mixed SKUs or separately per SKU?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_009.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Are volume discounts calculated across mixed SKUs or separately per SKU?"
+        },
+        {
+          "id": "q20",
+          "question": "What payment terms do approved business accounts receive?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "emails/email_024.eml#1",
+            "emails/email_014.eml#1",
+            "policies/11_service_levels.md#1",
+            "emails/email_004.eml#1"
+          ],
+          "query": "What payment terms do approved business accounts receive?"
+        },
+        {
+          "id": "q21",
+          "question": "Do new customer accounts receive credit before approval?",
+          "relevant": [
+            "policies/08_credit_terms.md#1"
+          ],
+          "retrieved": [
+            "policies/08_credit_terms.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/11_service_levels.md#1",
+            "policies/12_backorders.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Do new customer accounts receive credit before approval?"
+        },
+        {
+          "id": "q22",
+          "question": "When can an order be changed, and what happens after dispatch?",
+          "relevant": [
+            "policies/09_order_changes.md#1"
+          ],
+          "retrieved": [
+            "policies/09_order_changes.md#1",
+            "emails/email_003.eml#1",
+            "policies/12_backorders.md#1",
+            "policies/04_domestic_shipping.md#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "When can an order be changed, and what happens after dispatch?"
+        },
+        {
+          "id": "q23",
+          "question": "How soon must concealed freight damage or shortages be reported and with what evidence?",
+          "relevant": [
+            "policies/10_freight_claims.md#1"
+          ],
+          "retrieved": [
+            "policies/10_freight_claims.md#1",
+            "policies/12_backorders.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/11_service_levels.md#1"
+          ],
+          "query": "How soon must concealed freight damage or shortages be reported and with what evidence?"
+        },
+        {
+          "id": "q24",
+          "question": "What is the first-response target when production has stopped?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/11_service_levels.md#1",
+            "emails/email_012.eml#1",
+            "emails/email_022.eml#1",
+            "emails/email_002.eml#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "What is the first-response target when production has stopped?"
+        },
+        {
+          "id": "q25",
+          "question": "What is the response target for a leak or exposure?",
+          "relevant": [
+            "policies/11_service_levels.md#1"
+          ],
+          "retrieved": [
+            "policies/11_service_levels.md#1",
+            "policies/10_freight_claims.md#1",
+            "policies/02_returns_2026.md#1",
+            "catalog.csv/MS-CHE-0338#1",
+            "emails/email_012.eml#1"
+          ],
+          "query": "What is the response target for a leak or exposure?"
+        },
+        {
+          "id": "q26",
+          "question": "Can available lines ship separately from backordered items, and who approves extra freight?",
+          "relevant": [
+            "policies/12_backorders.md#1"
+          ],
+          "retrieved": [
+            "policies/12_backorders.md#1",
+            "policies/09_order_changes.md#1",
+            "policies/10_freight_claims.md#1",
+            "emails/email_009.eml#1",
+            "policies/02_returns_2026.md#1"
+          ],
+          "query": "Can available lines ship separately from backordered items, and who approves extra freight?"
+        },
+        {
+          "id": "q27",
+          "question": "Can a chemical or safety-critical component be substituted without written customer approval?",
+          "relevant": [
+            "policies/13_product_compatibility.md#1"
+          ],
+          "retrieved": [
+            "policies/13_product_compatibility.md#1",
+            "policies/06_hazardous_goods.md#1",
+            "policies/11_service_levels.md#1",
+            "policies/02_returns_2026.md#1",
+            "policies/12_backorders.md#1"
+          ],
+          "query": "Can a chemical or safety-critical component be substituted without written customer approval?"
+        },
+        {
+          "id": "q28",
+          "question": "Find exact SKU MS-VAL-0200 and give its product name and unit price.",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-VAL-0200#1",
+            "catalog.csv/MS-VAL-0230#1",
+            "policies/13_product_compatibility.md#1",
+            "catalog.csv/MS-ELE-0365#1",
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "query": "Find exact SKU MS-VAL-0200 and give its product name and unit price."
+        },
+        {
+          "id": "q29",
+          "question": "What is the stock recorded in the catalog for MS-PUM-0201?",
+          "relevant": [
+            "catalog.csv/MS-PUM-0201#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-PUM-0221#1",
+            "emails/email_004.eml#1",
+            "catalog.csv/MS-PUM-0341#1",
+            "emails/email_014.eml#1",
+            "catalog.csv/MS-PUM-0301#1"
+          ],
+          "query": "What is the stock recorded in the catalog for MS-PUM-0201?"
+        },
+        {
+          "id": "q30",
+          "question": "What material and size are specified for MS-FIT-0202?",
+          "relevant": [
+            "catalog.csv/MS-FIT-0202#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-FIT-0202#1",
+            "emails/email_028.eml#1",
+            "catalog.csv/MS-FIT-0212#1",
+            "policies/03_warranty.md#1",
+            "catalog.csv/MS-FIT-0302#1"
+          ],
+          "query": "What material and size are specified for MS-FIT-0202?"
+        },
+        {
+          "id": "q31",
+          "question": "What pressure rating is listed for MS-VAL-0200?",
+          "relevant": [
+            "catalog.csv/MS-VAL-0200#1"
+          ],
+          "retrieved": [
+            "catalog.csv/MS-VAL-0200#1",
+            "catalog.csv/MS-SEN-0204#1",
+            "catalog.csv/MS-SEN-0244#1",
+            "catalog.csv/MS-SEN-0284#1",
+            "catalog.csv/MS-SEN-0364#1"
+          ],
+          "query": "What pressure rating is listed for MS-VAL-0200?"
+        },
+        {
+          "id": "q32",
+          "question": "Which products and quantities did Pioneer Process request under MS-10464?",
+          "relevant": [
+            "emails/email_003.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_003.eml#1",
+            "emails/email_013.eml#1",
+            "emails/email_023.eml#1",
+            "emails/email_029.eml#1",
+            "emails/email_014.eml#1"
+          ],
+          "query": "Which products and quantities did Pioneer Process request under MS-10464?"
+        },
+        {
+          "id": "q33",
+          "question": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?",
+          "relevant": [
+            "emails/email_006.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_006.eml#1",
+            "catalog.csv/MS-VAL-0240#1",
+            "catalog.csv/MS-VAL-0340#1",
+            "catalog.csv/MS-VAL-0390#1",
+            "catalog.csv/MS-VAL-0330#1"
+          ],
+          "query": "What conflicting valve sizes did Orion Facilities mention in the MS-10515 enquiry?"
+        },
+        {
+          "id": "q34",
+          "question": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?",
+          "relevant": [
+            "emails/email_029.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_029.eml#1",
+            "emails/email_011.eml#1",
+            "emails/email_021.eml#1",
+            "emails/email_026.eml#1",
+            "catalog.csv/MS-SEN-0304#1"
+          ],
+          "query": "How many units of MS-SEN-0304 did Beacon Waterworks ask to price under MS-10906?"
+        },
+        {
+          "id": "q35",
+          "question": "What went wrong with the goods received under MS-10549?",
+          "relevant": [
+            "emails/email_008.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_008.eml#1",
+            "emails/email_018.eml#1",
+            "policies/10_freight_claims.md#1",
+            "emails/email_025.eml#1",
+            "emails/email_007.eml#1"
+          ],
+          "query": "What went wrong with the goods received under MS-10549?"
+        },
+        {
+          "id": "q36",
+          "question": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?",
+          "relevant": [
+            "emails/email_012.eml#1"
+          ],
+          "retrieved": [
+            "emails/email_012.eml#1",
+            "emails/email_016.eml#1",
+            "emails/email_002.eml#1",
+            "emails/email_004.eml#1",
+            "emails/email_022.eml#1"
+          ],
+          "query": "What shipment and returns-rule questions did Redwood Automation ask about MS-10617?"
+        },
+        {
+          "id": "q37",
+          "question": "What about for 30?",
+          "relevant": [
+            "policies/07_bulk_pricing.md#1"
+          ],
+          "retrieved": [
+            "policies/07_bulk_pricing.md#1",
+            "emails/email_029.eml#1",
+            "emails/email_019.eml#1",
+            "emails/email_009.eml#1",
+            "emails/email_007.eml#1"
+          ],
+          "query": "What is the volume pricing discount for a single SKU at a quantity of 30?"
+        },
+        {
+          "id": "q38",
+          "question": "What documents do I need?",
+          "relevant": [
+            "policies/03_warranty.md#1"
+          ],
+          "retrieved": [
+            "policies/03_warranty.md#1",
+            "emails/email_021.eml#1",
+            "policies/02_returns_2026.md#1",
+            "emails/email_011.eml#1",
+            "policies/11_service_levels.md#1"
+          ],
+          "query": "What documents are required to submit a manufacturing-defect warranty claim?"
+        },
+        {
+          "id": "q39",
+          "question": "Who pays them?",
+          "relevant": [
+            "policies/05_international_shipping.md#1"
+          ],
+          "retrieved": [
+            "policies/05_international_shipping.md#1",
+            "emails/email_002.eml#1",
+            "emails/email_022.eml#1",
+            "policies/10_freight_claims.md#1",
+            "policies/06_hazardous_goods.md#1"
+          ],
+          "query": "Who is responsible for paying import duties and taxes on an international shipment?"
+        },
+        {
+          "id": "q40",
+          "question": "And if my order was placed on August 1, 2026?",
+          "relevant": [
+            "policies/02_returns_2026.md#1"
+          ],
+          "retrieved": [
+            "policies/02_returns_2026.md#1",
+            "emails/email_004.eml#1",
+            "emails/email_024.eml#1",
+            "emails/email_012.eml#1",
+            "policies/09_order_changes.md#1"
+          ],
+          "query": "What return window applies to orders placed on August 1, 2026?"
+        }
+      ]
+    }
+  ],
+  "selected_features": [
+    "structure",
+    "hybrid",
+    "rewrite",
+    "latest"
+  ],
+  "selected_metrics": {
+    "recall_at5": 0.975,
+    "mrr": 0.9270833333333334
+  },
+  "model_calls": [
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4748,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 78,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4774,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 78,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4786,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 78,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4725,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 76,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4877,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 83,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4787,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 78,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4623,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 80,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4879,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 86,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4759,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 74,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4583,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 83,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4522,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 77,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4593,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 81,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4776,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 85,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4529,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 90,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4611,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 83,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4953,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 75,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4822,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 75,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4680,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 75,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4746,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 76,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4718,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 87,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4543,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 81,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4621,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 84,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4660,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 84,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4770,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 78,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4801,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 87,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4626,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 84,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4690,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 83,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4749,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 105,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4910,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 105,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4679,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 29,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4980,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 102,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4773,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 72,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4947,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 98,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4917,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 84,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4753,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 73,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4807,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 78,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4866,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 88,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4725,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 78,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4634,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 83,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rerank",
+      "usage": {
+        "input_tokens": 4535,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 80,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 162,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 128,
+        "output_tokens_details": {
+          "thinking_tokens": 106
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 165,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 23,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 164,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 171,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 21,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 162,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 141,
+        "output_tokens_details": {
+          "thinking_tokens": 114
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 165,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 164,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 171,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 21,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1495,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 555,
+        "output_tokens_details": {
+          "thinking_tokens": 233
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1470,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 502,
+        "output_tokens_details": {
+          "thinking_tokens": 247
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2440,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 273,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1532,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2372,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 120,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1428,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 415,
+        "output_tokens_details": {
+          "thinking_tokens": 227
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2318,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 207,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1447,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 139,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2340,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 161,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1505,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 487,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2725,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 319,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1400,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 37,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2166,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 100,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1442,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 77,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2279,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1469,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 32,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2242,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 110,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1381,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 85,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2201,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 120,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1458,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 37,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2236,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 84,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1373,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 34,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2101,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 85,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1401,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 46,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2175,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 95,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1406,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 43,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2190,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 93,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1483,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 80,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2298,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 98,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1586,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 144,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2481,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 123,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1585,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 188,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2521,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 168,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1536,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 80,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2363,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 97,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1591,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 45,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2390,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 94,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1477,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2306,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 109,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1443,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 70,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2263,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 107,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1404,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 252,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2407,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 198,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1478,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 69,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2309,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 86,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1514,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 41,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2306,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 88,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1523,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 47,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2334,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 118,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1417,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 100,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2273,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 135,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1487,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 135,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2393,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 126,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1477,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 92,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2349,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 114,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1507,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 7,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1436,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 60,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2232,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 110,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1521,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 67,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2411,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 119,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1495,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 103,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2316,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 132,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1521,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 126,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2442,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 135,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1482,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 67,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2290,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 169,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1435,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 109,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2280,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 144,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1486,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 126,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2342,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 124,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 162,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 233,
+        "output_tokens_details": {
+          "thinking_tokens": 211
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1628,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 393,
+        "output_tokens_details": {
+          "thinking_tokens": 155
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2555,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 179,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 165,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 23,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1527,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 65,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2267,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 143,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 164,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1432,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 88,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2181,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 161,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "rewrite",
+      "usage": {
+        "input_tokens": 171,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 21,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "answer",
+      "usage": {
+        "input_tokens": 1556,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 425,
+        "output_tokens_details": {
+          "thinking_tokens": 210
+        },
+        "service_tier": "standard"
+      }
+    },
+    {
+      "purpose": "faithfulness_judge",
+      "usage": {
+        "input_tokens": 2449,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 205,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      }
+    }
+  ],
+  "faithfulness": {
+    "mean_supported_fraction": 1.0,
+    "scored_answers": 38,
+    "abstentions": 2,
+    "errors": 0
+  },
+  "manual_file": "manual_spotcheck.json"
+}

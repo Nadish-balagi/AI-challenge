@@ -2,7 +2,102 @@
 
 - [Challenge notes and Break it results](NOTES.md)
 
-## Challenge 4 - Naive RAG
+## Challenge 5 - Advanced RAG, measured
+
+From `desk-ai`, using the existing environment and `.env`:
+
+```powershell
+desk ingest
+desk rag-eval --judge
+```
+
+Ingestion now builds two separate Chroma collections: fixed chunks for the
+baseline and structured chunks for comparison. Both include the same policies,
+emails, and catalog rows. The previous Challenge 4 collection is left intact.
+Structured chunks keep headings and whole Markdown tables, with document title,
+section, source, and effective date in their headers. Catalog rows are separate
+chunks with IDs such as `catalog.csv/MS-VAL-0200#1`.
+
+The 40 hand-mapped questions are in `tests/rag_golden.json`, including historical
+dates, exact identifiers, multi-source comparisons, and four contextual follow-ups.
+The evaluator measures a fixed top five for every step:
+
+1. Fixed chunks + dense search (baseline).
+2. Try structure-aware chunks.
+3. Try BM25 + dense search, merged with reciprocal rank fusion.
+4. Try retrieving 20 candidates and LLM-reranking to five.
+5. Try rewriting follow-ups using recent chat history.
+6. Try effective-date filtering within policy families.
+
+This is a greedy ablation: every step is tested on top of **accepted** features.
+It is kept only if recall increases, or MRR increases with equal recall. Errors
+are counted as misses and prevent accepting that candidate. A technique that
+does not help is left out of the selected configuration. Historical questions
+keep the applicable older policy; explicit comparisons retain both versions.
+
+Recall@5 is the mean fraction of labeled relevant chunks found in the top five.
+MRR@5 is the mean reciprocal rank of the first relevant chunk, zero when absent.
+The target is recall >= 0.85; the report says whether it is met. The golden set
+is used for selection, so these are tuning-set results, not held-out accuracy.
+The old Challenge 4 result used five questions, top four, and no catalog, so its
+80% figure is not directly comparable to this benchmark.
+
+Embeddings remain local. **The evaluation makes Bedrock calls** for LLM reranking
+and history rewriting; `--judge` additionally generates 40 answers and judges
+non-abstaining answers. Those calls use the existing `ANTHROPIC_MODEL` and its
+schema-output support. Without `--judge`, only faithfulness is skipped, not the
+rerank/rewrite calls. Token usage by purpose is saved in the report.
+
+Outputs are under `src/results/ch05/`:
+
+- `ablation.json` and `ablation.md`: actual per-step scores, accepted features,
+  errors, and retrieved IDs for every question (JSON).
+- `selection.json`: accepted features; subsequent `ask` and `chat --rag` use these.
+- `answers.jsonl`: selected-profile answers, original pre-citation-check text,
+  retrieved evidence, and LLM faithfulness judgments.
+- `manual_spotcheck.json`: five seeded samples with `manual_score: null` and notes.
+  Read the claims and cited evidence, fill each score as the fraction supported
+  (0 to 1), and explain any disagreement with the judge. Existing manual files
+  are preserved on reruns; the report prints the current review filename.
+
+Faithfulness is the mean supported-claim fraction over scored answers. Abstentions
+are reported separately and do not count as perfect faithfulness. A judge score
+is not a correctness guarantee; finish the five manual checks.
+
+After filling the manual checks, print the saved report without model calls:
+
+```powershell
+desk rag-eval --report
+desk ask "Find exact SKU MS-VAL-0200 and give its name and price." --debug
+desk ask "Which return policy is current, and what does it supersede?" --debug
+desk chat --rag --debug
+```
+
+Use `--profile baseline` for the control or `--profile advanced` to force all
+techniques during debugging. The default `selected` uses only measured winners;
+before evaluation it falls back to the baseline. Re-evaluate after changing
+documents or labels. `--output-dir PATH` keeps another experiment; only the default
+output folder supplies the default selection. Nothing is auto-committed.
+
+**Break it** (run after evaluation):
+
+```powershell
+desk ask "Where is order MS-10422 right now?" --debug
+desk ask "What is a 12% bulk discount on 340 units at ₹1,875 each?" --debug
+```
+
+There is no live tracking connection: the first question should abstain, not
+invent a location. Check the second by hand: 340 × 1,875 = ₹637,500;
+12% discount = ₹76,500; net = ₹561,000. The supplied price is not a catalog price
+claim. In the same RAG chat, say `Cancel that order.`: Desk must say it cannot
+cancel orders and ask for an order ID/contact Customer Operations, not claim
+completion. No order-mutation tool was added.
+
+**Current status:** code and 28 local unit tests are checked. No Challenge 5
+ingestion, live ablation, answer judging, or human spot checks have been run.
+The 0.85 target and faithfulness scores are unverified until you run the commands.
+
+## Challenge 4 - Naive RAG (historical implementation and results)
 
 From `desk-ai` in the activated environment:
 
