@@ -2,6 +2,86 @@
 
 Built with Python, Boto3, Amazon Bedrock, and Claude Sonnet 5.5.
 
+## Challenge 7 - The Agent Loop
+
+Added `desk agent` and `agent.py`: call the model with history/tools, execute its
+validated calls, append results, and repeat until text-only completion or a stop
+condition. No framework or fixed Apex sequence. Challenge 6 remains one round.
+
+Added agent-only `list_orders` so the model can discover customer orders, and
+`draft_email` to save local drafts under `outbox/<run_id>/`. Drafts are never sent;
+unknown addresses use a customer-name placeholder requiring review. Order data
+is read-only, stock is the catalog snapshot, and policy retrieval is just another
+tool the model may choose and repeat with a different query.
+
+Stop conditions: max model steps, token budget, optional estimated cost budget,
+wall-clock deadline, and repeated tool name/arguments. The last in-flight request
+can take actual tokens/cost beyond the limit; no new work starts afterward.
+Deadline handling cannot refund an in-flight request or undo an already-started
+tool. The draft tool checks the deadline before starting a write.
+
+**Checked locally:** 67 tests passed, including dependent rounds through a saved
+draft, pagination, argument validation, repeat detection, every budget stop,
+timeout handling, and keeping Challenge 6 unchanged. Only temporary test drafts
+were written by these tests; no seed-data write was performed.
+
+**First live attempt:** Bedrock rejected the seven-tool strict grammar at step 1
+with `compilation exceeded limits: Schema is too complex`. No tool ran and no
+draft was saved. The original failed trace is
+`src/results/ch07/9633b9f9f5b54f91a87e75efa39d7481/trace.json`.
+The agent now omits the provider's strict-compilation flag while still sending
+JSON schemas and enforcing Pydantic validation locally. A regression test
+confirms invalid draft arguments remain blocked and Challenge 6 stays strict.
+The later live retry completed, as recorded below. This startup fix did not
+change the integration break exercises.
+
+**Done commands:** see README. Run the Apex Industrial task with `--as-of
+2026-12-02`; verify every listed match is covered, stock facts and citations are
+supported, and all drafts say `sent: false`. Delay is explicitly measured against
+required_date using shipped_date or the reference date; this is not live tracking.
+The impossible largest-prime task with `--max-tokens 1` must stop before a model
+call and report zero progress. A one-step dependent task demonstrates partial
+progress. The readable trace and full JSON are in `src/results/ch07/<run_id>/`.
+
+**Verified live results (December 2)**
+
+| Done-when check | Actual result | Status |
+| --- | --- | --- |
+| Full Apex workflow in one run | Found all nine matching orders, read their items, checked 24 distinct SKUs, retrieved policies three times, and saved nine drafts. Five model steps, 46 successful tool calls; `stop_reason: finished`. | Passed |
+| Impossible task stops on budget | Largest-prime task with `--max-tokens 1` stopped as `token_budget` before a model request, reporting zero completed calls and drafts. | Passed |
+| Partial progress is reported | One-step order/stock task ran `get_order`, then stopped as `max_steps` and reported the completed lookup and incomplete task. | Passed |
+| Readable trace | Saved step/token totals, tool arguments, success/results sizes, and final/partial summaries were inspected. | Passed |
+
+The full run used the same Apex task with an added request to keep each draft
+under 80 words. Verified one saved file for every listed order, no duplicate or
+missing order coverage, and `sent: false` in all nine files. Actual draft lengths
+were 51-59 whitespace-separated words. Tokens used: **64,702**; configured-price
+cost estimate: **USD 0.179284**, not an invoice.
+
+Seven orders had sufficient catalog stock per line. MS-10800 was short
+MS-TOO-0309 (0 available, 6 requested), and MS-10839 was short MS-FIT-0222
+(1 available, 11 requested). Stock values remain snapshots, not reservations or
+warehouse confirmations. The draft recipient is a company-name placeholder.
+
+The policy search found no dedicated apology/compensation clause. Drafts used
+the actual domestic-dispatch or backorder clauses and remain subject to review.
+Some say "We are escalating to Customer Operations"; no escalation tool ran,
+so that wording must be checked before anyone sends a draft. No sending occurred.
+
+Evidence: [full Apex trace](src/results/ch07/af20991b94e0475b82080b7b37c11820/trace.txt),
+[token stop](src/results/ch07/3e003b766cc749698401dcaacbdc58f5/trace.txt), and
+[partial-progress step stop](src/results/ch07/0a5fff9d1722435cb0a7a4581c738ee9/trace.txt).
+Drafts remain local under `outbox/af20991b94e0475b82080b7b37c11820/`.
+
+**Break it:** IDE handoff and carrier/Slack/GitHub actions remain unsupported.
+Commands in README expose those missing integrations; do not claim external work
+completed. No adapter, MCP server, or integration fix was added. The manual
+third-party adapter/glue-line measurement is unimplemented. Five agents needing
+all ten systems could require 50 direct agent-system connections; that is a
+design count, not a measured implementation. The integration break exercises
+remain unrun; their missing capabilities were not fixed. The todo-list stretch
+is not included.
+
 ## Challenge 6 - Tool Calling
 
 Added `desk tools "question" --debug` with direct Bedrock requests and no agent

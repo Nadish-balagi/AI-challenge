@@ -1,0 +1,131 @@
+STEP 1: calling model, estimated input=1897 tokens
+STEP 1: tokens=3212 total=3212 estimated_cost_usd=0.007752
+  START list_orders {"customer": "Apex Industrial", "as_of": "2026-12-02", "min_delay_days": 5}
+  list_orders {"customer": "Apex Industrial", "as_of": "2026-12-02", "min_delay_days": 5} -> ok (1474 bytes)
+  START search_policies {"query": "delayed order apology policy for late shipments"}
+  search_policies {"query": "delayed order apology policy for late shipments"} -> ok (4327 bytes)
+STEP 2: calling model, estimated input=3627 tokens
+STEP 2: tokens=6293 total=9505 estimated_cost_usd=0.024458
+  START get_order {"order_id": "MS-10466"}
+  get_order {"order_id": "MS-10466"} -> ok (512 bytes)
+  START get_order {"order_id": "MS-10480"}
+  get_order {"order_id": "MS-10480"} -> ok (682 bytes)
+  START get_order {"order_id": "MS-10601"}
+  get_order {"order_id": "MS-10601"} -> ok (596 bytes)
+  START get_order {"order_id": "MS-10656"}
+  get_order {"order_id": "MS-10656"} -> ok (677 bytes)
+  START get_order {"order_id": "MS-10735"}
+  get_order {"order_id": "MS-10735"} -> ok (428 bytes)
+  START get_order {"order_id": "MS-10753"}
+  get_order {"order_id": "MS-10753"} -> ok (765 bytes)
+  START get_order {"order_id": "MS-10800"}
+  get_order {"order_id": "MS-10800"} -> ok (764 bytes)
+  START get_order {"order_id": "MS-10816"}
+  get_order {"order_id": "MS-10816"} -> ok (429 bytes)
+  START get_order {"order_id": "MS-10839"}
+  get_order {"order_id": "MS-10839"} -> ok (432 bytes)
+  START search_policies {"query": "late delivery delay compensation or apology, delayed orders"}
+  search_policies {"query": "late delivery delay compensation or apology, delayed orders"} -> ok (4299 bytes)
+STEP 3: calling model, estimated input=6883 tokens
+STEP 3: tokens=12548 total=22053 estimated_cost_usd=0.062642
+  START check_stock {"sku": "MS-VAL-0350"}
+  check_stock {"sku": "MS-VAL-0350"} -> ok (199 bytes)
+  START check_stock {"sku": "MS-SAF-0356"}
+  check_stock {"sku": "MS-SAF-0356"} -> ok (196 bytes)
+  START check_stock {"sku": "MS-FAS-0247"}
+  check_stock {"sku": "MS-FAS-0247"} -> ok (185 bytes)
+  START check_stock {"sku": "MS-SEN-0284"}
+  check_stock {"sku": "MS-SEN-0284"} -> ok (206 bytes)
+  START check_stock {"sku": "MS-VAL-0220"}
+  check_stock {"sku": "MS-VAL-0220"} -> ok (198 bytes)
+  START check_stock {"sku": "MS-PUM-0321"}
+  check_stock {"sku": "MS-PUM-0321"} -> ok (203 bytes)
+  START check_stock {"sku": "MS-PUM-0391"}
+  check_stock {"sku": "MS-PUM-0391"} -> ok (198 bytes)
+  START check_stock {"sku": "MS-SAF-0266"}
+  check_stock {"sku": "MS-SAF-0266"} -> ok (195 bytes)
+  START check_stock {"sku": "MS-VAL-0330"}
+  check_stock {"sku": "MS-VAL-0330"} -> ok (199 bytes)
+  START check_stock {"sku": "MS-FIT-0352"}
+  check_stock {"sku": "MS-FIT-0352"} -> ok (182 bytes)
+  START check_stock {"sku": "MS-FAS-0337"}
+  check_stock {"sku": "MS-FAS-0337"} -> ok (183 bytes)
+  START check_stock {"sku": "MS-PUM-0251"}
+  check_stock {"sku": "MS-PUM-0251"} -> ok (199 bytes)
+  START check_stock {"sku": "MS-SAF-0396"}
+  check_stock {"sku": "MS-SAF-0396"} -> ok (195 bytes)
+  START check_stock {"sku": "MS-SEN-0314"}
+  check_stock {"sku": "MS-SEN-0314"} -> ok (203 bytes)
+  START check_stock {"sku": "MS-TOO-0369"}
+  check_stock {"sku": "MS-TOO-0369"} -> ok (203 bytes)
+  START check_stock {"sku": "MS-ELE-0385"}
+  check_stock {"sku": "MS-ELE-0385"} -> ok (199 bytes)
+  START check_stock {"sku": "MS-CHE-0358"}
+  check_stock {"sku": "MS-CHE-0358"} -> ok (182 bytes)
+  START check_stock {"sku": "MS-CHE-0228"}
+  check_stock {"sku": "MS-CHE-0228"} -> ok (187 bytes)
+  START check_stock {"sku": "MS-ELE-0365"}
+  check_stock {"sku": "MS-ELE-0365"} -> ok (197 bytes)
+  START check_stock {"sku": "MS-PIP-0203"}
+  check_stock {"sku": "MS-PIP-0203"} -> ok (186 bytes)
+  START check_stock {"sku": "MS-TOO-0309"}
+  check_stock {"sku": "MS-TOO-0309"} -> ok (199 bytes)
+  START check_stock {"sku": "MS-PIP-0333"}
+  check_stock {"sku": "MS-PIP-0333"} -> ok (186 bytes)
+  START check_stock {"sku": "MS-TOO-0239"}
+  check_stock {"sku": "MS-TOO-0239"} -> ok (196 bytes)
+  START check_stock {"sku": "MS-FIT-0222"}
+  check_stock {"sku": "MS-FIT-0222"} -> ok (183 bytes)
+  START search_policies {"query": "backorder out-of-stock items customer approval partial shipment"}
+  search_policies {"query": "backorder out-of-stock items customer approval partial shipment"} -> ok (4155 bytes)
+STEP 4: calling model, estimated input=11102 tokens
+STEP 4: tokens=20119 total=42172 estimated_cost_usd=0.125920
+  START draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10466", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10466 (required 2026-02-23) has not shipped. Catalog stock covers the ordered quantities. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"}
+  draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10466", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10466 (required 2026-02-23) has not shipped. Catalog stock covers the ordered quantities. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"} -> ok (236 bytes)
+  START draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10480", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10480 (required 2026-10-20) has not shipped. Catalog stock covers the ordered quantities. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"}
+  draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10480", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10480 (required 2026-10-20) has not shipped. Catalog stock covers the ordered quantities. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"} -> ok (236 bytes)
+  START draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10601", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10601 (required 2026-02-08) has not shipped. Catalog stock covers the ordered quantities. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"}
+  draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10601", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10601 (required 2026-02-08) has not shipped. Catalog stock covers the ordered quantities. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"} -> ok (236 bytes)
+  START draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10656", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10656 (required 2026-09-28) has not shipped. Catalog stock covers the ordered quantities. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"}
+  draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10656", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10656 (required 2026-09-28) has not shipped. Catalog stock covers the ordered quantities. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"} -> ok (236 bytes)
+  START draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10735", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10735 (required 2026-06-23) has not shipped. Catalog stock covers the ordered quantity. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"}
+  draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10735", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10735 (required 2026-06-23) has not shipped. Catalog stock covers the ordered quantity. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"} -> ok (236 bytes)
+  START draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10753", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10753 (required 2026-09-05) has not shipped. Catalog stock covers the ordered quantities. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"}
+  draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10753", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10753 (required 2026-09-05) has not shipped. Catalog stock covers the ordered quantities. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"} -> ok (236 bytes)
+  START draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10800 - partial stock", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10800 (required 2026-10-28) has not shipped. Catalog stock shows the multimeter (MS-TOO-0309, qty 6) is out of stock. Per POL-12 (policies/12_backorders.md#1): \"Out-of-stock items may be backordered with customer approval. Available lines can ship separately; extra freight requires customer consent.\" Please advise.\n\nSincerely,\nCustomer Support"}
+  draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10800 - partial stock", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10800 (required 2026-10-28) has not shipped. Catalog stock shows the multimeter (MS-TOO-0309, qty 6) is out of stock. Per POL-12 (policies/12_backorders.md#1): \"Out-of-stock items may be backordered with customer approval. Available lines can ship separately; extra freight requires customer consent.\" Please advise.\n\nSincerely,\nCustomer Support"} -> ok (236 bytes)
+  START draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10816", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10816 (required 2026-04-26) has not shipped. Catalog stock covers the ordered quantity. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"}
+  draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10816", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10816 (required 2026-04-26) has not shipped. Catalog stock covers the ordered quantity. Our Domestic Shipping policy (POL-04, policies/04_domestic_shipping.md#1) says: \"Stock orders usually dispatch in 2–4 business days.\" We are escalating to Customer Operations.\n\nSincerely,\nCustomer Support"} -> ok (236 bytes)
+  START draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10839 - insufficient stock", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10839 (required 2026-09-08) has not shipped. Catalog stock shows only 1 Brass Reducer (MS-FIT-0222) against 11 ordered. Per POL-12 (policies/12_backorders.md#1): \"Out-of-stock items may be backordered with customer approval. Available lines can ship separately; extra freight requires customer consent.\" Please advise.\n\nSincerely,\nCustomer Support"}
+  draft_email {"to": "Apex Industrial", "subject": "Apology for delayed order MS-10839 - insufficient stock", "body": "[REVIEW: recipient email address missing; needed before sending]\n\nDear Apex Industrial,\n\nWe apologize that order MS-10839 (required 2026-09-08) has not shipped. Catalog stock shows only 1 Brass Reducer (MS-FIT-0222) against 11 ordered. Per POL-12 (policies/12_backorders.md#1): \"Out-of-stock items may be backordered with customer approval. Available lines can ship separately; extra freight requires customer consent.\" Please advise.\n\nSincerely,\nCustomer Support"} -> ok (236 bytes)
+STEP 5: calling model, estimated input=13888 tokens
+STEP 5: tokens=22530 total=64702 estimated_cost_usd=0.179284
+
+I saved 9 apology drafts, one for each Apex Industrial order delayed more than 5 days as of 2026-12-02. None were sent. All 9 are still unshipped, with delays of 35 to 297 days.
+
+**Missing email address:** We have no address for Apex Industrial. Every draft uses "Apex Industrial" as the recipient and starts with a "[REVIEW: recipient email address missing]" line. Each draft is under 80 words.
+
+**Policy quoted:** The policy search found no policy that covers delay apologies or compensation. I quoted the closest ones instead:
+- **POL-04, Domestic Shipping (policies/04_domestic_shipping.md#1):** "Stock orders usually dispatch in 2–4 business days." This is in the 7 drafts where stock is sufficient.
+- **POL-12, Backorders (policies/12_backorders.md#1):** "Out-of-stock items may be backordered with customer approval. Available lines can ship separately; extra freight requires customer consent." This is in the 2 drafts with a stock shortfall.
+
+**Stock check:** I compared catalog stock with the ordered quantities for all items. Stock is only a catalog snapshot, not live warehouse availability.
+
+| Order | Delay (days) | Stock result | Draft |
+|---|---|---|---|
+| MS-10466 | 282 | Sufficient | draft_a01a0d1690114289b061024d0a91c9c8.json |
+| MS-10480 | 43 | Sufficient | draft_4a1ce2a1e099452aac68c90f5b4c383d.json |
+| MS-10601 | 297 | Sufficient | draft_53c38bffb70247249a496adb417c1fe5.json |
+| MS-10656 | 65 | Sufficient | draft_5cc8321ebf52434a871def9045a99033.json |
+| MS-10735 | 162 | Sufficient | draft_136d6cd29d874fd8bedc2eb733715cd1.json |
+| MS-10753 | 88 | Sufficient | draft_83ddd68a1e2944fa85b8bc72714e4be2.json |
+| MS-10800 | 35 | **Short:** MS-TOO-0309 has 0 in stock against 6 ordered | draft_1b36ad2f9c474cefa00d8fa6262c17db.json |
+| MS-10816 | 220 | Sufficient | draft_77d8cd2355714f5991069ab49809a174.json |
+| MS-10839 | 85 | **Short:** MS-FIT-0222 has 1 in stock against 11 ordered | draft_6597fe0f527f4999ba7ce5b4308998a6.json |
+
+All drafts are in `C:\Users\Hi\Desktop\AI\desk-ai\outbox\af20991b94e0475b82080b7b37c11820\`.
+
+MS-10800 is also tight on MS-CHE-0228, where stock (11) exactly equals the quantity ordered (11).
+
+Before sending, someone needs to supply the Apex Industrial email address and confirm the policy wording with Customer Operations.
+Trace: C:\Users\Hi\Desktop\AI\desk-ai\src\results\ch07\af20991b94e0475b82080b7b37c11820\trace.txt

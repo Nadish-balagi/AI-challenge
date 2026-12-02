@@ -272,6 +272,15 @@ def main():
     tools_parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
     tools_parser.add_argument("--data-dir", type=Path, default=seed)
     tools_parser.add_argument("--debug", action="store_true", help="Print tool arguments and structured results")
+    agent_parser = subparsers.add_parser("agent", help="Run the bounded multi-step tool loop (Challenge 7)")
+    agent_parser.add_argument("question")
+    agent_parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
+    agent_parser.add_argument("--data-dir", type=Path, default=seed)
+    agent_parser.add_argument("--max-steps", type=int, default=30)
+    agent_parser.add_argument("--max-tokens", type=int, default=200000)
+    agent_parser.add_argument("--timeout", type=float, default=300, help="Wall-clock deadline in seconds")
+    agent_parser.add_argument("--max-cost", type=float, help="Estimated USD cap; requires configured input/output token prices")
+    agent_parser.add_argument("--as-of", help="YYYY-MM-DD reference date for delay comparisons (default: local run date)")
     ingest_parser = subparsers.add_parser("ingest", help="Build fixed and structured indexes for policies, emails, and catalog")
     ingest_parser.add_argument("--data-dir", type=Path, default=seed)
     ask_parser.add_argument("--debug", action="store_true", help="Show standalone query, selected features, chunks, and ranking scores")
@@ -312,6 +321,21 @@ def main():
         )
 
     args = parser.parse_args()
+
+    if args.command == "agent":
+        if not args.model:
+            parser.error("Set ANTHROPIC_MODEL or pass --model.")
+        if __package__:
+            from .agent import run_agent
+        else:
+            from agent import run_agent
+        try:
+            run_agent(args.question, args.model, args.max_steps, args.max_tokens,
+                      args.timeout, args.max_cost, args.as_of, args.data_dir)
+        except (OSError, ValueError) as error:
+            logging.error("%s", error)
+            sys.exit(1)
+        return
 
     if args.command == "tools":
         if not args.model:

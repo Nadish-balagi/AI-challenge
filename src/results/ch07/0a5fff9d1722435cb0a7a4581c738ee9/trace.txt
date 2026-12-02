@@ -1,0 +1,8 @@
+STEP 1: calling model, estimated input=1848 tokens
+STEP 1: tokens=3039 total=3039 estimated_cost_usd=0.006502
+  START get_order {"order_id": "MS-10422"}
+  get_order {"order_id": "MS-10422"} -> ok (621 bytes)
+
+Stopped: max_steps. Completed 1 tool calls; saved 0 drafts. Task is incomplete.
+get_order({"order_id": "MS-10422"}) -> ok
+Trace: C:\Users\Hi\Desktop\AI\desk-ai\src\results\ch07\0a5fff9d1722435cb0a7a4581c738ee9\trace.txt

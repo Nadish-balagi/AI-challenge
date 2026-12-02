@@ -154,6 +154,7 @@ def calculate(expression):
 
 
 class ToolExecutor:
+    definitions = DEFINITIONS
     def __init__(self, model, data_dir=DATA, log_path=OUTPUT / "tool_calls.jsonl", run_id=None):
         self.model = model
         self.data_dir = Path(data_dir)
@@ -229,9 +230,9 @@ class ToolExecutor:
         try:
             if blocked:
                 raise ToolError("ROUND_LIMIT", blocked)
-            if name not in DEFINITIONS:
+            if name not in self.definitions:
                 raise ToolError("UNKNOWN_TOOL", f"Unknown tool: {name}")
-            validated = DEFINITIONS[name][0].model_validate(arguments)
+            validated = self.definitions[name][0].model_validate(arguments)
             if name == "calculate":
                 data = calculate(validated.expression)
             elif name == "search_catalog":
@@ -259,7 +260,7 @@ class ToolExecutor:
         return result
 
 
-def tool_definitions():
+def tool_definitions(definitions=None):
     # Bedrock's schema subset omits these constraints; Pydantic still enforces them locally.
     unsupported = {"minLength", "maxLength", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf"}
     def supported(value):
@@ -269,7 +270,7 @@ def tool_definitions():
             return [supported(item) for item in value]
         return value
     return [{"name": name, "description": description, "input_schema": supported(arguments.model_json_schema()), "strict": True}
-            for name, (arguments, description) in DEFINITIONS.items()]
+            for name, (arguments, description) in (definitions or DEFINITIONS).items()]
 
 
 def _request(client, model, messages, allow_tools=True):

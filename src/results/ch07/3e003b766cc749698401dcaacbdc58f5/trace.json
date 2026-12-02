@@ -1,0 +1,24 @@
+{
+  "run_id": "3e003b766cc749698401dcaacbdc58f5",
+  "question": "Find the largest prime number by checking every positive integer.",
+  "as_of": "2026-12-02",
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "steps": [],
+  "completed_tools": [],
+  "limits": {
+    "max_steps": 30,
+    "max_tokens": 1,
+    "timeout_seconds": 300,
+    "max_cost_usd": null
+  },
+  "stop_reason": "token_budget",
+  "answer": "Stopped: token_budget. Completed 0 tool calls; saved 0 drafts. Task is incomplete.\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Find the largest prime number by checking every positive integer."
+    }
+  ],
+  "tokens_used": 0,
+  "estimated_cost_usd": "0"
+}

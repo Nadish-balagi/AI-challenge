@@ -1,0 +1,31 @@
+{
+  "run_id": "9633b9f9f5b54f91a87e75efa39d7481",
+  "question": "For every Apex Industrial order delayed more than 5 days, check stock and save an apology draft quoting the relevant policy.",
+  "as_of": "2026-12-02",
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "steps": [
+    {
+      "step": 1,
+      "state": "model_started",
+      "tools": []
+    }
+  ],
+  "completed_tools": [],
+  "limits": {
+    "max_steps": 30,
+    "max_tokens": 200000,
+    "timeout_seconds": 300,
+    "max_cost_usd": null
+  },
+  "tokens_used": 0,
+  "estimated_cost_usd": "0",
+  "stop_reason": "error",
+  "error": "An error occurred (ValidationException) when calling the InvokeModel operation (reached max retries: 0): compilation exceeded limits: Schema is too complex.",
+  "answer": "Stopped: error. Completed 0 tool calls; saved 0 drafts. Task is incomplete.\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "For every Apex Industrial order delayed more than 5 days, check stock and save an apology draft quoting the relevant policy."
+    }
+  ]
+}
