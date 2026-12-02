@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "meridian": {
+      "required_protocol": "2026-07-28",
+      "command": "${python}",
+      "args": ["-m", "desk.mcp_server"]
+    },
+    "filesystem": {
+      "command": "npx.cmd",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${project}/src/results/ch08/files"]
+    }
+  }
+}

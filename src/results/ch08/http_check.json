@@ -1,0 +1,90 @@
+{
+  "discovery": {
+    "servers": [
+      {
+        "server": "meridian",
+        "protocol_version": "2026-07-28",
+        "tool_count": 7,
+        "tools": [
+          "check_stock",
+          "get_order",
+          "search_catalog",
+          "calculate",
+          "search_policies",
+          "list_orders",
+          "draft_email"
+        ],
+        "resources": [
+          "meridian://policies/01_returns_2025.md",
+          "meridian://policies/02_returns_2026.md",
+          "meridian://policies/03_warranty.md",
+          "meridian://policies/04_domestic_shipping.md",
+          "meridian://policies/05_international_shipping.md",
+          "meridian://policies/06_hazardous_goods.md",
+          "meridian://policies/07_bulk_pricing.md",
+          "meridian://policies/08_credit_terms.md",
+          "meridian://policies/09_order_changes.md",
+          "meridian://policies/10_freight_claims.md",
+          "meridian://policies/11_service_levels.md",
+          "meridian://policies/12_backorders.md",
+          "meridian://policies/13_product_compatibility.md"
+        ],
+        "prompts": [
+          "delay-apology"
+        ],
+        "capabilities": {
+          "prompts": {
+            "list_changed": true
+          },
+          "resources": {
+            "subscribe": true,
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      },
+      {
+        "server": "filesystem",
+        "protocol_version": "2026-07-28",
+        "tool_count": 16,
+        "tools": [
+          "read_file",
+          "read_text_file",
+          "read_media_file",
+          "read_multiple_files",
+          "write_file",
+          "append_file",
+          "edit_file",
+          "create_directory",
+          "list_directory",
+          "list_directory_with_sizes",
+          "directory_tree",
+          "move_file",
+          "copy_file",
+          "search_files",
+          "get_file_info",
+          "list_allowed_directories"
+        ],
+        "resources": [],
+        "prompts": [],
+        "capabilities": {
+          "resources": {
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      }
+    ],
+    "server_count": 2,
+    "tool_count": 23,
+    "tool_schema_characters": 20505,
+    "tool_schema_tokens_estimate": 5127,
+    "estimate_method": "characters / 4, rounded up; not a provider token count",
+    "model_requests_during_discovery": 0,
+    "model_tokens_billed_during_discovery": 0
+  }
+}

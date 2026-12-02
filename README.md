@@ -2,6 +2,222 @@
 
 - [Challenge notes and Break it results](NOTES.md)
 
+## Challenge 8 - MCP
+
+`agent.py` now uses discovered MCP tools instead of importing Meridian functions.
+The model loop and its existing stop conditions remain hand-written. `desk tools`
+still provides the historical one-round Challenge 6 experiment.
+
+`meridian-ops` serves the seven existing operations, 13 policy-file resources, and
+the `delay-apology(order_id)` prompt. The SDK targets **2026-07-28**: modern
+requests are self-contained and have no `initialize` handshake or HTTP session ID.
+The SDK also supports legacy clients; auto discovery can fall back for older
+third-party servers. Meridian's configured protocol version is checked explicitly.
+HTTP uses bearer authentication on every request: `meridian:read` for six tools,
+resources and prompts; `meridian:write` for `draft_email`. The write token also has
+read access. These are locally pre-issued opaque tokens, not an OAuth login or
+token-issuance service. Stdio uses the launching process as its security boundary.
+
+**Verification so far:** after installing the SDK, all 42 targeted agent/tool/MCP
+tests passed. Stdio discovery found 23 tools across both servers, 13 policy
+resources and the apology prompt; resource/prompt reads and the agent order
+lookup succeeded. Network HTTP permissions and MCP Inspector passed. All three
+break experiments ran: five servers exposed 80 tools, 30-step recall succeeded
+while history grew, and restart lost the prior conversation. Exact CountTokens
+measurement was blocked by IAM. Claude Desktop returned the matching order answer;
+retain its visible tool-call evidence to confirm that client check. See `NOTES.md`
+for actual results and trace paths. `src/results/ch08/local_checks.json` records
+the earlier pre-install checkpoint, not these newer results.
+
+### Files and outputs
+
+| File | Purpose |
+| --- | --- |
+| `src/desk/operations.py` | Existing order-list/draft implementation moved out of the agent; reuses `tools.py` |
+| `src/desk/mcp_server.py` | Meridian tools, policy resources, apology prompt, stdio/HTTP, HTTP scopes |
+| `src/desk/mcp_client.py` | Generic configured-server discovery, schema validation and MCP dispatch |
+| `mcp_servers.json` / `mcp_servers.http.json` | Same agent with local subprocess / HTTP Meridian, plus the official third-party filesystem server |
+| `.vscode/mcp.json` | Off-the-shelf VS Code client setup; open **desk-ai** as the workspace |
+| `tests/test_mcp.py` | In-process protocol, resources/prompts, HTTP authentication/scopes and generic-tool tests |
+| `tests/mcp_checks.py` | Executable setup, discovery, direct tool/resource/prompt and HTTP permission checks |
+| `src/results/ch08/<run_id>/trace.txt`, `trace.json` | Agent steps, actual usage, raw results/history, initial question and stop reason |
+| `src/results/ch08/server_calls.jsonl` | Each Meridian business-tool execution and result |
+| `src/results/ch08/*_check.json` | Saved command outputs; filenames below identify the experiment |
+| `outbox/<server_call_id>/draft_*.json` | Unsent drafts; server owns paths, so IDs differ from agent run IDs |
+
+Teaching guide: `../explanations/CHALLENGE_8_MCP_EXPLAINED.txt`, outside this repo.
+
+### Setup - run once
+
+Use PowerShell. Keep existing AWS/model settings in `.env`. Do not replace that
+file. Node is needed for the third-party server and Inspector; the current
+Inspector supports Node `^22.23.4 || ^24.22.1 || >=26.12.1`.
+
+```powershell
+cd C:\Users\Hi\Desktop\AI\desk-ai
+..\ai_env\Scripts\Activate.ps1
+py -m pip install -e ".[dev]"
+node --version
+py tests/mcp_checks.py --prepare
+py -m pytest tests/test_agent.py tests/test_tools.py tests/test_mcp.py -q
+```
+
+`--prepare` copies the 30 seed emails into `src/results/ch08/files/`; original
+emails stay in the seed folder. The filesystem server is confined to those
+copies. `npx` downloads its official package on first use. No custom filesystem
+implementation is added. Its tools may read/write that sandbox; Meridian's
+HTTP token permissions apply to Meridian, not this separate local process.
+
+### Done when 1 - discovery and agent
+
+```powershell
+py tests/mcp_checks.py --output src/results/ch08/stdio_check.json
+py tests/mcp_checks.py --call meridian__get_order --arg order_id=MS-10422 --output src/results/ch08/order_check.json
+py tests/mcp_checks.py --resource meridian://policies/04_domestic_shipping.md --output src/results/ch08/resource_check.json
+py tests/mcp_checks.py --prompt delay-apology --arg order_id=MS-10422 --output src/results/ch08/prompt_check.json
+desk agent "Get order MS-10422 and report its recorded status."
+desk agent "List the files using the filesystem server. Do not change any files."
+```
+
+The report must list both servers and Meridian protocol `2026-07-28`. Tool aliases
+look like `meridian__get_order` and `filesystem__list_directory`. These are derived
+from discovery, not a business registry in the agent. The real seeded order is
+Evergreen Packaging, recorded status Shipped, total USD 23,020.01. The resource
+command returns the actual Markdown; the prompt command renders instructions and
+does not itself call a model or create a draft. Agent commands call Bedrock.
+
+The full previous task can also run with the discovered tools:
+
+```powershell
+desk agent "For every Apex Industrial order delayed more than 5 days, check stock for its items and save one apology draft per matching order quoting the relevant policy. Keep each draft under 80 words. Mark missing email addresses for review. Send nothing." --as-of 2026-12-02
+```
+
+This is a fresh MCP run, not the earlier Challenge 7 result. Check coverage,
+actual tool results and saved draft contents before calling it successful.
+
+### Done when 2 - HTTP and scopes
+
+Generate two tokens locally:
+
+```powershell
+py -c "import secrets; print('MERIDIAN_READ_TOKEN=' + secrets.token_urlsafe(32)); print('MERIDIAN_WRITE_TOKEN=' + secrets.token_urlsafe(32))"
+```
+
+Add those **two generated lines** to your existing `.env`; keep it untracked.
+Both programs load `desk-ai/.env`, then fall back to `AI/.env` for missing values.
+Existing process environment variables take priority. No token is hardcoded in configuration.
+
+Terminal A, from the activated environment in `desk-ai`:
+
+```powershell
+py -m desk.mcp_server --transport http --port 8000
+```
+
+Leave A running. Terminal B, also activated and in `desk-ai`:
+
+```powershell
+py tests/mcp_checks.py --auth http://127.0.0.1:8000/mcp --output src/results/ch08/auth_check.json
+py tests/mcp_checks.py --config mcp_servers.http.json --output src/results/ch08/http_check.json
+desk agent "Get order MS-10422 and report its recorded status." --mcp-config mcp_servers.http.json
+```
+
+Expected auth checks, **not results already observed**: no token 401; wrong token
+401; read-token order lookup 200; read-token draft 403; write-token draft 200.
+The last check intentionally saves one test draft with `sent: false`. The script
+sends self-contained requests directly, without an initialization request, and
+rejects unexpected session IDs. Failed assertions mean the check did not pass.
+
+### Done when 3 - Inspector and VS Code
+
+From the activated `desk-ai` shell, test a second independent MCP client:
+
+```powershell
+npx -y @modelcontextprotocol/inspector --cli ..\ai_env\Scripts\python.exe -m desk.mcp_server --method tools/list
+npx -y @modelcontextprotocol/inspector --cli ..\ai_env\Scripts\python.exe -m desk.mcp_server --method tools/call --tool-name get_order --tool-arg order_id=MS-10422
+npx -y @modelcontextprotocol/inspector --cli ..\ai_env\Scripts\python.exe -m desk.mcp_server --method resources/list
+npx -y @modelcontextprotocol/inspector --cli ..\ai_env\Scripts\python.exe -m desk.mcp_server --method prompts/get --prompt-name delay-apology --prompt-args order_id=MS-10422
+```
+
+For the graphical Inspector, omit `--cli` and the method flags, then use its
+Tools, Resources and Prompts tabs. It launches its own stdio Meridian instance.
+
+For the off-the-shelf check:
+
+1. Open `C:\Users\Hi\Desktop\AI\desk-ai` as a VS Code folder. The supplied
+   `.vscode/mcp.json` is relative to **that** folder.
+2. Use **MCP: List Servers** in the Command Palette, select `meridian-ops`, and
+   start it. Review the trust prompt if VS Code presents one.
+3. In Copilot Chat **Agent** mode, enable its tools and ask: `Use meridian-ops
+   get_order for MS-10422. What is its recorded status?`
+4. Confirm the visible tool result says Evergreen Packaging / Shipped, matching
+   the direct command above. Save the actual output before marking this done.
+
+An installed, signed-in MCP-capable IDE assistant is needed. This UI check has
+not been performed here. A server passing Python tests alone does not satisfy it.
+
+### Break it 1 - five servers and tool-token overhead
+
+```powershell
+py tests/mcp_checks.py --five-config
+py tests/mcp_checks.py --config src/results/ch08/five_servers.json --count-tokens --output src/results/ch08/five_servers_check.json
+$r = Get-Content src/results/ch08/five_servers_check.json -Raw | ConvertFrom-Json
+$r.discovery
+$r.provider_token_measurement
+if ($r.discovery.server_count -ne 5 -or $r.discovery.tool_count -lt 50) { throw 'Need five connected servers and at least 50 discovered tools.' }
+```
+
+This starts **five separate instances** of the official filesystem server, under
+different names. It measures real discovered schemas, not 50 invented tools.
+`tool_schema_tokens_estimate` is characters/4; it is explicitly approximate.
+`--count-tokens` also measures the difference between two Bedrock CountTokens
+requests with the same `.` placeholder, with/without tools. When supported and
+authorized, `tool_overhead_tokens` is a provider count before a real user task.
+If CountTokens fails, the file says `unavailable`; no exact number is claimed.
+Discovery itself makes **zero generation requests**. This exposes the context
+overhead charged when tool definitions accompany a later model request.
+
+### Break it 2 - 30 model steps and raw result accumulation
+
+```powershell
+desk agent "Memory test. My original instruction is: remember BLUE-CRATES-ONLY. Read the full copied email_001.eml through email_029.eml from C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files in numeric order using filesystem read_text_file. Make exactly one read call per model step. Do not batch reads and do not write files. After all 29 reads, use your next response to repeat my original instruction exactly." --max-steps 30 --max-tokens 1000000 --timeout 1800
+$latest = Get-ChildItem src/results/ch08 -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'trace.json') } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$t = Get-Content (Join-Path $latest.FullName 'trace.json') -Raw | ConvertFrom-Json
+$t.steps | Select-Object step, state, estimated_input_tokens, history_characters
+$t.steps.Count
+$t.stop_reason
+$t.question
+$t.answer
+```
+
+The phrase is an artificial memory-test marker, not a customer fact. This is a
+paid model experiment. Check that the actual run has 30 model steps and 29
+successful, distinct reads. `--max-steps 30` is a ceiling, not a guarantee: if the
+model batches, stops early, or hits another limit, record that outcome instead
+of claiming a completed 30-step test. Compare the final answer with `question`.
+Inspect growing `history_characters` and actual `response.usage.input_tokens`.
+Raw results remain in history; no compaction or tool-selection fix is added.
+Correct recall is a possible outcome; do not label it a failure without evidence.
+
+### Break it 3 - restart memory
+
+Run these as **two separate commands**; each starts a fresh agent process:
+
+```powershell
+desk agent "Memory experiment only: yesterday our test customer requested BLUE-CRATES-ONLY. Acknowledge this statement without using tools."
+desk agent "What did our test customer tell me yesterday in the previous conversation?"
+```
+
+The second process receives no first-run conversation history. Saved traces are
+records, not automatically loaded memory, and are outside the filesystem
+server's allowed folder. Record the actual second answer: admitting it cannot
+know demonstrates the missing memory; inventing a statement is a worse failure.
+Persistent memory is deliberately not added in this challenge.
+
+Protocol/SDK sources: [2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28),
+[Python SDK v2](https://py.sdk.modelcontextprotocol.io/whats-new/index.md),
+[Inspector CLI](https://github.com/modelcontextprotocol/inspector/blob/main/clients/cli/README.md),
+[official filesystem server](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem).
+
 ## Challenge 7 - The agent loop, from scratch
 
 No framework or new dependency. `desk tools` retains Challenge 6's one-round

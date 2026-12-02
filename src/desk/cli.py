@@ -272,10 +272,10 @@ def main():
     tools_parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
     tools_parser.add_argument("--data-dir", type=Path, default=seed)
     tools_parser.add_argument("--debug", action="store_true", help="Print tool arguments and structured results")
-    agent_parser = subparsers.add_parser("agent", help="Run the bounded multi-step tool loop (Challenge 7)")
+    agent_parser = subparsers.add_parser("agent", help="Run the bounded loop with discovered MCP tools (Challenge 8)")
     agent_parser.add_argument("question")
     agent_parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
-    agent_parser.add_argument("--data-dir", type=Path, default=seed)
+    agent_parser.add_argument("--mcp-config", type=Path, default=project / "mcp_servers.json")
     agent_parser.add_argument("--max-steps", type=int, default=30)
     agent_parser.add_argument("--max-tokens", type=int, default=200000)
     agent_parser.add_argument("--timeout", type=float, default=300, help="Wall-clock deadline in seconds")
@@ -331,8 +331,8 @@ def main():
             from agent import run_agent
         try:
             run_agent(args.question, args.model, args.max_steps, args.max_tokens,
-                      args.timeout, args.max_cost, args.as_of, args.data_dir)
-        except (OSError, ValueError) as error:
+                      args.timeout, args.max_cost, args.as_of, args.mcp_config)
+        except (OSError, ValueError, ImportError) as error:
             logging.error("%s", error)
             sys.exit(1)
         return

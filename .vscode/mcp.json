@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "meridian-ops": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/../ai_env/Scripts/python.exe",
+      "args": ["-m", "desk.mcp_server"]
+    }
+  }
+}

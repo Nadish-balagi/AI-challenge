@@ -8,14 +8,15 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from desk import agent, tools
+from desk import agent, tools, operations
 from test_tools import executor, response, call
 
 
 def run(executor, tmp_path, client, **kwargs):
     with patch.object(agent.boto3, "client", return_value=client):
-        return agent.run_agent("test task", "model", data_dir=executor.data_dir,
-                               output_dir=tmp_path / "runs", outbox=tmp_path / "outbox", **kwargs)
+        backend = operations.MeridianExecutor("model", executor.data_dir, tmp_path / "calls.jsonl", outbox=tmp_path / "outbox")
+        backend.tool_definitions = lambda: [{k: v for k, v in row.items() if k != "strict"} for row in tools.tool_definitions(backend.definitions)]
+        return agent.run_loop("test task", "model", output_dir=tmp_path / "runs", executor=backend, **kwargs)
 
 
 def test_dependent_loop_reads_results_and_saves_draft(executor, tmp_path):
@@ -29,7 +30,7 @@ def test_dependent_loop_reads_results_and_saves_draft(executor, tmp_path):
         response([call("draft_email", {"to": "Example", "subject": "MS-10422 apology", "body": "Address needed before sending. Stock snapshot 7; requested 2. Contact Operations [policy#1]."}, "draft")], "tool_use"),
         response([{"type": "text", "text": "Draft saved locally. It was not sent."}]),
     ]
-    with patch.object(agent.AgentExecutor, "search_policies", return_value={"chunks": [{"id": "policy#1", "text": "Contact Operations"}]}):
+    with patch.object(operations.MeridianExecutor, "search_policies", return_value={"chunks": [{"id": "policy#1", "text": "Contact Operations"}]}):
         trace = run(executor, tmp_path, client, as_of="2026-12-02")
     assert trace["stop_reason"] == "finished"
     assert len(trace["steps"]) == 5
@@ -108,7 +109,7 @@ def test_timeout_starts_no_followup_calls(executor, tmp_path):
 
 
 def test_draft_validation_and_expired_deadline(executor, tmp_path):
-    tool = agent.AgentExecutor("model", executor.data_dir, tmp_path / "calls.jsonl", outbox=tmp_path / "outbox")
+    tool = operations.MeridianExecutor("model", executor.data_dir, tmp_path / "calls.jsonl", outbox=tmp_path / "outbox")
     result = tool.execute(call("draft_email", {"to": "Example\nBcc: other", "subject": "subject", "body": "body"}))
     assert result["error"]["code"] == "INVALID_ARGUMENTS"
     tool.deadline = 0
@@ -122,7 +123,7 @@ def test_list_orders_filters_and_paginates(executor, tmp_path):
         connection.execute("UPDATE orders SET required_date='2026-11-01'")
         connection.execute("INSERT INTO orders VALUES ('MS-10423','Example','Pending','2026-11-01','2026-11-25',NULL,NULL,1,'USD')")
         connection.execute("INSERT INTO orders VALUES ('MS-10424','Example','Cancelled','2026-11-01','2026-11-01',NULL,NULL,1,'USD')")
-    tool = agent.AgentExecutor("model", executor.data_dir, tmp_path / "calls.jsonl")
+    tool = operations.MeridianExecutor("model", executor.data_dir, tmp_path / "calls.jsonl")
     first = tool.list_orders("example", "2026-12-02", limit=1)
     assert first["total_matches"] == 2 and first["next_offset"] == 1
     assert first["orders"][0]["delay_days"] == 31
@@ -134,7 +135,7 @@ def test_list_orders_filters_and_paginates(executor, tmp_path):
 def test_challenge6_still_has_five_tools_and_no_draft():
     assert len(tools.tool_definitions()) == 5
     assert "draft_email" not in tools.ToolExecutor.definitions
-    assert len(agent.AgentExecutor.definitions) == 7
+    assert len(operations.MeridianExecutor.definitions) == 7
 
 
 def test_standard_tool_mode_still_validates_arguments_before_writing(executor, tmp_path):
@@ -153,7 +154,7 @@ def test_standard_tool_mode_still_validates_arguments_before_writing(executor, t
 
 
 def test_external_integrations_deliberately_remain_unsupported(executor, tmp_path):
-    tool = agent.AgentExecutor("model", executor.data_dir, tmp_path / "calls.jsonl")
+    tool = operations.MeridianExecutor("model", executor.data_dir, tmp_path / "calls.jsonl")
     assert not {"github", "slack", "carrier", "ide"}.intersection(tool.definitions)
     result = tool.execute(call("github_create_issue", {"title": "test"}))
     assert result["error"]["code"] == "UNKNOWN_TOOL"

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-02",
+  "command": "python -B -m pytest desk-ai/tests -q",
+  "actual_output": "67 passed, 1 skipped in 2.20s",
+  "mcp_tests": "Module skipped because mcp>=2.3 is not installed; three MCP integration tests were not executed",
+  "static_checks": "Python syntax, three MCP config JSON files, CLI help and git diff --check passed; agent has no hard-coded Meridian tool names/business imports",
+  "seed_data_checked": {
+    "emails": 30,
+    "policies": 13,
+    "catalog_products": 200
+  },
+  "pending": [
+    "MCP SDK installation was declined",
+    "MCP stdio and Streamable HTTP execution",
+    "HTTP 401 and read/write-scope checks",
+    "Third-party filesystem discovery",
+    "MCP Inspector",
+    "VS Code off-the-shelf client",
+    "Five-server token benchmark",
+    "30-step context test",
+    "Restart memory test"
+  ],
+  "paid_model_runs": 0
+}

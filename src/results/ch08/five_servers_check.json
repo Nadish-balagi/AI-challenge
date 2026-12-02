@@ -1,0 +1,183 @@
+{
+  "discovery": {
+    "servers": [
+      {
+        "server": "files1",
+        "protocol_version": "2026-07-28",
+        "tool_count": 16,
+        "tools": [
+          "read_file",
+          "read_text_file",
+          "read_media_file",
+          "read_multiple_files",
+          "write_file",
+          "append_file",
+          "edit_file",
+          "create_directory",
+          "list_directory",
+          "list_directory_with_sizes",
+          "directory_tree",
+          "move_file",
+          "copy_file",
+          "search_files",
+          "get_file_info",
+          "list_allowed_directories"
+        ],
+        "resources": [],
+        "prompts": [],
+        "capabilities": {
+          "resources": {
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      },
+      {
+        "server": "files2",
+        "protocol_version": "2026-07-28",
+        "tool_count": 16,
+        "tools": [
+          "read_file",
+          "read_text_file",
+          "read_media_file",
+          "read_multiple_files",
+          "write_file",
+          "append_file",
+          "edit_file",
+          "create_directory",
+          "list_directory",
+          "list_directory_with_sizes",
+          "directory_tree",
+          "move_file",
+          "copy_file",
+          "search_files",
+          "get_file_info",
+          "list_allowed_directories"
+        ],
+        "resources": [],
+        "prompts": [],
+        "capabilities": {
+          "resources": {
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      },
+      {
+        "server": "files3",
+        "protocol_version": "2026-07-28",
+        "tool_count": 16,
+        "tools": [
+          "read_file",
+          "read_text_file",
+          "read_media_file",
+          "read_multiple_files",
+          "write_file",
+          "append_file",
+          "edit_file",
+          "create_directory",
+          "list_directory",
+          "list_directory_with_sizes",
+          "directory_tree",
+          "move_file",
+          "copy_file",
+          "search_files",
+          "get_file_info",
+          "list_allowed_directories"
+        ],
+        "resources": [],
+        "prompts": [],
+        "capabilities": {
+          "resources": {
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      },
+      {
+        "server": "files4",
+        "protocol_version": "2026-07-28",
+        "tool_count": 16,
+        "tools": [
+          "read_file",
+          "read_text_file",
+          "read_media_file",
+          "read_multiple_files",
+          "write_file",
+          "append_file",
+          "edit_file",
+          "create_directory",
+          "list_directory",
+          "list_directory_with_sizes",
+          "directory_tree",
+          "move_file",
+          "copy_file",
+          "search_files",
+          "get_file_info",
+          "list_allowed_directories"
+        ],
+        "resources": [],
+        "prompts": [],
+        "capabilities": {
+          "resources": {
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      },
+      {
+        "server": "files5",
+        "protocol_version": "2026-07-28",
+        "tool_count": 16,
+        "tools": [
+          "read_file",
+          "read_text_file",
+          "read_media_file",
+          "read_multiple_files",
+          "write_file",
+          "append_file",
+          "edit_file",
+          "create_directory",
+          "list_directory",
+          "list_directory_with_sizes",
+          "directory_tree",
+          "move_file",
+          "copy_file",
+          "search_files",
+          "get_file_info",
+          "list_allowed_directories"
+        ],
+        "resources": [],
+        "prompts": [],
+        "capabilities": {
+          "resources": {
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      }
+    ],
+    "server_count": 5,
+    "tool_count": 80,
+    "tool_schema_characters": 72895,
+    "tool_schema_tokens_estimate": 18224,
+    "estimate_method": "characters / 4, rounded up; not a provider token count",
+    "model_requests_during_discovery": 0,
+    "model_tokens_billed_during_discovery": 0
+  },
+  "provider_token_measurement": {
+    "status": "unavailable",
+    "error": "An error occurred (AccessDeniedException) when calling the CountTokens operation (reached max retries: 0): User: arn:aws:iam::682033461256:user/nadish-hackathon is not authorized to perform: bedrock:CountTokens on resource: arn:aws:bedrock:us-east-1:682033461256:inference-profile/global.anthropic.claude-sonnet-5-5 because no identity-based policy allows the bedrock:CountTokens action",
+    "note": "Only the character-based estimate is available; do not report it as an exact token count"
+  }
+}

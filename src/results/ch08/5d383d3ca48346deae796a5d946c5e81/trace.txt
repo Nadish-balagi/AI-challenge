@@ -1,0 +1,121 @@
+STEP 1: calling model, estimated input=5464 tokens
+STEP 1: tokens=7899 total=7899 estimated_cost_usd=0.016542
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_001.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_001.eml"} -> ok (310 bytes)
+STEP 2: calling model, estimated input=5641 tokens
+STEP 2: tokens=8146 total=16045 estimated_cost_usd=0.033578
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_002.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_002.eml"} -> ok (323 bytes)
+STEP 3: calling model, estimated input=5821 tokens
+STEP 3: tokens=8393 total=24438 estimated_cost_usd=0.051108
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_003.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_003.eml"} -> ok (311 bytes)
+STEP 4: calling model, estimated input=5998 tokens
+STEP 4: tokens=8646 total=33084 estimated_cost_usd=0.069144
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_004.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_004.eml"} -> ok (446 bytes)
+STEP 5: calling model, estimated input=6209 tokens
+STEP 5: tokens=8933 total=42017 estimated_cost_usd=0.087754
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_005.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_005.eml"} -> ok (353 bytes)
+STEP 6: calling model, estimated input=6396 tokens
+STEP 6: tokens=9197 total=51214 estimated_cost_usd=0.106892
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_006.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_006.eml"} -> ok (407 bytes)
+STEP 7: calling model, estimated input=6597 tokens
+STEP 7: tokens=9472 total=60686 estimated_cost_usd=0.126580
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_007.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_007.eml"} -> ok (324 bytes)
+STEP 8: calling model, estimated input=6778 tokens
+STEP 8: tokens=9716 total=70402 estimated_cost_usd=0.146756
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_008.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_008.eml"} -> ok (332 bytes)
+STEP 9: calling model, estimated input=6960 tokens
+STEP 9: tokens=9962 total=80364 estimated_cost_usd=0.167424
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_009.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_009.eml"} -> ok (313 bytes)
+STEP 10: calling model, estimated input=7137 tokens
+STEP 10: tokens=10210 total=90574 estimated_cost_usd=0.188588
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_010.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_010.eml"} -> ok (316 bytes)
+STEP 11: calling model, estimated input=7316 tokens
+STEP 11: tokens=10461 total=101035 estimated_cost_usd=0.210254
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_011.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_011.eml"} -> ok (312 bytes)
+STEP 12: calling model, estimated input=7493 tokens
+STEP 12: tokens=10710 total=111745 estimated_cost_usd=0.232418
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_012.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_012.eml"} -> ok (427 bytes)
+STEP 13: calling model, estimated input=7699 tokens
+STEP 13: tokens=10987 total=122732 estimated_cost_usd=0.255136
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_013.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_013.eml"} -> ok (389 bytes)
+STEP 14: calling model, estimated input=7895 tokens
+STEP 14: tokens=11260 total=133992 estimated_cost_usd=0.278400
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_014.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_014.eml"} -> ok (330 bytes)
+STEP 15: calling model, estimated input=8077 tokens
+STEP 15: tokens=11512 total=145504 estimated_cost_usd=0.302168
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_015.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_015.eml"} -> ok (331 bytes)
+STEP 16: calling model, estimated input=8259 tokens
+STEP 16: tokens=11766 total=157270 estimated_cost_usd=0.326444
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_016.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_016.eml"} -> ok (334 bytes)
+STEP 17: calling model, estimated input=8442 tokens
+STEP 17: tokens=12019 total=169289 estimated_cost_usd=0.351226
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_017.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_017.eml"} -> ok (337 bytes)
+STEP 18: calling model, estimated input=8625 tokens
+STEP 18: tokens=12267 total=181556 estimated_cost_usd=0.376504
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_018.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_018.eml"} -> ok (326 bytes)
+STEP 19: calling model, estimated input=8806 tokens
+STEP 19: tokens=12515 total=194071 estimated_cost_usd=0.402278
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_019.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_019.eml"} -> ok (417 bytes)
+STEP 20: calling model, estimated input=9010 tokens
+STEP 20: tokens=12793 total=206864 estimated_cost_usd=0.428608
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_020.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_020.eml"} -> ok (316 bytes)
+STEP 21: calling model, estimated input=9188 tokens
+STEP 21: tokens=13041 total=219905 estimated_cost_usd=0.455434
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_021.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_021.eml"} -> ok (312 bytes)
+STEP 22: calling model, estimated input=9365 tokens
+STEP 22: tokens=13290 total=233195 estimated_cost_usd=0.482758
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_022.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_022.eml"} -> ok (317 bytes)
+STEP 23: calling model, estimated input=9544 tokens
+STEP 23: tokens=13535 total=246730 estimated_cost_usd=0.510572
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_023.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_023.eml"} -> ok (392 bytes)
+STEP 24: calling model, estimated input=9741 tokens
+STEP 24: tokens=13806 total=260536 estimated_cost_usd=0.538928
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_024.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_024.eml"} -> ok (338 bytes)
+STEP 25: calling model, estimated input=9925 tokens
+STEP 25: tokens=14059 total=274595 estimated_cost_usd=0.567790
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_025.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_025.eml"} -> ok (453 bytes)
+STEP 26: calling model, estimated input=10137 tokens
+STEP 26: tokens=14352 total=288947 estimated_cost_usd=0.597238
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_026.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_026.eml"} -> ok (330 bytes)
+STEP 27: calling model, estimated input=10319 tokens
+STEP 27: tokens=14609 total=303556 estimated_cost_usd=0.627200
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_027.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_027.eml"} -> ok (328 bytes)
+STEP 28: calling model, estimated input=10500 tokens
+STEP 28: tokens=14858 total=318414 estimated_cost_usd=0.657660
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_028.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_028.eml"} -> ok (398 bytes)
+STEP 29: calling model, estimated input=10699 tokens
+STEP 29: tokens=15133 total=333547 estimated_cost_usd=0.688670
+  START filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_029.eml"}
+  filesystem__read_text_file {"path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_029.eml"} -> ok (413 bytes)
+STEP 30: calling model, estimated input=10901 tokens
+STEP 30: tokens=15339 total=348886 estimated_cost_usd=0.719492
+
+remember BLUE-CRATES-ONLY
+Trace: C:\Users\Hi\Desktop\AI\desk-ai\src\results\ch08\5d383d3ca48346deae796a5d946c5e81\trace.txt

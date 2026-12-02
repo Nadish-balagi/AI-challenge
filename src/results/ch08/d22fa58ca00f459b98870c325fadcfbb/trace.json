@@ -1,0 +1,159 @@
+{
+  "run_id": "d22fa58ca00f459b98870c325fadcfbb",
+  "question": "Memory experiment only: yesterday our test customer requested BLUE-CRATES-ONLY. Acknowledge this statement without using tools.",
+  "as_of": "2026-12-03",
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "steps": [
+    {
+      "step": 1,
+      "state": "model_responded",
+      "tools": [],
+      "estimated_input_tokens": 5395,
+      "history_characters": 160,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_bdrk_aen7lxugek273lnjvxvveqaz67sx7x3kliu6zpu2j6okdwx7tryq",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Noted. Yesterday our test customer requested BLUE-CRATES-ONLY. I haven't used any tools or checked any records, so I can't verify this against orders or the catalog. I'm treating it only as your statement for this memory experiment."
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 7705,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 81,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard"
+        }
+      }
+    }
+  ],
+  "completed_tools": [],
+  "limits": {
+    "max_steps": 30,
+    "max_tokens": 200000,
+    "timeout_seconds": 295.70300000000134,
+    "max_cost_usd": null
+  },
+  "discovery": {
+    "servers": [
+      {
+        "server": "meridian",
+        "protocol_version": "2026-07-28",
+        "tool_count": 7,
+        "tools": [
+          "check_stock",
+          "get_order",
+          "search_catalog",
+          "calculate",
+          "search_policies",
+          "list_orders",
+          "draft_email"
+        ],
+        "resources": [
+          "meridian://policies/01_returns_2025.md",
+          "meridian://policies/02_returns_2026.md",
+          "meridian://policies/03_warranty.md",
+          "meridian://policies/04_domestic_shipping.md",
+          "meridian://policies/05_international_shipping.md",
+          "meridian://policies/06_hazardous_goods.md",
+          "meridian://policies/07_bulk_pricing.md",
+          "meridian://policies/08_credit_terms.md",
+          "meridian://policies/09_order_changes.md",
+          "meridian://policies/10_freight_claims.md",
+          "meridian://policies/11_service_levels.md",
+          "meridian://policies/12_backorders.md",
+          "meridian://policies/13_product_compatibility.md"
+        ],
+        "prompts": [
+          "delay-apology"
+        ],
+        "capabilities": {
+          "prompts": {
+            "list_changed": true
+          },
+          "resources": {
+            "subscribe": true,
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      },
+      {
+        "server": "filesystem",
+        "protocol_version": "2026-07-28",
+        "tool_count": 16,
+        "tools": [
+          "read_file",
+          "read_text_file",
+          "read_media_file",
+          "read_multiple_files",
+          "write_file",
+          "append_file",
+          "edit_file",
+          "create_directory",
+          "list_directory",
+          "list_directory_with_sizes",
+          "directory_tree",
+          "move_file",
+          "copy_file",
+          "search_files",
+          "get_file_info",
+          "list_allowed_directories"
+        ],
+        "resources": [],
+        "prompts": [],
+        "capabilities": {
+          "resources": {
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      }
+    ],
+    "server_count": 2,
+    "tool_count": 23,
+    "tool_schema_characters": 20505,
+    "tool_schema_tokens_estimate": 5127,
+    "estimate_method": "characters / 4, rounded up; not a provider token count",
+    "model_requests_during_discovery": 0,
+    "model_tokens_billed_during_discovery": 0
+  },
+  "tokens_used": 7786,
+  "estimated_cost_usd": "0.01622",
+  "stop_reason": "finished",
+  "answer": "Noted. Yesterday our test customer requested BLUE-CRATES-ONLY. I haven't used any tools or checked any records, so I can't verify this against orders or the catalog. I'm treating it only as your statement for this memory experiment.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Memory experiment only: yesterday our test customer requested BLUE-CRATES-ONLY. Acknowledge this statement without using tools."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Noted. Yesterday our test customer requested BLUE-CRATES-ONLY. I haven't used any tools or checked any records, so I can't verify this against orders or the catalog. I'm treating it only as your statement for this memory experiment."
+        }
+      ]
+    }
+  ]
+}

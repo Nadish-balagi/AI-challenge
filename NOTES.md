@@ -2,6 +2,48 @@
 
 Built with Python, Boto3, Amazon Bedrock, and Claude Sonnet 5.5.
 
+## Challenge 8 - MCP
+
+Meridian operations now run behind MCP; the agent discovers tools from server
+config instead of importing business functions. Policies are resources, and
+`delay-apology` is a reusable prompt. Both stdio and stateless HTTP work with
+protocol `2026-07-28`. Local tokens enforce read/write scopes; drafts send nothing.
+
+**Verified:** 42 targeted agent/tool/MCP tests passed. Discovery found 23 tools
+(Meridian 7 + filesystem 16), 13 policy resources and the apology prompt.
+Order/resource/prompt checks passed. HTTP permission checks returned
+**401, 401, 200, 403, 200**, all PASS. The HTTP agent and MCP Inspector both
+returned Evergreen Packaging / Shipped for MS-10422. The HTTP agent used 2 steps,
+16,086 tokens and estimated USD 0.035084. Claude Desktop also returned the matching
+order answer; retain its visible tool-call evidence for the desktop-client check.
+
+### Break It - actual results recorded December 3
+
+| Experiment | Actual result | What it showed |
+| --- | --- | --- |
+| Five servers | 5 filesystem instances, 16 tools each: **80 tools**. Schemas: **72,895 characters**, approximately **18,224 tokens**. Zero generation calls during discovery. | Tool definitions alone add substantial context overhead. Exact CountTokens measurement was **unavailable** because IAM denied `bedrock:CountTokens`; 18,224 is an estimate. |
+| 30-step history | **30 model steps**, **29 successful distinct email reads**, `finished`. Final answer: `remember BLUE-CRATES-ONLY`. History grew **438 -> 22,186 characters**; actual input tokens per request grew **7,806 -> 15,321**. Total **348,886 tokens**, estimated **USD 0.719492**. | Recall succeeded in this run. Raw results still accumulated and increased repeated input cost. This was not a recall failure. |
+| Restart memory | First process acknowledged the marker with no tools. New process searched the copied emails with 3 tool calls across 4 model steps, then said it had no record of the previous conversation. **40,114 tokens**, estimated **USD 0.087564** for the second process. | Conversation memory did not survive restart. Reading email files did not restore chat history; the model admitted the gap rather than inventing the answer. |
+
+Actual restart output: "I can't tell you what the test customer said, because I
+don't have any record of that conversation." The first acknowledgement cost
+7,786 tokens, estimated USD 0.01622. BLUE-CRATES-ONLY was supplied as a test marker,
+not extracted from customer data. All costs are application estimates, not invoices.
+
+Evidence under `src/results/ch08/`:
+
+- `five_servers_check.json`: discovery and the CountTokens permission error.
+- `5d383d3ca48346deae796a5d946c5e81/trace.json`: 30-step run and exact recall.
+- `d22fa58ca00f459b98870c325fadcfbb/trace.json`: initial memory statement.
+- `a0bf3552ed8a49928be934ef4ecbb5c5/trace.json`: restarted process without prior history.
+- Each run also has a readable `trace.txt`. `local_checks.json` is the earlier
+  pre-install checkpoint, superseded by later successful MCP tests.
+
+**Learning:** MCP made tools reusable across clients. It did not remove schema
+cost, compress raw results or create persistent memory. No code changes were
+made to hide or repair these break outcomes. The explanation with examples is
+`../explanations/CHALLENGE_8_MCP_EXPLAINED.txt`.
+
 ## Challenge 7 - The Agent Loop
 
 Added `desk agent` and `agent.py`: call the model with history/tools, execute its

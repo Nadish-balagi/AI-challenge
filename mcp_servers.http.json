@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "meridian": {
+      "required_protocol": "2026-07-28",
+      "url": "http://127.0.0.1:8000/mcp",
+      "token_env": "MERIDIAN_WRITE_TOKEN"
+    },
+    "filesystem": {
+      "command": "npx.cmd",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "${project}/src/results/ch08/files"]
+    }
+  }
+}
