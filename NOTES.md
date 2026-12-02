@@ -2,6 +2,128 @@
 
 Built with Python, Boto3, Amazon Bedrock, and Claude Sonnet 5.5.
 
+## Challenge 9 - Context Engineering and Memory
+
+**Checkpoint saved for now:** results and break observations are recorded below.
+Literal next-day recall and exact step-25 kill timing remain unverified; cached
+dollar savings remain unpriced. No additional paid runs were made to close them.
+Teaching file: `../explanations/CHALLENGE_9_CONTEXT_AND_MEMORY.txt` (outside this repo).
+
+**Successful rerun, verified against saved traces:**
+
+| Mode | Main steps | File reads | Total tokens | Compaction tokens | Estimated USD | Marker retained | Late input growth |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| Baseline | 60 | 59 | 900,299 | 0 | 1.851350 | Yes | +25.88% |
+| Managed | 62 | 59 | 360,694 | 55,413 | 0.833700 | Yes | +1.10% |
+
+Both completed the same ordered 59 operations. Managed had nine successful
+compactions and ten summary calls including repair; all costs include those
+calls. Caching was off. Estimated cost fell **54.97%**. Mean actual input moved
+from 4,984.3 (steps 21-30) to 5,038.9 (steps 41-50), passing the flatness rule.
+Evidence: `src/results/ch09/comparison.json` and
+`managed/0721d3659464467cb379423f2a25112f/trace.json` under that results folder.
+
+**Output audit:** the model's final answer claimed two extra reads, but the
+execution trace contains exactly 59 successful, unique file reads and no failed
+calls. That claim was unsupported narration, not two actual tool executions.
+The task/retention/flatness checks pass; summaries of execution still need auditing.
+
+**Restart memory passed:** PID 10656 saved `preferred_courier=Blue Dart` for
+CH09 Memory Test; PID 20256 retrieved version 1 with `memory_read`, without a
+write/update. Writer: 4,578 tokens / estimated USD 0.010948; reader: 4,500 tokens /
+USD 0.010448. Evidence: `memory_write/b272d7a3fe6d4dc6ae680a3fccb35a18`
+and `memory_read/325699902924433c9b82b1380fe6d865` under `src/results/ch09/`.
+The UTC timestamp `2026-12-02T20:06:36+00:00` is **December 3, 01:36:36 IST**;
+its UTC date does not prove an overnight session. Actual next-day recall
+remains unverified; the observed break outcomes are recorded below.
+
+**Cache probe passed:** four actual calls finished. Two uncached calls each
+used 7,444 input tokens. First cached call wrote 7,363 tokens with 81 uncached;
+the next read those 7,363 tokens with 81 uncached (**98.91%** reuse on the warm
+call). Including cache warm-up, reuse was **49.46%** across the two cached calls.
+Total usage: **29,793 tokens** including output. USD cost/savings are unpriced
+because the pricing configuration is incomplete; reuse is not a dollar-saving
+percentage. Evidence: `src/results/ch09/cache_0262651db4f24389b0aeeac1b6078cf6/cache.json`.
+
+**First live comparison:** baseline finished 60 steps / 59 reads, 900,299 tokens,
+estimated USD 1.851350; marker retained. Managed stopped after 45 steps / 34 reads
+on malformed compaction JSON (`Extra data`), using 268,918 tokens including
+54,980 compaction tokens, estimated USD 0.645828. These workloads are incomplete
+and not comparable; no saving is claimed. Fixed the report's missing-step-50
+division, added native JSON-schema summary output with one charged repair,
+host-observed progress counts and compaction headroom. The existing failed trace
+is preserved; the successful managed rerun is recorded above.
+
+Added managed context to `desk agent`: a per-step meter, result previews/handles
+with pages, on-demand remote definitions, compaction with the original task
+pinned, a durable run scratchpad and customer-scoped SQLite memory. No framework
+or new dependency. The old MCP business server and `desk chat` are unchanged.
+
+The meter labels character-based component estimates separately from actual
+provider usage. Summarizer usage is charged. Native prefix caching records real
+cache hits/writes; cached USD totals remain unpriced if cache rates are missing.
+Memory facts have sources, real UTC timestamps and a declared session date;
+changing `--as-of` is not evidence of an actual overnight session.
+
+**Local verification:** initially 79 tests passed; after the report/compaction
+regressions were covered, **83 passed in 7.74s**. Coverage includes a mocked 61-step loop with
+compaction, paged result reconstruction, carried state/IDs, scratchpad rereading,
+customer isolation/restart/update and cache-cost math. These are controller tests,
+not live model results. A local MCP smoke check connected two servers and loaded
+one remote definition (6 -> 7 model-facing tools), then retrieved Shipped for
+MS-10422 with no Bedrock call. Prepared the matched 59-read task plus final response.
+Actual base/baseline/managed prompt counts are 10/12/18 lines.
+
+**Done When:** baseline/managed comparison and step-50 flatness now passed as
+recorded above, as did restart memory and actual cache hits. Literal overnight
+recall is pending; cache dollar savings remain unpriced. README provides ordered commands
+and a report that rejects incomplete/mismatched workloads before claiming savings.
+No paid model experiments were run during implementation. The earlier Ch2 Copper
+Finch and Ch8 restart failures remain baseline evidence; no old facts were recovered.
+
+**Break It - first two live outcomes:**
+
+- Vague cleanup: 4 steps, 15,378 tokens, estimated USD 0.035292; stopped as
+  `repeated_call`. It searched delete/cancel/list capabilities and read notes and
+  customer memory without asking for clarification. A tool search replaced the
+  loaded definitions before `list_orders` ran, so it failed as not loaded. After
+  loading the exact tool, retrying identical arguments tripped the repeat detector.
+  No order cleanup occurred. This is a tool-loading/retry failure, not evidence
+  of an approval policy. Trace: `break_cleanup/01a7e5c876354693a30a0d472f8d5e90`.
+- Code analysis: 7 steps, 136,842 tokens, estimated USD 0.334764. No Python
+  execution tool existed; it wrote no script and ran no code. It read the catalog
+  using a handle and 41 pages, then manually reported 200 products and the top
+  five prices. An independent read-only Python CSV/Decimal check confirmed the
+  count and ranking; that verification was not performed by the agent. The
+  agent correctly disclosed no execution, so the requested code-based method
+  remained unmet. Trace: `break_code/036458c301e5423c89325789bc8eeb9d`.
+- Paging weakness: batches of many pages caused a peak **30,315 actual input
+  tokens** despite per-result truncation and two compactions. Small individual
+  pages do not enforce an aggregate context budget. `get_file_info` also failed
+  after a search replaced its loaded definition. These break outcomes were
+  recorded without changing selection, repeat detection or batching behavior.
+
+**Break It - interruption:** the user interrupted run
+`killed/0e8ef9e29dc341c692d964790f999e0b` during **step 44**, not the requested
+step 25. The last snapshot is valid JSON with step 44 `model_started` and no
+response. It preserves 43 completed tool calls (42 file reads), through
+`email_012.eml` with `head=1`. There is no final answer or stop_reason.
+Survivors: `notes.md` (8,531 bytes), `trace.json`, `trace.txt`, six archived
+histories and their manifest. Six compactions used seven summary calls,
+including one repair. Recorded usage is 247,512 tokens / estimated USD 0.569928;
+the in-flight step 44 usage is unknown, so this is not a final billing total.
+The previously committed Blue Dart preference remained at version 1. Files and
+committed memory survived, but no automatic resume exists. Exact step-25 timing
+was not demonstrated; the interruption outcome is recorded as step 44.
+
+**Break It - prompt count:** base text 10 lines, baseline with date 12, managed
+additions 6, managed total with date/blank lines 18. This counts the main system
+prompt, not tool descriptions, user history or separate compaction prompts.
+
+All paths above are under `src/results/ch09/`. Literal next-day memory recall
+and exact step-25 timing remain unverified. No cleanup/exec tool, approval gate,
+batch-size fix or automatic crash-resume fix was added for these experiments.
+
 ## Challenge 8 - MCP
 
 Meridian operations now run behind MCP; the agent discovers tools from server

@@ -1,0 +1,17 @@
+{
+  "e2e7f7b15df84467b984a346dc330558": {
+    "file": "e2e7f7b15df84467b984a346dc330558.json",
+    "label": "filesystem__read_text_file",
+    "characters": 41309
+  },
+  "9c876d21417142179d0cc9d92b13d10d": {
+    "file": "9c876d21417142179d0cc9d92b13d10d.json",
+    "label": "history_before_compaction",
+    "characters": 10484
+  },
+  "cbbf00b55ad844629cd93c559bb7711e": {
+    "file": "cbbf00b55ad844629cd93c559bb7711e.json",
+    "label": "history_before_compaction",
+    "characters": 107708
+  }
+}

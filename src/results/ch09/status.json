@@ -1,0 +1,72 @@
+{
+  "recorded_date": "2026-12-03",
+  "status": "checkpoint saved for now",
+  "latest_test_output": "83 passed in 7.74s",
+  "matched_task": {
+    "baseline_steps": 60,
+    "managed_steps": 62,
+    "reads_each": 59,
+    "marker_retained": true,
+    "baseline_tokens": 900299,
+    "managed_tokens": 360694,
+    "baseline_estimated_usd": "1.851350",
+    "managed_estimated_usd": "0.833700",
+    "estimated_cost_reduction_percent": 54.96799632700462,
+    "managed_late_input_ratio": 1.0109543968059707,
+    "cache_enabled": false
+  },
+  "restart_memory": {
+    "verified": true,
+    "customer": "CH09 Memory Test",
+    "key": "preferred_courier",
+    "value": "Blue Dart",
+    "actual_next_day_boundary_verified": false
+  },
+  "cache": {
+    "hit_observed": true,
+    "write_tokens": 7363,
+    "read_tokens": 7363,
+    "reuse_including_warmup_percent": 49.45593766792047,
+    "estimated_dollar_savings": null,
+    "reason": "Cache price configuration incomplete"
+  },
+  "breaks": {
+    "cleanup": {
+      "observed": true,
+      "stop_reason": "repeated_call",
+      "orders_changed": false,
+      "note": "Tool selection/retry failure; no new approval policy"
+    },
+    "code": {
+      "observed": true,
+      "code_executed": false,
+      "pages_read": 41,
+      "independent_csv_check": "200 products and top five prices matched",
+      "peak_main_input_tokens": 30315
+    },
+    "termination": {
+      "observed": true,
+      "requested_step": 25,
+      "actual_step_started": 44,
+      "last_step_response_received": false,
+      "completed_file_reads": 42,
+      "recorded_tokens": 247512,
+      "recorded_estimated_usd": "0.569928",
+      "final_usage_known": false,
+      "notes_and_histories_survived": true,
+      "automatic_resume": false
+    },
+    "prompt_lines": {
+      "base": 10,
+      "baseline_with_date": 12,
+      "managed_with_date": 18
+    }
+  },
+  "unverified": [
+    "Literal overnight customer recall",
+    "Exact force termination at step 25",
+    "Cached dollar savings"
+  ],
+  "output_audit": "Managed final answer claimed two extra reads; trace contains exactly 59 unique reads.",
+  "no_break_behavior_fixes_added": true
+}

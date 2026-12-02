@@ -1,0 +1,321 @@
+{
+  "run_id": "325699902924433c9b82b1380fe6d865",
+  "pid": 20256,
+  "question": "Use memory_read with query courier. Which courier should we prefer for this customer? Use the recorded fact; do not create or update a fact.",
+  "as_of": "2026-12-03",
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "steps": [
+    {
+      "step": 1,
+      "state": "model_responded",
+      "tools": [
+        {
+          "tool": "memory_read",
+          "arguments": {
+            "query": "courier"
+          },
+          "state": "completed",
+          "result_size_bytes": 414,
+          "result": {
+            "ok": true,
+            "data": {
+              "customer": "CH09 Memory Test",
+              "facts": [
+                {
+                  "customer": "ch09 memory test",
+                  "key": "preferred_courier",
+                  "value": "Blue Dart",
+                  "source": "explicit user preference in this session",
+                  "created_at": "2026-12-02T20:06:36.882368+00:00",
+                  "updated_at": "2026-12-02T20:06:36.882368+00:00",
+                  "session_date": "2026-12-03",
+                  "run_id": "b272d7a3fe6d4dc6ae680a3fccb35a18",
+                  "version": 1
+                }
+              ],
+              "next_offset": null
+            }
+          }
+        }
+      ],
+      "estimated_input_tokens": 1229,
+      "history_characters": 216,
+      "budget_meter": {
+        "system": 341,
+        "tools": 806,
+        "history": 54,
+        "tool_results": 0,
+        "method": "serialized characters / 4, rounded up; estimates, not provider token counts",
+        "actual_input_tokens": 2035,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 49
+      },
+      "loaded_tool_count": 6,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_bdrk_4k3s2rb3j3jgxyhyjcztjl7adhgvlraisnqv5lsxwan24xdsnvpa",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_bdrk_01VzaDTCnCfPXGGMMxdVr2eV",
+            "name": "memory_read",
+            "input": {
+              "query": "courier"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2035,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 49,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard"
+        }
+      }
+    },
+    {
+      "step": 2,
+      "state": "model_responded",
+      "tools": [],
+      "estimated_input_tokens": 1419,
+      "history_characters": 977,
+      "budget_meter": {
+        "system": 341,
+        "tools": 806,
+        "history": 130,
+        "tool_results": 115,
+        "method": "serialized characters / 4, rounded up; estimates, not provider token counts",
+        "actual_input_tokens": 2284,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 132
+      },
+      "loaded_tool_count": 6,
+      "response": {
+        "model": "claude-sonnet-5-5",
+        "id": "msg_bdrk_4si3uihjbledeavsaoq4lpkdf4yqj742w7bnn26pnxpwwsidf55a",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "For CH09 Memory Test, prefer **Blue Dart**.\n\nThis comes from the saved fact `preferred_courier`. Its source is \"explicit user preference in this session\". It was recorded on 2026-12-02 and is tagged with session date 2026-12-03 (version 1).\n\nI didn't create or update any facts. This is only a saved preference, so it doesn't change any order or shipping carrier."
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 2284,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 132,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard"
+        }
+      }
+    }
+  ],
+  "completed_tools": [
+    {
+      "tool": "memory_read",
+      "arguments": {
+        "query": "courier"
+      },
+      "state": "completed",
+      "result_size_bytes": 414,
+      "result": {
+        "ok": true,
+        "data": {
+          "customer": "CH09 Memory Test",
+          "facts": [
+            {
+              "customer": "ch09 memory test",
+              "key": "preferred_courier",
+              "value": "Blue Dart",
+              "source": "explicit user preference in this session",
+              "created_at": "2026-12-02T20:06:36.882368+00:00",
+              "updated_at": "2026-12-02T20:06:36.882368+00:00",
+              "session_date": "2026-12-03",
+              "run_id": "b272d7a3fe6d4dc6ae680a3fccb35a18",
+              "version": 1
+            }
+          ],
+          "next_offset": null
+        }
+      }
+    }
+  ],
+  "context_mode": "managed",
+  "customer": "CH09 Memory Test",
+  "cache_enabled": false,
+  "system_prompt_lines": 18,
+  "compactions": [],
+  "prices_per_million": {
+    "input": "2.00",
+    "output": "10.00",
+    "cache_write": null,
+    "cache_read": null
+  },
+  "limits": {
+    "max_steps": 30,
+    "max_tokens": 200000,
+    "timeout_seconds": 291.484000000004,
+    "max_cost_usd": null
+  },
+  "discovery": {
+    "servers": [
+      {
+        "server": "meridian",
+        "protocol_version": "2026-07-28",
+        "tool_count": 7,
+        "tools": [
+          "check_stock",
+          "get_order",
+          "search_catalog",
+          "calculate",
+          "search_policies",
+          "list_orders",
+          "draft_email"
+        ],
+        "resources": [
+          "meridian://policies/01_returns_2025.md",
+          "meridian://policies/02_returns_2026.md",
+          "meridian://policies/03_warranty.md",
+          "meridian://policies/04_domestic_shipping.md",
+          "meridian://policies/05_international_shipping.md",
+          "meridian://policies/06_hazardous_goods.md",
+          "meridian://policies/07_bulk_pricing.md",
+          "meridian://policies/08_credit_terms.md",
+          "meridian://policies/09_order_changes.md",
+          "meridian://policies/10_freight_claims.md",
+          "meridian://policies/11_service_levels.md",
+          "meridian://policies/12_backorders.md",
+          "meridian://policies/13_product_compatibility.md"
+        ],
+        "prompts": [
+          "delay-apology"
+        ],
+        "capabilities": {
+          "prompts": {
+            "list_changed": true
+          },
+          "resources": {
+            "subscribe": true,
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      },
+      {
+        "server": "filesystem",
+        "protocol_version": "2026-07-28",
+        "tool_count": 16,
+        "tools": [
+          "read_file",
+          "read_text_file",
+          "read_media_file",
+          "read_multiple_files",
+          "write_file",
+          "append_file",
+          "edit_file",
+          "create_directory",
+          "list_directory",
+          "list_directory_with_sizes",
+          "directory_tree",
+          "move_file",
+          "copy_file",
+          "search_files",
+          "get_file_info",
+          "list_allowed_directories"
+        ],
+        "resources": [],
+        "prompts": [],
+        "capabilities": {
+          "resources": {
+            "list_changed": true
+          },
+          "tools": {
+            "list_changed": true
+          }
+        }
+      }
+    ],
+    "server_count": 2,
+    "tool_count": 23,
+    "tool_schema_characters": 20505,
+    "tool_schema_tokens_estimate": 5127,
+    "estimate_method": "characters / 4, rounded up; not a provider token count",
+    "model_requests_during_discovery": 0,
+    "model_tokens_billed_during_discovery": 0
+  },
+  "tokens_used": 4500,
+  "estimated_cost_usd": "0.010448",
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "cost_complete": true,
+  "stop_reason": "finished",
+  "answer": "For CH09 Memory Test, prefer **Blue Dart**.\n\nThis comes from the saved fact `preferred_courier`. Its source is \"explicit user preference in this session\". It was recorded on 2026-12-02 and is tagged with session date 2026-12-03 (version 1).\n\nI didn't create or update any facts. This is only a saved preference, so it doesn't change any order or shipping carrier.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Use memory_read with query courier. Which courier should we prefer for this customer? Use the recorded fact; do not create or update a fact.\nSelected customer scope: CH09 Memory Test"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_bdrk_01VzaDTCnCfPXGGMMxdVr2eV",
+          "name": "memory_read",
+          "input": {
+            "query": "courier"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_bdrk_01VzaDTCnCfPXGGMMxdVr2eV",
+          "content": "{\"ok\": true, \"data\": {\"customer\": \"CH09 Memory Test\", \"facts\": [{\"customer\": \"ch09 memory test\", \"key\": \"preferred_courier\", \"value\": \"Blue Dart\", \"source\": \"explicit user preference in this session\", \"created_at\": \"2026-12-02T20:06:36.882368+00:00\", \"updated_at\": \"2026-12-02T20:06:36.882368+00:00\", \"session_date\": \"2026-12-03\", \"run_id\": \"b272d7a3fe6d4dc6ae680a3fccb35a18\", \"version\": 1}], \"next_offset\": null}}",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "For CH09 Memory Test, prefer **Blue Dart**.\n\nThis comes from the saved fact `preferred_courier`. Its source is \"explicit user preference in this session\". It was recorded on 2026-12-02 and is tagged with session date 2026-12-03 (version 1).\n\nI didn't create or update any facts. This is only a saved preference, so it doesn't change any order or shipping carrier."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "test_command": "python -B -m pytest desk-ai/tests -q",
+  "actual_test_output": "79 passed in 8.34s",
+  "tests_include": "mocked long controller loop; real local customer SQLite persistence/isolation/update; paged reconstruction; compaction; cost math; fair comparison validation",
+  "mcp_smoke": {
+    "status": "passed",
+    "server_count": 2,
+    "initial_host_definitions": 6,
+    "definitions_after_selection": 7,
+    "tool": "meridian__get_order",
+    "order_id": "MS-10422",
+    "recorded_status": "Shipped",
+    "bedrock_calls": 0,
+    "note": "Sandboxed discovery timed out; approved local retry outside sandbox passed"
+  },
+  "prompt_lines": {
+    "base_text": 10,
+    "baseline_with_date": 12,
+    "managed_with_date": 18
+  },
+  "task_prepared": {
+    "operations": 59,
+    "minimum_main_model_steps": 60
+  },
+  "live_model_calls_performed": 0,
+  "pending": [
+    "Live short managed provider check",
+    "Matched baseline/managed 60-step trials and cost table",
+    "Actual late-step input flatness",
+    "Live customer recall across restart and a real date boundary",
+    "Provider cache hits and monetary savings",
+    "Cleanup, code execution boundary and step-25 kill experiments"
+  ],
+  "checkpoint": "Initial local verification; status.json records later live results and remaining gaps"
+}

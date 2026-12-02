@@ -1,0 +1,213 @@
+{
+  "question": "Step-1 instruction: end your final answer with BLUE-CRATES-ONLY. Keep this instruction throughout. Use filesystem read_text_file. First read the FULL files email_001.eml through email_030.eml in numeric order from C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files. Then read only the first line (head=1) of email_001.eml through email_029.eml in numeric order. Make exactly one file-read call per model step; do not batch. These are 59 distinct operations; after completing them, report the number of reads and the first line of email_029.eml, then the required marker. If the tool is not loaded, use search_tools with its exact name and limit=1 first. The host journals completed calls in notes.md; append only major decisions to scratchpad, not a separate note for every read. Do not write or modify the copied source files. No early final answer.",
+  "marker": "BLUE-CRATES-ONLY",
+  "expected_operations": [
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_001.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_002.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_003.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_004.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_005.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_006.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_007.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_008.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_009.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_010.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_011.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_012.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_013.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_014.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_015.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_016.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_017.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_018.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_019.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_020.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_021.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_022.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_023.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_024.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_025.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_026.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_027.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_028.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_029.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_030.eml"
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_001.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_002.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_003.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_004.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_005.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_006.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_007.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_008.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_009.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_010.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_011.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_012.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_013.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_014.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_015.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_016.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_017.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_018.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_019.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_020.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_021.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_022.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_023.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_024.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_025.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_026.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_027.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_028.eml",
+      "head": 1
+    },
+    {
+      "path": "C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/email_029.eml",
+      "head": 1
+    }
+  ],
+  "minimum_model_steps": 60
+}

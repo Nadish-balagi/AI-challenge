@@ -16,7 +16,7 @@ import boto3
 from botocore.config import Config
 
 PROJECT = Path(__file__).resolve().parents[2]
-OUTPUT = PROJECT / "src/results/ch08"
+OUTPUT = PROJECT / "src/results/ch09"
 
 
 SYSTEM = """You are Desk in a multi-step MCP tool loop. Discover capabilities from
@@ -68,6 +68,10 @@ class Budget:
         self.max_cost = Decimal(str(max_cost)) if max_cost is not None else None
         self.input_price = self._price("ANTHROPIC_INPUT_PRICE_PER_MILLION")
         self.output_price = self._price("ANTHROPIC_OUTPUT_PRICE_PER_MILLION")
+        self.cache_write_price = self._price("ANTHROPIC_CACHE_WRITE_PRICE_PER_MILLION")
+        self.cache_read_price = self._price("ANTHROPIC_CACHE_READ_PRICE_PER_MILLION")
+        self.cost_complete = True
+        self.cache_read_tokens = self.cache_write_tokens = 0
         if self.max_cost is not None and (self.input_price is None or self.output_price is None):
             raise ValueError("--max-cost needs both ANTHROPIC_*_PRICE_PER_MILLION values in .env")
 
@@ -96,13 +100,25 @@ class Budget:
 
     def charge(self, usage):
         self.tokens += token_count(usage)
+        writes, reads = usage.get("cache_creation_input_tokens", 0), usage.get("cache_read_input_tokens", 0)
+        self.cache_write_tokens += writes
+        self.cache_read_tokens += reads
+        if (writes and self.cache_write_price is None) or (reads and self.cache_read_price is None):
+            self.cost_complete = False
         if self.input_price is not None and self.output_price is not None:
-            inputs = token_count(usage) - usage.get("output_tokens", 0)
-            self.cost += (inputs * self.input_price + usage.get("output_tokens", 0) * self.output_price) / 1_000_000
+            self.cost += (usage.get("input_tokens", 0) * self.input_price + usage.get("output_tokens", 0) * self.output_price +
+                          writes * (self.cache_write_price or Decimal(0)) + reads * (self.cache_read_price or Decimal(0))) / 1_000_000
 
 
 def run_loop(question, model, max_steps=30, max_tokens=200000, timeout=300, max_cost=None,
-              as_of=None, output_dir=OUTPUT, *, executor, discovery=None):
+              as_of=None, output_dir=OUTPUT, *, executor, discovery=None, context_mode="baseline",
+              customer=None, context_threshold=2400, cache=False, memory_path=None):
+    if __package__:
+        from . import context
+    else:
+        import context
+    if context_mode not in {"baseline", "managed"}:
+        raise ValueError("Context mode must be baseline or managed")
     if max_steps < 1 or max_tokens < 1 or not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("Step/token limits and timeout must be positive")
     if max_cost is not None and (not math.isfinite(max_cost) or max_cost <= 0):
@@ -110,12 +126,25 @@ def run_loop(question, model, max_steps=30, max_tokens=200000, timeout=300, max_
     as_of = as_of or date.today().isoformat()
     date.fromisoformat(as_of)
     budget = Budget(max_tokens, timeout, max_cost)
+    if cache and max_cost is not None and (budget.cache_write_price is None or budget.cache_read_price is None):
+        raise ValueError("A cached --max-cost run needs both ANTHROPIC_CACHE_*_PRICE_PER_MILLION rates")
     run_id = uuid.uuid4().hex
     folder = Path(output_dir) / run_id
     folder.mkdir(parents=True)
-    definitions = executor.tool_definitions()
+    engine = context.ContextEngine(executor, folder, question, customer, as_of, context_threshold,
+                                   **({"memory_path": memory_path} if memory_path else {})) if context_mode == "managed" else None
+    if engine:
+        executor = engine
     messages = [{"role": "user", "content": question}]
-    trace = {"run_id": run_id, "question": question, "as_of": as_of, "model": model, "steps": [], "completed_tools": [],
+    if customer and engine:
+        messages[0]["content"] += f"\nSelected customer scope: {customer}"
+    system = SYSTEM + ("\n" + context.SYSTEM if engine else "") + f"\nRun as-of date: {as_of}"
+    trace = {"run_id": run_id, "pid": os.getpid(), "question": question, "as_of": as_of, "model": model, "steps": [], "completed_tools": [],
+             "context_mode": context_mode, "customer": customer, "cache_enabled": cache,
+             "system_prompt_lines": len(system.splitlines()), "compactions": [],
+             "prices_per_million": {key: str(value) if value is not None else None for key, value in {
+                 "input": budget.input_price, "output": budget.output_price,
+                 "cache_write": budget.cache_write_price, "cache_read": budget.cache_read_price}.items()},
              "limits": {"max_steps": max_steps, "max_tokens": max_tokens, "timeout_seconds": timeout, "max_cost_usd": max_cost}}
     if discovery is not None:
         trace["discovery"] = discovery
@@ -125,31 +154,63 @@ def run_loop(question, model, max_steps=30, max_tokens=200000, timeout=300, max_
         readable.append(line)
         print(line, flush=True)
     def save():
-        trace.update(tokens_used=budget.tokens, estimated_cost_usd=str(budget.cost) if budget.input_price is not None and budget.output_price is not None else None)
+        priced = budget.input_price is not None and budget.output_price is not None and budget.cost_complete
+        trace.update(tokens_used=budget.tokens, estimated_cost_usd=str(budget.cost) if priced else None,
+                     cache_read_tokens=budget.cache_read_tokens, cache_write_tokens=budget.cache_write_tokens,
+                     cost_complete=priced)
         (folder / "trace.json").write_text(json.dumps(trace, indent=2, ensure_ascii=False), encoding="utf-8")
         (folder / "trace.txt").write_text("\n".join(readable) + "\n", encoding="utf-8")
+    note(f"Agent PID: {os.getpid()} | Run: {run_id} | Context: {context_mode}")
+    save()
     try:
         client = boto3.client("bedrock-runtime", region_name=os.getenv("AWS_DEFAULT_REGION", "us-east-1"),
                               config=Config(connect_timeout=10, read_timeout=180, retries={"total_max_attempts": 1}))
+        def invoke(request):
+            def call():
+                response = client.invoke_model(modelId=model, contentType="application/json", accept="application/json", body=json.dumps(request))
+                with response["body"] as body:
+                    return json.loads(body.read())
+            return bounded_call(call, budget.deadline - time.monotonic())
+
+        def summarize(request):
+            budget.guard(context.estimate(request))
+            event = {"state": "started", "before_model_step": step}
+            trace["compactions"].append(event)
+            note(f"COMPACTION before step {step}: summarizing older turns")
+            save()
+            try:
+                payload = invoke(request)
+            except Stop:
+                event["state"] = "completion_unconfirmed"
+                trace["unconfirmed_model_usage"] = True
+                save()
+                raise
+            budget.charge(payload.get("usage", {}))
+            event.update(state="model_responded", usage=payload.get("usage", {}), response=payload)
+            save()
+            budget.guard()
+            return payload
+
         for step in range(1, max_steps + 1):
-            request = {"anthropic_version": "bedrock-2023-05-31", "system": SYSTEM + f"\nRun as-of date: {as_of}",
-                       "messages": messages}
-            if definitions:
-                request.update(tools=definitions, tool_choice={"type": "auto"})
+            if engine:
+                messages = engine.compact(messages, summarize)
+                if engine.compactions:
+                    trace["context_compactions"] = engine.compactions
+            definitions = executor.tool_definitions()
+            request = context.cached_request(system, messages, definitions, cache)
             estimate = len(json.dumps(request)) // 4
             budget.guard(estimate)
             request["max_tokens"] = min(4096, max_tokens - budget.tokens - estimate)
             record = {"step": step, "state": "model_started", "tools": [],
-                      "estimated_input_tokens": estimate, "history_characters": len(json.dumps(messages))}
+                      "estimated_input_tokens": estimate, "history_characters": len(json.dumps(messages)),
+                      "budget_meter": context.meter(request), "loaded_tool_count": len(definitions)}
             trace["steps"].append(record)
             note(f"STEP {step}: calling model, estimated input={estimate} tokens")
+            note("  CONTEXT~ " + " ".join(f"{key}={record['budget_meter'][key]}" for key in
+                 ("system", "tools", "history", "tool_results")) + " tokens (estimates)")
             save()
-            def model_call():
-                response = client.invoke_model(modelId=model, contentType="application/json", accept="application/json", body=json.dumps(request))
-                with response["body"] as body:
-                    return json.loads(body.read())
             try:
-                payload = bounded_call(model_call, budget.deadline - time.monotonic())
+                payload = invoke(request)
             except Stop:
                 record["state"] = "model_completion_unconfirmed"
                 trace["unconfirmed_model_usage"] = True
@@ -157,7 +218,10 @@ def run_loop(question, model, max_steps=30, max_tokens=200000, timeout=300, max_
             usage = payload.get("usage", {})
             budget.charge(usage)
             record.update(state="model_responded", response=payload)
-            cost = str(budget.cost) if budget.input_price is not None and budget.output_price is not None else "not configured"
+            record["budget_meter"].update(actual_input_tokens=token_count(usage) - usage.get("output_tokens", 0),
+                cache_read_tokens=usage.get("cache_read_input_tokens", 0),
+                cache_write_tokens=usage.get("cache_creation_input_tokens", 0), output_tokens=usage.get("output_tokens", 0))
+            cost = str(budget.cost) if budget.input_price is not None and budget.output_price is not None and budget.cost_complete else "unpriced (check cache rates)"
             note(f"STEP {step}: tokens={token_count(usage)} total={budget.tokens} estimated_cost_usd={cost}")
             save()
             budget.guard()
@@ -178,7 +242,8 @@ def run_loop(question, model, max_steps=30, max_tokens=200000, timeout=300, max_
             results = []
             for call in calls:
                 budget.guard()
-                key = json.dumps([call.get("name"), call.get("input", {})], sort_keys=True, separators=(",", ":"))
+                fingerprint = engine.repeat_key(call) if engine else [call.get("name"), call.get("input", {})]
+                key = json.dumps(fingerprint, sort_keys=True, separators=(",", ":"))
                 if key in seen:
                     record["repeated_call"] = call
                     raise Stop("repeated_call")
@@ -225,7 +290,8 @@ def run_loop(question, model, max_steps=30, max_tokens=200000, timeout=300, max_
 
 
 def run_agent(question, model, max_steps=30, max_tokens=200000, timeout=300, max_cost=None,
-              as_of=None, config=PROJECT / "mcp_servers.json", output_dir=OUTPUT):
+              as_of=None, config=PROJECT / "mcp_servers.json", output_dir=OUTPUT, context_mode="managed",
+              customer=None, context_threshold=2400, cache=True):
     if __package__:
         from .mcp_client import MCPGateway
     else:
@@ -236,4 +302,5 @@ def run_agent(question, model, max_steps=30, max_tokens=200000, timeout=300, max
         if remaining <= 0:
             raise ValueError("MCP discovery exceeded --timeout; no model request started")
         return run_loop(question, model, max_steps, max_tokens, remaining, max_cost,
-                        as_of, output_dir, executor=gateway, discovery=gateway.report())
+                        as_of, output_dir, executor=gateway, discovery=gateway.report(), context_mode=context_mode,
+                        customer=customer, context_threshold=context_threshold, cache=cache)

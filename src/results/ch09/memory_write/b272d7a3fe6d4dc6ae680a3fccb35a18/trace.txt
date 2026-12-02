@@ -1,0 +1,20 @@
+Agent PID: 10656 | Run: b272d7a3fe6d4dc6ae680a3fccb35a18 | Context: managed
+STEP 1: calling model, estimated input=1229 tokens
+  CONTEXT~ system=341 tools=806 history=54 tool_results=0 tokens (estimates)
+STEP 1: tokens=2146 total=2146 estimated_cost_usd=0.005156
+  START memory_write {"key": "preferred_courier", "value": "Blue Dart", "source": "explicit user preference in this session"}
+  memory_write {"key": "preferred_courier", "value": "Blue Dart", "source": "explicit user preference in this session"} -> ok (348 bytes)
+STEP 2: calling model, estimated input=1422 tokens
+  CONTEXT~ system=341 tools=806 history=151 tool_results=97 tokens (estimates)
+STEP 2: tokens=2432 total=4578 estimated_cost_usd=0.010948
+
+I saved the preference for customer "ch09 memory test":
+
+- **Key:** preferred_courier
+- **Value:** Blue Dart
+- **Source:** explicit user preference in this session
+- **Session date:** 2026-12-03
+- **Version:** 1 (a new record)
+
+This only records the preference. It doesn't change any order or shipping carrier.
+Trace: src\results\ch09\memory_write\b272d7a3fe6d4dc6ae680a3fccb35a18\trace.txt

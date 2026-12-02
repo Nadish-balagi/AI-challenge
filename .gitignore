@@ -9,3 +9,4 @@ __pycache__/
 /sessions/
 /src/.chroma/
 /outbox/
+/.desk_memory/

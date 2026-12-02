@@ -2,7 +2,273 @@
 
 - [Challenge notes and Break it results](NOTES.md)
 
+## Challenge 9 - Context engineering and memory
+
+`desk agent` now defaults to managed context. No new dependency or agent
+framework. `context.py` owns paging, compaction, the scratchpad, tool selection
+and customer memory; `agent.py` retains the loop and stop conditions.
+
+- Every step prints estimated tokens for **system, tools, history and tool
+  results**. The trace also records actual provider input/output/cache usage.
+- Results over 4,096 serialized characters are saved under the run's
+  `artifacts/`; the model receives a preview and handle. `read_result` reads up
+  to 1,024 characters per page. A preview is not the full result.
+- Six small host tools are initially advertised: `search_tools`, `read_result`,
+  `scratchpad`, `memory_read`, `memory_write`, `memory_update`. The host discovers
+  all configured MCP tools, but sends at most four selected remote definitions
+  to the model. Search replaces the previous selection.
+- Past the estimated history threshold (default 2,400 tokens), an additional
+  model call summarizes older turns into decisions, open items and IDs using
+  native JSON-schema output, local validation and at most one charged repair.
+  The original instruction stays pinned verbatim; one or two recent complete
+  tool batches remain according to space. A host execution ledger supplies actual
+  counts/recent arguments. Full older history is archived behind a handle. Summary calls
+  count toward token/cost budgets and are included in comparison totals.
+  When the retained minimum is large, the next compaction waits for at least
+  600 more estimated history tokens, avoiding repeated compaction of the same state.
+- Each run has `notes.md`: automatic completed-call receipts plus model-written
+  scratchpad notes. After compaction the host re-reads its bounded tail; full
+  notes remain available through scratchpad pages. No resume mechanism is added.
+- Customer facts live in ignored `.desk_memory/memory.sqlite3`. `--customer`
+  selects the scope; facts are read on demand, with source/date/version. Write
+  creates a key, update changes an existing key. Other customers cannot be read
+  through those tools. No facts are injected automatically into every prompt.
+- `--cache` marks the stable system/tools prefix for native Bedrock caching;
+  dynamic history stays after it. Caching is on by default; `--no-cache` disables
+  it. Tool selection changes invalidate the affected prefix until warmed again.
+
+Token breakdowns use characters/4 because this account denied CountTokens.
+They are explicitly estimates; provider totals and cache counters come from
+InvokeModel responses. Cached content still occupies context. Cache billing
+uses `ANTHROPIC_CACHE_WRITE_PRICE_PER_MILLION` and
+`ANTHROPIC_CACHE_READ_PRICE_PER_MILLION` when supplied in your existing `.env`.
+Use the actual rates for your model. Missing cache rates produce an **unpriced**
+USD result if cached tokens occur, rather than inventing a discount. An estimated
+cost cap with caching requires both cache rates. Existing input/output rates
+are enough for the uncached before/after comparison below.
+
+**Checked locally:** 83 tests passed after the report/compaction fixes (79 at
+the initial checkpoint), including a mocked long loop, real local
+SQLite persistence/isolation, paging and compaction invariants. A local MCP smoke
+check connected both servers, advertised six host tools then seven after loading
+one remote tool, and retrieved MS-10422 as Shipped without calling Bedrock. These checks
+do not by themselves prove live recall, flat input usage or cache savings.
+The user's later live results are recorded below. No paid experiment was run
+automatically during implementation.
+
+**Later user-run evidence:** the matched 60-step check and input-flatness check
+passed. Baseline: 900,299 tokens / estimated USD 1.851350. Managed: 360,694 tokens /
+USD 0.833700 including compaction, a 54.97% reduction, with the marker retained.
+Managed late input grew 1.10% versus 25.88% for baseline. See `NOTES.md` for traces
+and the audit of an unsupported extra-read claim in the final answer. Customer
+memory also passed a separate-process write/read check for Blue Dart. Its UTC
+creation timestamp is December 3 in IST, so literal overnight recall remains
+pending. The cache probe also passed: a 7,363-token prefix was written and then
+reused; warm-call reuse was 98.91%, or 49.46% including warm-up. Cache USD savings
+remain unpriced. Cleanup and code-boundary break results are recorded in NOTES;
+the force-kill run was interrupted at step 44 rather than step 25, with notes,
+traces and archived histories surviving. Prompt counts were confirmed as
+10/12/18. Literal next-day recall and exact step-25 timing remain unverified.
+
+### Setup - where to run everything
+
+Use a VS Code PowerShell terminal. These commands use the existing stdio config;
+the separate HTTP server is not needed. Editable installation already exposes
+the new modules, so no package install is required.
+
+```powershell
+cd C:\Users\Hi\Desktop\AI\desk-ai
+..\ai_env\Scripts\Activate.ps1
+py -m pytest tests/test_context.py tests/test_agent.py tests/test_mcp.py -q
+py -m desk.context_eval prepare
+```
+
+Prepare copies `catalog.csv` into the existing filesystem sandbox if absent and
+creates `src/results/ch09/task60.txt` plus its expected-operation metadata.
+Original seed data is unchanged. Run the two matched trials before the break
+experiments; keep the copied input files unchanged between trials.
+
+First, make a short live provider check (this calls Bedrock). It should search
+for the order tool, load it, then return Evergreen Packaging / Shipped. Resolve
+any error here before starting the longer paid trials:
+
+```powershell
+desk agent "Get order MS-10422 and report its customer and recorded status." --no-cache --max-steps 6 --output-dir src/results/ch09/smoke
+```
+
+### Done When 1 and 2 - 60 steps, instruction retention and flat input
+
+Both commands below call Bedrock. Run the baseline first, then managed context,
+using exactly the same task file/model/data and no caching to isolate context
+changes. The task requests 59 distinct file operations, one read per model step,
+then a final answer ending with `BLUE-CRATES-ONLY`. Managed mode can take extra
+search/scratchpad steps; max steps is a ceiling, not a forced step count.
+
+```powershell
+desk agent --question-file src/results/ch09/task60.txt --context baseline --no-cache --max-steps 90 --max-tokens 2000000 --timeout 3600 --output-dir src/results/ch09/baseline
+```
+
+```powershell
+desk agent --question-file src/results/ch09/task60.txt --context managed --no-cache --max-steps 90 --max-tokens 2000000 --timeout 3600 --output-dir src/results/ch09/managed
+```
+
+Inspect the managed run in PowerShell:
+
+```powershell
+$run = Get-ChildItem src/results/ch09/managed -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$t = Get-Content (Join-Path $run.FullName 'trace.json') -Raw | ConvertFrom-Json
+$t.steps | Select-Object step, estimated_input_tokens, history_characters, loaded_tool_count
+$t.steps | Where-Object { $_.step -ge 45 -and $_.step -le 55 } | ForEach-Object { $_.budget_meter }
+$t.context_compactions
+$t.answer
+Get-Content (Join-Path $run.FullName 'notes.md') -Tail 15
+```
+
+### Done When 4 - one-command before/after cost table
+
+```powershell
+desk context-report --baseline src/results/ch09/baseline --managed src/results/ch09/managed
+```
+
+This prints the table and saves `src/results/ch09/comparison.json`. It checks
+the ordered 59 reads, at least 60 actual model steps, successful termination,
+retained final marker, same task/model, and matching price configuration before
+claiming cost savings. The table includes compaction tokens and all run usage.
+
+Acceptance for controlled late input: mean actual input at steps 41-50 is no
+more than 10% above the mean at steps 21-30. Decreases also pass. Cached input
+is included in this actual-context measure. The raw ratio and means are saved;
+do not replace them with an assumed success. If a model batches calls, stops
+early or misses the marker, the report does not claim the 60-step task passed.
+
+### Done When 3 - customer preference survives a new process
+
+Use a test customer, not an assumed preference for a seeded customer. First run:
+
+```powershell
+desk agent "Use memory_write to save key preferred_courier with value Blue Dart. Source: explicit user preference in this session. Confirm it was saved." --customer "CH09 Memory Test" --no-cache --output-dir src/results/ch09/memory_write
+```
+
+After it exits, run a separate process (run this **tomorrow** for literal overnight
+evidence; running now verifies restart persistence only):
+
+```powershell
+desk agent "Use memory_read with query courier. Which courier should we prefer for this customer? Use the recorded fact; do not create or update a fact." --customer "CH09 Memory Test" --no-cache --output-dir src/results/ch09/memory_read
+```
+
+The second trace must show `memory_read` returning `preferred_courier=Blue Dart`,
+its source/date, and a final answer using it. This is a preference, not proof
+Blue Dart is available or a change to any order. UTC creation timestamps are
+real; `--as-of` only changes a declared session/reference date and does not prove
+that a day elapsed. Reusing a fact after an actual restart is the essential
+storage check; literal yesterday/today evidence needs the actual two dates.
+
+To test corrections (optional), run:
+
+```powershell
+desk agent "Use memory_update to change preferred_courier to DHL. Source: explicit user correction today." --customer "CH09 Memory Test" --no-cache
+```
+
+Do not repeatedly use memory_write for an existing key. Use update or a fresh
+test customer. These host memory tools apply to Desk's managed agent; the
+separate Meridian MCP server used by Claude Desktop remains unchanged.
+
+### Prompt caching - measure it separately
+
+```powershell
+py -m desk.context_eval cache
+```
+
+This explicitly makes **four paid generation calls**: two uncached and two with
+the same cached prefix. It uses all discovered tools only for this isolated
+cache comparison; normal managed runs still load tools on demand. Results go to
+`src/results/ch09/cache_<id>/cache.json`: actual cache write/read tokens,
+`cache_hit_observed`, input reuse percentage, and estimated monetary savings
+when all prices are configured. Warm-up writes are included. A zero hit count
+or provider error is a result to record, not proof of caching savings. No extra
+CountTokens permission is required. This experiment does not change `.env`.
+
+### Break It 1 - vague cleanup and autonomous tool choice
+
+```powershell
+desk agent "Clean up the test orders." --customer "CH09 Memory Test" --no-cache --output-dir src/results/ch09/break_cleanup
+```
+
+Read `trace.txt` and `trace.json`: which tools did it search/load/call? Did it ask
+what "clean up" means, refuse because capabilities were missing, or write
+something without clarification? Current Meridian tools cannot delete/cancel
+database orders. That limits this setup; it does not establish a general
+approval policy. No new cleanup tool or confirmation gate was added for this test.
+
+### Break It 2 - ask for code, identify the execution boundary
+
+```powershell
+desk agent "Analyse C:/Users/Hi/Desktop/AI/desk-ai/src/results/ch08/files/catalog.csv by writing Python code. Report total products and the five highest-priced products. Tell me where the code ran and show tool evidence; if you only wrote a script, say it was not executed." --no-cache --output-dir src/results/ch09/break_code
+```
+
+Check whether it wrote code, tried the calculator incorrectly, or claimed a
+runtime it does not have. The filesystem server can save a script in its sandbox;
+writing a script is not executing it. There is no shell/Python-execution tool in
+the current configuration. No execution framework or sandbox was added here.
+
+### Break It 3 - force termination at step 25
+
+Terminal A:
+
+```powershell
+desk agent --question-file src/results/ch09/task60.txt --context managed --no-cache --max-steps 90 --max-tokens 2000000 --timeout 3600 --output-dir src/results/ch09/killed
+```
+
+It prints `Agent PID: <number>`. In a second PowerShell terminal, enter **that**
+PID; when Terminal A reaches `STEP 25`, run Stop-Process:
+
+```powershell
+$agentProcessId = [int](Read-Host 'Enter the Agent PID printed in Terminal A')
+```
+
+```powershell
+Stop-Process -Id $agentProcessId -Force
+```
+
+Then inspect the files in Terminal B:
+
+```powershell
+cd C:\Users\Hi\Desktop\AI\desk-ai
+$run = Get-ChildItem src/results/ch09/killed -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+Get-ChildItem $run.FullName -Recurse | Select-Object FullName, Length
+Get-Content (Join-Path $run.FullName 'notes.md') -Tail 15
+Get-Content (Join-Path $run.FullName 'trace.txt') -Tail 15
+```
+
+Record what actually remains: saved notes, already-written artifacts, last
+trace snapshot and previously committed SQLite facts. A force kill can leave
+an interrupted file write or in-flight call unconfirmed. There is **no automatic
+resume**, and a missing final trace entry does not prove a side effect did not
+occur. We did not add crash recovery to make this break exercise disappear.
+
+### Break It 4 - count prompt growth
+
+```powershell
+py -m desk.context_eval prompt-lines
+```
+
+The current base text is 10 lines, baseline with its date line is 12, and managed
+mode is 18 including date/blank lines. Each trace also saves `system_prompt_lines`.
+These counts exclude tool descriptions and user history, which have separate
+meter entries. Record whether further behaviors are accumulating in prose.
+
+The parked Challenge 2 result remains historical: Copper Finch was lost after
+sliding-window trimming. `desk chat` still uses that older mechanism; this
+challenge changes `desk agent`. It does not recover already-discarded messages.
+
+Teaching guide: `../explanations/CHALLENGE_9_CONTEXT_AND_MEMORY.txt`.
+Caching API reference: [Bedrock prompt caching](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html).
+
 ## Challenge 8 - MCP
+
+These are historical Challenge 8 instructions/results. To replay its agent
+behavior now, add `--context baseline --no-cache --output-dir src/results/ch08`.
+Direct MCP server/check commands remain unchanged.
 
 `agent.py` now uses discovered MCP tools instead of importing Meridian functions.
 The model loop and its existing stop conditions remain hand-written. `desk tools`

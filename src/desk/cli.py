@@ -272,8 +272,9 @@ def main():
     tools_parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
     tools_parser.add_argument("--data-dir", type=Path, default=seed)
     tools_parser.add_argument("--debug", action="store_true", help="Print tool arguments and structured results")
-    agent_parser = subparsers.add_parser("agent", help="Run the bounded loop with discovered MCP tools (Challenge 8)")
-    agent_parser.add_argument("question")
+    agent_parser = subparsers.add_parser("agent", help="Run the MCP agent with budgeted context and customer memory")
+    agent_parser.add_argument("question", nargs="?")
+    agent_parser.add_argument("--question-file", type=Path, help="Read the task from a UTF-8 file")
     agent_parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
     agent_parser.add_argument("--mcp-config", type=Path, default=project / "mcp_servers.json")
     agent_parser.add_argument("--max-steps", type=int, default=30)
@@ -281,6 +282,15 @@ def main():
     agent_parser.add_argument("--timeout", type=float, default=300, help="Wall-clock deadline in seconds")
     agent_parser.add_argument("--max-cost", type=float, help="Estimated USD cap; requires configured input/output token prices")
     agent_parser.add_argument("--as-of", help="YYYY-MM-DD reference date for delay comparisons (default: local run date)")
+    agent_parser.add_argument("--context", choices=("baseline", "managed"), default="managed")
+    agent_parser.add_argument("--context-threshold", type=int, default=2400, help="Estimated history-token threshold for compaction")
+    agent_parser.add_argument("--customer", help="Explicit customer scope for persistent memory")
+    agent_parser.add_argument("--cache", action=argparse.BooleanOptionalAction, default=True, help="Cache stable system/tools prefix")
+    agent_parser.add_argument("--output-dir", type=Path, default=project / "src/results/ch09")
+    report_parser = subparsers.add_parser("context-report", help="Compare saved baseline/managed Challenge 9 traces; no model calls")
+    report_parser.add_argument("--baseline", type=Path, required=True)
+    report_parser.add_argument("--managed", type=Path, required=True)
+    report_parser.add_argument("--task", type=Path, default=project / "src/results/ch09/task60.json")
     ingest_parser = subparsers.add_parser("ingest", help="Build fixed and structured indexes for policies, emails, and catalog")
     ingest_parser.add_argument("--data-dir", type=Path, default=seed)
     ask_parser.add_argument("--debug", action="store_true", help="Show standalone query, selected features, chunks, and ranking scores")
@@ -322,7 +332,25 @@ def main():
 
     args = parser.parse_args()
 
+    if args.command == "context-report":
+        if __package__:
+            from .context_eval import report
+        else:
+            from context_eval import report
+        try:
+            report(args.baseline, args.managed, args.task)
+        except (OSError, ValueError, KeyError) as error:
+            logging.error("%s", error)
+            sys.exit(1)
+        return
+
     if args.command == "agent":
+        if bool(args.question) == bool(args.question_file):
+            parser.error("Supply a question OR --question-file.")
+        try:
+            question = args.question_file.read_text(encoding="utf-8-sig") if args.question_file else args.question
+        except (OSError, UnicodeError) as error:
+            parser.error(str(error))
         if not args.model:
             parser.error("Set ANTHROPIC_MODEL or pass --model.")
         if __package__:
@@ -330,8 +358,9 @@ def main():
         else:
             from agent import run_agent
         try:
-            run_agent(args.question, args.model, args.max_steps, args.max_tokens,
-                      args.timeout, args.max_cost, args.as_of, args.mcp_config)
+            run_agent(question, args.model, args.max_steps, args.max_tokens,
+                      args.timeout, args.max_cost, args.as_of, args.mcp_config, args.output_dir,
+                      args.context, args.customer, args.context_threshold, args.cache)
         except (OSError, ValueError, ImportError) as error:
             logging.error("%s", error)
             sys.exit(1)

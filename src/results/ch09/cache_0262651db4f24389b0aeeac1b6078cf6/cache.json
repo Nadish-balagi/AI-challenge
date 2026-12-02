@@ -1,0 +1,85 @@
+{
+  "model": "global.anthropic.claude-sonnet-5-5",
+  "calls": [
+    {
+      "cache_enabled": false,
+      "usage": {
+        "input_tokens": 7444,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "stop_reason": "end_turn"
+    },
+    {
+      "cache_enabled": false,
+      "usage": {
+        "input_tokens": 7444,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "stop_reason": "end_turn"
+    },
+    {
+      "cache_enabled": true,
+      "usage": {
+        "input_tokens": 81,
+        "cache_creation_input_tokens": 7363,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 7363,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "stop_reason": "end_turn"
+    },
+    {
+      "cache_enabled": true,
+      "usage": {
+        "input_tokens": 81,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 7363,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 4,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "stop_reason": "end_turn"
+    }
+  ],
+  "status": "finished",
+  "cache_read_tokens": 7363,
+  "cache_write_tokens": 7363,
+  "cache_hit_observed": true,
+  "total_tokens": 29793,
+  "cached_calls_total_input_tokens": 14888,
+  "input_reused_percent": 49.45593766792047,
+  "estimated_probe_cost_usd": null
+}
