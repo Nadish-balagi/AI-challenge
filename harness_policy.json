@@ -1,0 +1,34 @@
+{
+  "default": {"action": "deny", "write": true},
+  "tools": {
+    "search_tools": {"action": "allow"},
+    "read_result": {"action": "allow"},
+    "scratchpad": {"action": "allow", "write": false},
+    "memory_read": {"action": "allow"},
+    "memory_write": {"action": "allow", "write": true},
+    "memory_update": {"action": "allow", "write": true},
+    "load_skill": {"action": "allow"},
+    "execute_code": {"action": "allow", "write": true},
+    "verify_task": {"action": "allow"},
+    "meridian__get_order": {"action": "allow"},
+    "meridian__check_stock": {"action": "allow"},
+    "meridian__search_catalog": {"action": "allow"},
+    "meridian__search_policies": {"action": "allow"},
+    "meridian__calculate": {"action": "allow"},
+    "meridian__list_orders": {"action": "allow"},
+    "meridian__monthly_orders": {"action": "allow"},
+    "meridian__draft_email": {"action": "allow", "write": true},
+    "meridian__cancel_order": {"action": "ask", "write": true, "idempotent": true},
+    "meridian__refund": {
+      "action": "allow", "write": true, "idempotent": true,
+      "rules": [
+        {"argument": "currency", "not_equals": "INR", "action": "deny", "reason": "Only INR test refunds are supported"},
+        {"argument": "amount", "above": 10000, "action": "deny", "reason": "Refunds above INR 10000 are denied"},
+        {"argument": "amount", "above": 5000, "action": "ask", "reason": "Manager approval required above INR 5000"}
+      ]
+    }
+  },
+  "read_tools": ["filesystem__read_file", "filesystem__read_text_file", "filesystem__read_multiple_files", "filesystem__list_directory", "filesystem__directory_tree", "filesystem__get_file_info", "filesystem__list_allowed_directories", "filesystem__search_files"],
+  "task_rules": [{"pattern": "(?i)clean\\s+up.*test\\s+orders", "action": "ask", "reason": "Cleanup is ambiguous. Specify order IDs and intended changes before continuing."}],
+  "order_lookup": "meridian__get_order"
+}

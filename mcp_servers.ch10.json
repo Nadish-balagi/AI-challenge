@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "meridian": {"command": "${python}", "args": ["-m", "desk.harness_ops"]},
+    "filesystem": {"command": "npx.cmd", "args": ["-y", "@modelcontextprotocol/server-filesystem", "${project}/src/results/ch08/files"]}
+  }
+}

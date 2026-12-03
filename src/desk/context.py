@@ -137,18 +137,27 @@ class CustomerMemory:
 
 class ContextEngine:
     def __init__(self, backend, folder, question, customer, session_date, threshold=2400,
-                 memory_path=MEMORY, result_limit=4096):
+                 memory_path=MEMORY, result_limit=4096, restore=False):
         if threshold < 600 or result_limit < 512:
             raise ValueError("Context threshold must be >=600 and result limit >=512")
         self.backend, self.folder = backend, Path(folder)
         self.question, self.customer, self.threshold = question, customer, threshold
         self.result_limit, self.loaded, self.artifacts = result_limit, [], {}
         self.notes = self.folder / "notes.md"
-        self.notes.write_text("# Original instruction\n" + question + "\n\n# Progress\n", encoding="utf-8")
+        if not restore or not self.notes.exists():
+            self.notes.write_text("# Original instruction\n" + question + "\n\n# Progress\n", encoding="utf-8")
         self.memory = CustomerMemory(memory_path, customer, self.folder.name, session_date)
         self.epoch, self.compactions = 0, []
         self.working_state = {"decisions": [], "open_items": [], "ids": []}
         self.receipts, self.compact_at = [], threshold
+
+    def export_state(self):
+        return {key: getattr(self, key) for key in ("loaded", "artifacts", "epoch", "compactions", "working_state", "receipts", "compact_at")}
+
+    def import_state(self, state):
+        for key in ("loaded", "artifacts", "epoch", "compactions", "working_state", "receipts", "compact_at"):
+            if key in state:
+                setattr(self, key, state[key])
 
     @property
     def extra_usage(self):

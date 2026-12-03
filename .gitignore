@@ -10,3 +10,8 @@ __pycache__/
 /src/.chroma/
 /outbox/
 /.desk_memory/
+/.harness/
+/src/results/ch10/**/checkpoints/
+/src/results/ch10/**/work/
+/src/results/ch10/**/session.lock
+/src/results/ch10/**/events.jsonl

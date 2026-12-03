@@ -286,7 +286,11 @@ def main():
     agent_parser.add_argument("--context-threshold", type=int, default=2400, help="Estimated history-token threshold for compaction")
     agent_parser.add_argument("--customer", help="Explicit customer scope for persistent memory")
     agent_parser.add_argument("--cache", action=argparse.BooleanOptionalAction, default=True, help="Cache stable system/tools prefix")
-    agent_parser.add_argument("--output-dir", type=Path, default=project / "src/results/ch09")
+    agent_parser.add_argument("--output-dir", type=Path, help="Results directory (default ch09; --harness uses ch10)")
+    agent_parser.add_argument("--harness", action="store_true", help="Use Challenge 10 permissions, sessions, container execution and verification")
+    agent_parser.add_argument("--resume", help="Resume a Challenge 10 Run ID under --output-dir")
+    agent_parser.add_argument("--mode", choices=("read-only", "ask-on-write", "auto"), help="Implies --harness; default ask-on-write")
+    agent_parser.add_argument("--policy", type=Path, help="Implies --harness; default harness_policy.json")
     report_parser = subparsers.add_parser("context-report", help="Compare saved baseline/managed Challenge 9 traces; no model calls")
     report_parser.add_argument("--baseline", type=Path, required=True)
     report_parser.add_argument("--managed", type=Path, required=True)
@@ -345,6 +349,31 @@ def main():
         return
 
     if args.command == "agent":
+        if args.harness or args.resume or args.mode or args.policy:
+            if args.context != "managed":
+                parser.error("The harness uses managed context; omit --context baseline.")
+            if args.resume and (args.mode or args.policy):
+                parser.error("Resume restores its saved mode and policy path. Edit that policy file to change permissions before resuming.")
+            if args.resume and (args.question or args.question_file):
+                parser.error("--resume restores the saved question; do not supply another question.")
+            if not args.resume and bool(args.question) == bool(args.question_file):
+                parser.error("Supply a question OR --question-file.")
+            try:
+                question = args.question_file.read_text(encoding="utf-8-sig") if args.question_file else args.question
+                if __package__:
+                    from .harness_agent import run
+                else:
+                    from desk.harness_agent import run
+                # Preserve earlier challenges' output defaults; harness runs use ch10.
+                output = args.output_dir or project / "src/results/ch10"
+                run(question, args.model, resume=args.resume, output_dir=output, mode=args.mode or "ask-on-write", policy=args.policy or project / "harness_policy.json",
+                    config=args.mcp_config, max_steps=args.max_steps, max_tokens=args.max_tokens,
+                    timeout=args.timeout, max_cost=args.max_cost, as_of=args.as_of, customer=args.customer,
+                    context_threshold=args.context_threshold, cache=args.cache)
+            except (OSError, ValueError, ImportError) as error:
+                logging.error("%s", error)
+                sys.exit(1)
+            return
         if bool(args.question) == bool(args.question_file):
             parser.error("Supply a question OR --question-file.")
         try:
@@ -359,7 +388,7 @@ def main():
             from agent import run_agent
         try:
             run_agent(question, args.model, args.max_steps, args.max_tokens,
-                      args.timeout, args.max_cost, args.as_of, args.mcp_config, args.output_dir,
+                      args.timeout, args.max_cost, args.as_of, args.mcp_config, args.output_dir or project / "src/results/ch09",
                       args.context, args.customer, args.context_threshold, args.cache)
         except (OSError, ValueError, ImportError) as error:
             logging.error("%s", error)

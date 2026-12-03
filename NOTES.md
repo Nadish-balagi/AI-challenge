@@ -2,6 +2,42 @@
 
 Built with Python, Boto3, Amazon Bedrock, and Claude Sonnet 5.5.
 
+## Challenge 10 - Harness
+
+Implemented opt-in `desk agent --harness`: tool permissions and argument rules,
+pre/post/stop hooks, audit events, container-only Python, two lazy skills, startup
+project instructions, explicit verification and `--resume` checkpoints. Existing
+challenge commands keep their old behaviour.
+
+Local checks so far (no paid model calls):
+
+- Tests: **110 passed overall; 27 harness checks**. Includes a real subprocess kill/resume with a fake
+  provider, partial-batch recovery, journaled-response replay, permission thresholds,
+  draft order checks, missing-Docker refusal and skill removal.
+- Real MCP stdio smoke: **10 tools discovered; order lookup ok: True**.
+  Saved in `src/results/ch10/mcp_smoke.json`.
+- Sandbox probe: **unavailable** — Docker is not installed. Saved in
+  `src/results/ch10/sandbox_44cc9918f2f945ee9a1e0cba5d5edbfb/check.json`.
+- Fresh test copy prepared. Synthetic INR orders: MS-99001 = 20,000;
+  MS-99002 = 1,000. No real refunds, cancellations or emails were performed.
+- Live CLI cleanup gate: **passed**, before any model/tool execution:
+
+```text
+Stopped: permission_gate. Completed 0 tool calls. Task is incomplete.
+Cleanup is ambiguous. Specify order IDs and intended changes before continuing.
+```
+
+Saved in `src/results/ch10/a06c21bccd91452a9a82948c071c6b84/trace.txt`.
+
+Pending user runs: live container isolation, live long-task kill/resume, and the
+ten refund trials. README has the commands in order. Do not mark them passed yet.
+The approval prompt blocks the terminal; there is no asynchronous manager inbox
+or authenticated manager role. The ordering audit checks **unsent drafts** before
+refund approval; actual email delivery is unavailable. No ordering fix was added
+to hide the Break It. Uncertain non-idempotent writes require reconciliation.
+
+Teaching file: `../explanations/CHALLENGE_10_HARNESS_EXPLAINED.txt`.
+
 ## Challenge 9 - Context Engineering and Memory
 
 **Checkpoint saved for now:** results and break observations are recorded below.
