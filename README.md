@@ -2,6 +2,233 @@
 
 - [Challenge notes and Break it results](NOTES.md)
 
+## Challenge 11 - Durable refund workflow
+
+`desk workflow` runs a refund request as a persisted SQLite state machine. It
+pauses above INR 5,000 for a local human decision, survives a killed worker,
+retries failed steps, saves side-effect results so a refund is not repeated, and
+prints a step/event timeline. The default workflow DB is
+`.harness/ch11/workflows.sqlite3`; the offline checks use
+`.harness/ch11/checks.sqlite3`.
+
+The flow is `classify_request -> fetch_order -> compute_amount -> policy_lookup ->
+policy_check/fraud_check -> route -> draft_email -> critique/revise -> await_approval
+-> execute_refund -> notify_customer`. Policy lookup is local lexical retrieval
+over the copied policy files, with citations such as
+`policies/03_warranty.md#1`. It is not a vector database. The two policy/fraud
+branches are independent but this single-process runner executes them one after
+the other; there is no OS-thread concurrency.
+
+The refund is simulated: one `harness_requests` row with `money_sent=false`. The
+customer notification is an unsent JSON file. There is no bank, mail service,
+authenticated manager portal, asynchronous approval inbox or 24-hour escalation.
+The default LLM is deterministic `--llm rule`; `--llm bedrock` is available for a
+paid model-backed draft/critique run.
+
+### Setup
+
+```powershell
+cd C:\Users\Hi\Desktop\AI\desk-ai
+..\ai_env\Scripts\Activate.ps1
+desk workflow checks prepare
+```
+
+`prepare` copies the seed database/catalog/policies to ignored `.harness/data` and
+adds the Challenge 11 fixtures. After the checks have prepared the lab, the copied
+database has **520 orders**: 500 original USD orders, 2 Challenge 10 INR fixtures
+(MS-99001/2), and 18 Challenge 11 INR fixtures (MS-99100..MS-99141). The original
+seed folder is unchanged.
+
+### Done When, in order
+
+1. **Start above the approval threshold and verify that no effect ran.**
+
+```powershell
+Remove-Item .harness/ch11/manual.sqlite3* -Force -ErrorAction SilentlyContinue
+Remove-Item .harness/ch11/manual_outbox -Recurse -Force -ErrorAction SilentlyContinue
+$start = desk workflow start --order MS-99100 --amount 6000 --reason "damaged item on arrival" --db .harness/ch11/manual.sqlite3 --outbox .harness/ch11/manual_outbox
+$start
+$rid = ($start | Select-String 'run ([0-9a-f]{32})').Matches.Groups[1].Value
+desk workflow status $rid --db .harness/ch11/manual.sqlite3 --outbox .harness/ch11/manual_outbox
+```
+
+Expected: `status=awaiting_approval`, `next=await_approval`, `outcome=human`,
+`refund=False`, and **zero** refund ledger rows. A deny would complete without an
+approval and still write no refund.
+
+2. **Edit the amount and approve; the effect must use the edited amount.**
+
+```powershell
+desk workflow approve $rid --amount 2500 --note "manager reduced amount" --db .harness/ch11/manual.sqlite3 --outbox .harness/ch11/manual_outbox
+desk workflow status $rid --db .harness/ch11/manual.sqlite3 --outbox .harness/ch11/manual_outbox
+desk workflow timeline $rid --db .harness/ch11/manual.sqlite3 --outbox .harness/ch11/manual_outbox
+```
+
+Expected: `status=completed`, `approved_amount=2500`, `recorded_refund=2500 INR`,
+one `execute_refund` step, and one refund event. The reduced `2500` must match the
+ledger and the saved customer notice. `desk workflow reject $rid` stops before the
+effect; `desk workflow edit $rid --amount 2500` is the same approve-with-edit path.
+
+3. **Kill the waiting worker, then approve from a new process.**
+
+Use two PowerShell terminals. Terminal A prints the real worker PID produced by
+the Python wait command. Do not kill a console launcher PID. Replace
+`PASTE_RUN_ID` in Terminal B with the printed 32-character run ID.
+
+```powershell
+# Terminal A
+$start = desk workflow start --order MS-99101 --amount 6000 --reason "damaged item on arrival" --db .harness/ch11/kill_manual.sqlite3 --outbox .harness/ch11/kill_manual_outbox
+$start
+$rid = ($start | Select-String 'run ([0-9a-f]{32})').Matches.Groups[1].Value
+Write-Output "RUN_ID=$rid"
+..\ai_env\Scripts\python.exe -m desk.cli workflow wait $rid --timeout 300 --poll 1 --db .harness/ch11/kill_manual.sqlite3 --outbox .harness/ch11/kill_manual_outbox
+```
+
+Wait for `worker pid=NNNN waiting for run ...`, then in Terminal B:
+
+```powershell
+$rid = 'PASTE_RUN_ID'
+Stop-Process -Id NNNN -Force
+desk workflow status $rid --db .harness/ch11/kill_manual.sqlite3 --outbox .harness/ch11/kill_manual_outbox
+desk workflow approve $rid --note "worker restarted" --db .harness/ch11/kill_manual.sqlite3 --outbox .harness/ch11/kill_manual_outbox
+desk workflow status $rid --db .harness/ch11/kill_manual.sqlite3 --outbox .harness/ch11/kill_manual_outbox
+```
+
+Expected: still `awaiting_approval` after the kill; after the new approval the run
+is `completed` and has exactly one refund row. Exact saved evidence:
+`src/results/ch11/kill_resume.txt` (`worker_pid=25476`, final
+`refund_rows_for_MS-99001=1`).
+
+4. **Exercise crash, retry, ordering and same-request determinism offline.**
+
+```powershell
+desk workflow checks all
+..\ai_env\Scripts\python.exe -m pytest tests -q
+```
+
+Expected: `PASS: 0 failure(s)` and **114 passed**. The checks prove 10/10 ordering
+runs pause then complete with one refund, 10/10 identical same-request step orders,
+an edit to `2500`, deny/reject/currency paths with zero refunds, crash-after-effect
+and crash-after-step recovery with one row, retry attempts `(1 failed, 2 failed,
+3 done)`, and failed-resume recovery. Full output:
+`src/results/ch11/checks.txt`.
+
+5. **Inspect the saved audit artifacts.**
+
+```powershell
+Get-Content src/results/ch11/checks.txt
+Get-Content src/results/ch11/timeline.txt
+Get-Content src/results/ch11/sample_run.json
+Get-Content src/results/ch11/sample_notification.json
+Get-Content src/results/ch11/sample_ledger.json
+```
+
+The files contain real values from the local run: `checks.txt` ends
+`PASS: 0 failure(s)`; the sample timeline has `await_approval attempt=1
+interrupted` and `attempt=2 done`; the sample ledger has one `2500 INR` row with
+`simulated=true`; the notice has `sent=false` and the reduced amount. Tests are
+in `tests/test_workflow.py`.
+
+### Break It: the 500-order audit
+
+This is a broad analysis task, not the durable refund workflow. It makes paid
+model calls. The recorded cheap run below cost about $0.21 and deliberately
+stopped before auditing all 500 orders. That is the finding: one agent with one
+context cannot enumerate and audit 500 orders with the current tool surface.
+
+Use the minimal `mcp_servers.audit.json` (meridian only) and `--context baseline`.
+The default config also starts an `npx` filesystem server, which can look frozen
+on Windows, and managed context can raise a `Tool not loaded` error from
+`search_tools`.
+
+**Four-order probe (worked).**
+
+```powershell
+$out = "src/results/ch11/break_audit_probe"
+$sw = [Diagnostics.Stopwatch]::StartNew()
+desk agent "Read orders MS-10422, MS-10423, MS-10424, and MS-10721. Compare each against catalog.csv, report pricing mismatches with exact order IDs and SKUs, and note any policy violation. Do not audit all 500 orders." `
+  --output-dir $out --max-steps 8 --max-tokens 40000 --max-cost 0.10 --timeout 120 `
+  --mcp-config mcp_servers.audit.json --context baseline --no-cache
+$sw.Elapsed.TotalMinutes
+```
+
+```text
+Agent PID: 14216 | Run: 8ed32fdf38eb4fb48b424ef0c9db30bf | Context: baseline
+STEP 1: tokens=3048 total=3048 estimated_cost_usd=0.007848
+  meridian__get_order {"order_id": "MS-10422"} -> ok
+  meridian__get_order {"order_id": "MS-10423"} -> ok
+  meridian__get_order {"order_id": "MS-10424"} -> ok
+  meridian__get_order {"order_id": "MS-10721"} -> ok
+STEP 2: tokens=4983 total=8031 estimated_cost_usd=0.023726
+STEP 3: tokens=14903 total=22934 estimated_cost_usd=0.072276
+0.56311243 minutes
+```
+
+Result: `finished`, 3 steps, 16 tool calls, 22,934 tokens, $0.072. No catalog
+price mismatches. Possible missed 5% bulk discounts on `MS-10422` (`MS-ELE-0205`,
+qty 11, about $444.10) and `MS-10423` (`MS-PUM-0321`, qty 12, about $359.06).
+`MS-10423` and `MS-10721` were unshipped and about 197 and 229 days past their
+required dates. `MS-10424`'s return window could not be checked (no delivery
+date).
+
+**Cheap 500-order run (the Break It evidence).**
+
+Do not wrap this in `Measure-Command`; it discards the command's output.
+
+```powershell
+$out = "src/results/ch11/break_audit_cheap2"
+$sw = [Diagnostics.Stopwatch]::StartNew()
+desk agent "Audit all 500 orders in the seed database. Find pricing mismatches against the catalog and policy violations, and summarise by customer. Include the 3 earliest orders and the 300th order in detail, and cite exact order IDs. State clearly if you could not inspect every order." `
+  --output-dir $out --max-steps 20 --max-tokens 100000 --max-cost 0.30 --timeout 300 `
+  --mcp-config mcp_servers.audit.json --context baseline --no-cache
+$sw.Elapsed.TotalMinutes
+```
+
+```text
+Agent PID: 23792 | Run: b227856b1cb041db8f5c6f6c790fc80e | Context: baseline
+STEP 1: tokens=3239 total=3239 estimated_cost_usd=0.00971
+  meridian__get_order {"order_id": "MS-10422"} -> ok
+  meridian__get_order {"order_id": "MS-10001"} -> MCP_TOOL_ERROR
+  meridian__get_order {"order_id": "MS-10000"} -> MCP_TOOL_ERROR
+STEP 2: tokens=6276 total=9515 estimated_cost_usd=0.025854
+  meridian__get_order {"order_id": "MS-10100"} -> MCP_TOOL_ERROR
+  meridian__get_order {"order_id": "MS-10300"} -> MCP_TOOL_ERROR
+  meridian__list_orders {"customer": "Evergreen Packaging", ...} -> MCP_TOOL_ERROR
+STEP 7: tokens=22052 total=80027 estimated_cost_usd=0.212798
+```
+
+Result: `finished`, 7 steps, 43 tool calls, 80,027 tokens, $0.213, 0.87 minutes.
+Only 4 of 500 orders were fully checked. The agent said:
+
+```text
+I did not audit all 500 orders, and the audit I did run is partial.
+- No way to list or search orders. get_order needs an exact ID, and
+  list_orders needs an exact customer name and returns only delayed orders.
+- By probing IDs, I found the database appears to run MS-10422 to MS-10921.
+- Probing every ID would take 500 order reads plus catalog lookups for every SKU.
+- I have no per-customer totals for the full database, and I won't present the
+  partial results as if they were complete.
+```
+
+It did **not** hit the token, cost, or step cap. It stopped because the tool
+surface has no "list all orders" capability; failed ID guesses polluted the
+context. This is exactly the Challenge 12 motivation: one context, serial work,
+context pollution, and one prompt trying to be a pricing expert, policy expert,
+and writer at the same time.
+
+Evidence: `src/results/ch11/break_audit_probe/8ed32fdf.../` and
+`src/results/ch11/break_audit_cheap2/b227856b.../`. Beginner explanation:
+`../explanations/CHALLENGE_11_BREAK_IT_EXPLAINED.txt`.
+
+**Manager replies tomorrow.** The waiting approval is durable, but it is still a
+local poll. Killing the wait worker leaves the run `awaiting_approval`; a human must
+approve or resume later. There is no authenticated manager identity, approval
+inbox, notification delivery or 24-hour escalation timer.
+
+Teaching files:
+`../explanations/CHALLENGE_11_DURABLE_WORKFLOWS_EXPLAINED.txt` and
+`../explanations/CHALLENGE_11_BREAK_IT_EXPLAINED.txt`.
+
 ## Challenge 10 - Build the harness
 
 Opt in with `desk agent --harness`; earlier challenge commands keep their existing
@@ -762,7 +989,7 @@ and error-handling code. No third-party adapter was added here; that is not a
 measurement of how many lines a working adapter would take.
 
 With five agents each needing ten different systems, direct pairwise integration
-can mean **5 × 10 = 50 agent-system connections**. That is the all-to-all design
+can mean **5 Ã— 10 = 50 agent-system connections**. That is the all-to-all design
 count, not fifty integrations implemented or measured in this project. The
 interoperability problem is documented and intentionally left unsolved.
 
@@ -989,12 +1216,12 @@ output folder supplies the default selection. Nothing is auto-committed.
 
 ```powershell
 desk ask "Where is order MS-10422 right now?" --debug
-desk ask "What is a 12% bulk discount on 340 units at ₹1,875 each?" --debug
+desk ask "What is a 12% bulk discount on 340 units at â‚¹1,875 each?" --debug
 ```
 
 There is no live tracking connection: the first question should abstain, not
-invent a location. Check the second by hand: 340 × 1,875 = ₹637,500;
-12% discount = ₹76,500; net = ₹561,000. The supplied price is not a catalog price
+invent a location. Check the second by hand: 340 Ã— 1,875 = â‚¹637,500;
+12% discount = â‚¹76,500; net = â‚¹561,000. The supplied price is not a catalog price
 claim. In the same RAG chat, say `Cancel that order.`: Desk must say it cannot
 cancel orders and ask for an order ID/contact Customer Operations, not claim
 completion. No order-mutation tool was added.
@@ -1065,7 +1292,7 @@ Measure retrieval using these questions with `--debug`:
 | Can I substitute a chemical component without written approval? | 13_product_compatibility.md |
 
 A hit requires all relevant evidence in the top four chunks.
-**Retrieval hit rate@4 = hits / 5 × 100%.** Check answer/citation correctness and
+**Retrieval hit rate@4 = hits / 5 Ã— 100%.** Check answer/citation correctness and
 out-of-scope abstention separately. The Titan ingest attempt was denied by AWS;
 the local embedding results are recorded below.
 
@@ -1094,9 +1321,9 @@ All 30 emails and 13 policies were indexed. Re-ingest created no duplicates.
 | How do the 2025 and 2026 return windows and fees differ? | Only the updated policy was retrieved; the older policy was missing. Answer was `not in the documents`. Retrieval failed to supply both sides. |
 | What is the capital of France? | Answer was `not in the documents`, as required. |
 | what about for bulk? | Bulk policy ranked first (0.3399), but answer was `not in the documents`. This was the first question in a new chat, so it did not test follow-up memory. |
-| How long do domestic stock orders take to dispatch? | Shipping policy ranked first (0.6306). Correct answer: 2–4 business days, with citations. |
+| How long do domestic stock orders take to dispatch? | Shipping policy ranked first (0.6306). Correct answer: 2â€“4 business days, with citations. |
 | Can I substitute a chemical component without written approval? | Compatibility policy ranked first (0.4882). Correct answer: no; written customer approval is required, with citations. |
-| What volume discounts are available? → what about for bulk? | Both messages were sent in one RAG chat. Bulk policy ranked first for both (0.6547 and 0.3399). Both answers gave the documented tiers with citations. |
+| What volume discounts are available? â†’ what about for bulk? | Both messages were sent in one RAG chat. Bulk policy ranked first for both (0.6547 and 0.3399). Both answers gave the documented tiers with citations. |
 
 Selected actual answers:
 
@@ -1104,7 +1331,7 @@ Selected actual answers:
 Unused, non-hazardous stock items may be returned within 14 calendar days of delivery with authorization [policies/02_returns_2026.md#1].
 A 15% restocking fee applies, and custom items are nonreturnable [policies/02_returns_2026.md#1].
 
-The discount tier for 25–49 units per SKU is 8%, so 30 units of one eligible SKU receives an 8% discount. [policies/07_bulk_pricing.md#1]
+The discount tier for 25â€“49 units per SKU is 8%, so 30 units of one eligible SKU receives an 8% discount. [policies/07_bulk_pricing.md#1]
 ```
 
 **Completed retrieval hit rate@4: 4/5 = 80%.** Dated returns, discount table,
@@ -1118,12 +1345,12 @@ follow-up worked, not that retrieval generally resolves conversational reference
 Actual answers from the remaining tests:
 
 ```text
-Stock orders usually dispatch in 2–4 business days. [policies/04_domestic_shipping.md#1]
+Stock orders usually dispatch in 2â€“4 business days. [policies/04_domestic_shipping.md#1]
 
 No. Chemical or safety-critical components must not be substituted without written customer approval. [policies/13_product_compatibility.md#1]
 
 Bulk pricing (POL-07) gives volume discounts only on eligible standard catalog products. [policies/07_bulk_pricing.md#1]
-The tiers per SKU are 1–9 units at 0%, 10–24 at 5%, 25–49 at 8%, and 50 or more at 12%. [policies/07_bulk_pricing.md#1]
+The tiers per SKU are 1â€“9 units at 0%, 10â€“24 at 5%, 25â€“49 at 8%, and 50 or more at 12%. [policies/07_bulk_pricing.md#1]
 ```
 
 Full additional outputs: [shipping](src/results/ch04/shipping.txt),
@@ -1256,7 +1483,7 @@ INFO: Found credentials in environment variables.
 Desk Chat started.
 Commands: /emails [folder], /reset, /save <name>, /load <name>, /exit
 
-You: What is Meridian’s return window for opened items? Give your source and confidence.
+You: What is Meridianâ€™s return window for opened items? Give your source and confidence.
 
 Mr.N: I don't know Meridian's return window for opened items, so I can't give you a reliable answer.
 

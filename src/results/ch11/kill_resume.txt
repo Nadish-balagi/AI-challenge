@@ -1,0 +1,33 @@
+﻿launcher_pid=21800
+worker_pid=25476
+run_id=eeee1297836d4766850287eae2f8532b
+
+BEFORE KILL:
+run eeee1297836d4766850287eae2f8532b status=awaiting_approval next=await_approval
+  order=MS-99001 amount=6000 currency=INR outcome=human
+  policy=ask draft_version=2 refund=False
+  approval required: 6000 INR for MS-99001 (damaged item on arrival)
+  next: desk workflow approve eeee1297836d4766850287eae2f8532b --amount 6000 --note "checked"
+
+AFTER KILL:
+run eeee1297836d4766850287eae2f8532b status=awaiting_approval next=await_approval
+  order=MS-99001 amount=6000 currency=INR outcome=human
+  policy=ask draft_version=2 refund=False
+  approval required: 6000 INR for MS-99001 (damaged item on arrival)
+  next: desk workflow approve eeee1297836d4766850287eae2f8532b --amount 6000 --note "checked"
+
+APPROVE:
+run eeee1297836d4766850287eae2f8532b status=completed next=None
+  order=MS-99001 amount=6000 currency=INR outcome=human
+  policy=ask draft_version=2 refund=True
+  approved_amount=6000
+  recorded_refund=6000 INR
+
+FINAL:
+run eeee1297836d4766850287eae2f8532b status=completed next=None
+  order=MS-99001 amount=6000 currency=INR outcome=human
+  policy=ask draft_version=2 refund=True
+  approved_amount=6000
+  recorded_refund=6000 INR
+
+refund_rows_for_MS-99001=1

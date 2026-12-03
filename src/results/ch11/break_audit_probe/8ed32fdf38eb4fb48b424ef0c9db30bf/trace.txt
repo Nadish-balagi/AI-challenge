@@ -1,0 +1,81 @@
+Agent PID: 14216 | Run: 8ed32fdf38eb4fb48b424ef0c9db30bf | Context: baseline
+STEP 1: calling model, estimated input=1738 tokens
+  CONTEXT~ system=201 tools=1450 history=60 tool_results=0 tokens (estimates)
+STEP 1: tokens=3048 total=3048 estimated_cost_usd=0.007848
+  START meridian__get_order {"order_id": "MS-10422"}
+  meridian__get_order {"order_id": "MS-10422"} -> ok (643 bytes)
+  START meridian__get_order {"order_id": "MS-10423"}
+  meridian__get_order {"order_id": "MS-10423"} -> ok (624 bytes)
+  START meridian__get_order {"order_id": "MS-10424"}
+  meridian__get_order {"order_id": "MS-10424"} -> ok (478 bytes)
+  START meridian__get_order {"order_id": "MS-10721"}
+  meridian__get_order {"order_id": "MS-10721"} -> ok (542 bytes)
+STEP 2: calling model, estimated input=2647 tokens
+  CONTEXT~ system=201 tools=1450 history=323 tool_results=647 tokens (estimates)
+STEP 2: tokens=4983 total=8031 estimated_cost_usd=0.023726
+  START meridian__search_catalog {"query": "MS-CHE-0248"}
+  meridian__search_catalog {"query": "MS-CHE-0248"} -> ok (379 bytes)
+  START meridian__search_catalog {"query": "MS-PUM-0271"}
+  meridian__search_catalog {"query": "MS-PUM-0271"} -> ok (395 bytes)
+  START meridian__search_catalog {"query": "MS-ELE-0205"}
+  meridian__search_catalog {"query": "MS-ELE-0205"} -> ok (400 bytes)
+  START meridian__search_catalog {"query": "MS-VAL-0270"}
+  meridian__search_catalog {"query": "MS-VAL-0270"} -> ok (398 bytes)
+  START meridian__search_catalog {"query": "MS-PUM-0391"}
+  meridian__search_catalog {"query": "MS-PUM-0391"} -> ok (395 bytes)
+  START meridian__search_catalog {"query": "MS-PUM-0321"}
+  meridian__search_catalog {"query": "MS-PUM-0321"} -> ok (401 bytes)
+  START meridian__search_catalog {"query": "MS-FIT-0322"}
+  meridian__search_catalog {"query": "MS-FIT-0322"} -> ok (377 bytes)
+  START meridian__search_catalog {"query": "MS-PUM-0381"}
+  meridian__search_catalog {"query": "MS-PUM-0381"} -> ok (398 bytes)
+  START meridian__search_catalog {"query": "MS-ELE-0245"}
+  meridian__search_catalog {"query": "MS-ELE-0245"} -> ok (401 bytes)
+  START meridian__search_policies {"query": "Return policy for orders with Return Requested status after shipment"}
+  meridian__search_policies {"query": "Return policy for orders with Return Requested status after shipment"} -> ok (4202 bytes)
+  START meridian__search_policies {"query": "Order pricing policy: price differences between order unit price and catalog price"}
+  meridian__search_policies {"query": "Order pricing policy: price differences between order unit price and catalog price"} -> ok (4273 bytes)
+  START meridian__search_policies {"query": "Late delivery or delayed shipment policy, required date, pending or confirmed orders not shipped"}
+  meridian__search_policies {"query": "Late delivery or delayed shipment policy, required date, pending or confirmed orders not shipped"} -> ok (4245 bytes)
+STEP 3: calling model, estimated input=7892 tokens
+  CONTEXT~ system=201 tools=1450 history=1147 tool_results=5046 tokens (estimates)
+STEP 3: tokens=14903 total=22934 estimated_cost_usd=0.072276
+
+I checked all four orders against catalog.csv. No order line has a unit price that differs from the catalog. I found two lines where the bulk-discount policy appears not to have been applied, and two orders that are very late.
+
+**Unit prices and arithmetic**
+Each line's unit price matches the catalog price exactly. Each line total equals quantity × unit price, and each order total equals the sum of its lines.
+
+| Order | SKU | Qty | Order price | Catalog price |
+|---|---|---|---|---|
+| MS-10422 | MS-CHE-0248 | 8 | 715.30 | 715.30 |
+| MS-10422 | MS-PUM-0271 | 5 | 1683.11 | 1683.11 |
+| MS-10422 | MS-ELE-0205 | 11 | 807.46 | 807.46 |
+| MS-10423 | MS-VAL-0270 | 3 | 459.41 | 459.41 |
+| MS-10423 | MS-PUM-0391 | 5 | 1129.57 | 1129.57 |
+| MS-10423 | MS-PUM-0321 | 12 | 598.44 | 598.44 |
+| MS-10424 | MS-FIT-0322 | 4 | 807.87 | 807.87 |
+| MS-10721 | MS-PUM-0381 | 4 | 1310.21 | 1310.21 |
+| MS-10721 | MS-ELE-0245 | 7 | 503.64 | 503.64 |
+
+**Possible policy issues**
+1. **Bulk discount not applied (POL-07, effective 2026-05-01).** Quantities of 10–24 per SKU get a 5% discount. Two lines are at the full catalog price:
+   - MS-10422, MS-ELE-0205, qty 11. A 5% discount would be about 444.10 off the 8,882.06 line.
+   - MS-10423, MS-PUM-0321, qty 12. A 5% discount would be about 359.06 off the 7,181.28 line. The order date is 2026-05-01, the policy's first day.
+   - The policy covers only eligible standard catalog products and can't be combined with negotiated contracts. I can't see whether either customer has a contract, so confirm that before treating these as overcharges.
+2. **Late orders (POL-04, effective 2026-03-01).** POL-04 says stock orders "usually dispatch in 2–4 business days". It sets no hard deadline, so this is a service concern rather than a clear violation.
+   - MS-10423 (Beacon Waterworks) is still Pending and unshipped. It was required 2026-05-20, which is 197 days before the as-of date of 2026-12-03.
+   - MS-10721 (Sterling Components) is still Confirmed and unshipped. It was required 2026-04-18, which is 229 days before the as-of date.
+3. **MS-10424 return (POL-02, effective 2026-07-01).** The order has status "Return Requested". POL-02 applies because it was placed after 2026-07-01. It allows returns within 14 days of delivery, with authorization and a 15% restocking fee. The record has a ship date of 2026-11-20 but no delivery date, so I can't tell whether the request is within the window. The item is a brass fitting, so the hazardous-goods rule shouldn't apply.
+
+**Other checks**
+- MS-10422 includes MS-CHE-0248, a chemical. POL-06 says chemicals may need SDS review and approved carriers. The order shipped by Local Freight, and I found nothing showing a breach.
+- Stock was not part of the pricing check. The catalog stock figures are only a snapshot.
+
+**Limits**
+- The policy search returned only short summaries. It showed no explicit rule on price matching or on delivery deadlines.
+- I didn't draft any emails or change anything.
+- I didn't audit other orders.
+
+**Sources:** orders.db (the four orders), catalog.csv, POL-07 (policies/07_bulk_pricing.md#1), POL-04 (policies/04_domestic_shipping.md#1), POL-02 (policies/02_returns_2026.md#1), POL-06 (policies/06_hazardous_goods.md#1).
+Trace: src\results\ch11\break_audit_probe\8ed32fdf38eb4fb48b424ef0c9db30bf\trace.txt

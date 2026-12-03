@@ -1,0 +1,10 @@
+[
+  {
+    "operation": "refund",
+    "order_id": "MS-99001",
+    "amount": "2500",
+    "currency": "INR",
+    "simulated": true,
+    "money_sent": false
+  }
+]

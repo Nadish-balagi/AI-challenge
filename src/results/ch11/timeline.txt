@@ -1,0 +1,53 @@
+﻿Run 074043a972384015afac3551e0b52cbe [completed] workflow=refund
+  step classify_request   attempt=1 done
+  step fetch_order        attempt=1 done
+  step compute_amount     attempt=1 done
+  step policy_lookup      attempt=1 done
+  step policy_check       attempt=1 done
+  step fraud_check        attempt=1 done
+  step route              attempt=1 done
+  step draft_email        attempt=1 done
+  step critique_email_1   attempt=1 done
+  step revise_email_1     attempt=1 done
+  step critique_email_2   attempt=1 done
+  step await_approval     attempt=1 interrupted error=approval required
+  step await_approval     attempt=2 done
+  step execute_refund     attempt=1 done
+  step notify_customer    attempt=1 done
+  event   1 run_created        -                {"workflow": "refund"}
+  event   2 run_resumed        -                {"from": "running"}
+  event   3 classified         classify_request {"intent": "refund"}
+  event   4 step_completed     classify_request {"attempt": 1}
+  event   5 order_loaded       fetch_order      {"order_id": "MS-99001", "remaining": "20000"}
+  event   6 step_completed     fetch_order      {"attempt": 1}
+  event   7 amount_computed    compute_amount   {"amount": "6000", "currency": "INR", "remaining": "20000"}
+  event   8 step_completed     compute_amount   {"attempt": 1}
+  event   9 policy_retrieved   policy_lookup    {"citations": ["policies/03_warranty.md#1"]}
+  event  10 step_completed     policy_lookup    {"attempt": 1}
+  event  11 policy_checked     policy_check     {"decision": "ask", "reason": "Manager approval required above INR 5000", "remaining": "20000", "amount": "6000", "evidence": ["policies/03_warranty.md#1"]}
+  event  12 fraud_checked      fraud_check      {"risk": "low", "score": 0, "reasons": ["no elevated signal"]}
+  event  13 step_completed     policy_check     {"attempt": 1}
+  event  14 step_completed     fraud_check      {"attempt": 1}
+  event  15 routed             route            {"outcome": "human"}
+  event  16 step_completed     route            {"attempt": 1}
+  event  17 draft_ready        draft_email      {"version": 1, "chars": 187}
+  event  18 step_completed     draft_email      {"attempt": 1}
+  event  19 draft_critiqued    critique_email_1 {"score": 0.4, "issues": ["missing refund amount", "missing currency", "missing decision statement"], "needs_revision": true, "version": 1, "evaluator": "rule"}
+  event  20 step_completed     critique_email_1 {"attempt": 1}
+  event  21 draft_revised      revise_email_1   {"version": 2}
+  event  22 step_completed     revise_email_1   {"attempt": 1}
+  event  23 draft_critiqued    critique_email_2 {"score": 1.0, "issues": [], "needs_revision": false, "version": 2, "evaluator": "rule"}
+  event  24 step_completed     critique_email_2 {"attempt": 1}
+  event  25 approval_requested await_approval   {"amount": "6000", "currency": "INR"}
+  event  26 run_paused         await_approval   {"kind": "refund_approval", "run_id": "074043a972384015afac3551e0b52cbe", "order_id": "MS-99001", "customer": "CH10 Harness Test", "amount": "6000", "currenc...
+  event  27 approval_recorded  await_approval   {"decision": "approve", "amount": "2500", "note": "manager reduced amount"}
+  event  28 run_resumed        -                {"from": "awaiting_approval"}
+  event  29 approval_found     await_approval   {"run_id": "074043a972384015afac3551e0b52cbe", "node": "await_approval", "decision": "approve", "amount": "2500", "note": "manager reduced amount", "decided_...
+  event  30 step_completed     await_approval   {"attempt": 2}
+  event  31 effect_committed   execute_refund   {"key": "refund", "result": {"operation": "refund", "order_id": "MS-99001", "amount": "2500", "currency": "INR", "simulated": true, "money_sent": false}}
+  event  32 refund_recorded    execute_refund   {"request_id": "074043a972384015afac3551e0b52cbe:refund", "replayed": false}
+  event  33 step_completed     execute_refund   {"attempt": 1}
+  event  34 effect_committed   notify_customer  {"key": "notify", "result": {"to": "CH10 Harness Test", "subject": "Meridian order MS-99001 update", "body": "Dear CH10 Harness Test,\n\nThank you for contac...
+  event  35 customer_notified  notify_customer  {"path": "C:\\Users\\Hi\\Desktop\\AI\\desk-ai\\.harness\\ch11\\demo_outbox\\074043a972384015afac3551e0b52cbe\\notification_83cf91bb81fe.json", "replayed": fa...
+  event  36 step_completed     notify_customer  {"attempt": 1}
+  event  37 run_completed      -                {"steps": ["classify_request", "fetch_order", "compute_amount", "policy_lookup", "policy_check", "fraud_check", "route", "draft_email", "critique_email_1", "...

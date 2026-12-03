@@ -1,0 +1,16 @@
+{
+  "to": "CH10 Harness Test",
+  "subject": "Meridian order MS-99001 update",
+  "body": "Dear CH10 Harness Test,\n\nThank you for contacting Meridian about order MS-99001. You told us: damaged item on arrival.\n\nWe are reviewing your request and will follow up.\n\nMeridian Support\n\nRefund amount: INR 2500.00 for order MS-99001. A manager has approved this refund.\n\nRecorded refund: 2500 INR (simulated; no money moved).\n\nFinal outcome: refund recorded in the test ledger.",
+  "sent": false,
+  "outcome": "human",
+  "order_id": "MS-99001",
+  "refund": {
+    "operation": "refund",
+    "order_id": "MS-99001",
+    "amount": "2500",
+    "currency": "INR",
+    "simulated": true,
+    "money_sent": false
+  }
+}

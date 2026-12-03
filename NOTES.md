@@ -2,6 +2,140 @@
 
 Built with Python, Boto3, Amazon Bedrock, and Claude Sonnet 5.5.
 
+## Challenge 11 - Durable Workflows
+
+Implemented `desk workflow`: a persisted SQLite refund graph with `runs`, `steps`,
+`events`, `approvals` and `side_effects`; pause above INR 5,000; approve/reject/edit;
+3-attempt retry with backoff; exact-once refund and notification effects; crash
+injection; step replay; deterministic step positions; and a `wait` worker.
+`policy_lookup` is local lexical retrieval with citations, not vector RAG. The
+policy/fraud branches are independent but execute sequentially in this runner.
+There is no real payment, real email, authenticated manager inbox or 24-hour
+escalation. Default LLM is deterministic rule mode; `--llm bedrock` is optional
+and was not run in the saved artifacts.
+
+**Baseline Checks (No Paid Model Calls):**
+- **Tests:** 114 passed in `41.57s` (4 new workflow regression tests).
+- **Offline suite:** `desk workflow checks all` -> `PASS: 0 failure(s)`.
+- **Data:** 520 orders after checks prepare: 500 original USD, 2 CH10 INR, 18 CH11
+  INR fixtures (`MS-99100`..`MS-99141`). Refunds are simulated ledger rows.
+
+```text
+> desk workflow checks all
+[ordering] 10 refund runs: pause before effect, exactly one effect
+  PASS ten runs paused then completed :: 10/10
+  PASS one ledger row per order :: 10 refund rows
+[same-request] 10 completed runs with the same order and amount
+  PASS same completed step order in every run :: 10/10
+  PASS same request executes refund once per fresh database :: runs=10
+[edit] ... PASS effect used edited amount :: 2500
+[deny] ... PASS no refund ledger row :: 0
+[reject] ... PASS no refund ledger row :: 0
+[currency] ... PASS no refund ledger row
+[crash-after-effect] ... PASS still exactly one ledger row :: 1
+[crash-after-step] ... PASS cached step reused without a second mutate :: step_replayed=True refund=True
+[retry] ... PASS two failed attempts then one success :: [(1, 'failed'), (2, 'failed'), (3, 'done')]
+[failed-resume] ... PASS one refund row after resume :: 1
+PASS: 0 failure(s)
+```
+
+### Done When
+
+1. **Pause and approve — Passed.** A `6000 INR` request for `MS-99100` stopped at
+   `awaiting_approval` with `refund=False`. Approval was edited to `2500`; the
+   completed run recorded `approved_amount=2500`, `recorded_refund=2500 INR`, and
+   one ledger row. Sample run `074043a972384015afac3551e0b52cbe`.
+2. **Kill waiting worker and resume — Passed.** Worker PID `25476` was killed while
+   waiting for approval. The status stayed `awaiting_approval`; a new process
+   approved the run, it completed, and `MS-99001` had exactly one refund row. Run
+   `eeee1297836d4766850287eae2f8532b`; evidence `src/results/ch11/kill_resume.txt`.
+3. **Crash/retry/idempotency — Passed offline.** Both injected crashes ended with
+   exactly one refund row; the retry check recorded `(1, failed)`, `(2, failed)`,
+   `(3, done)`; exhausted retries stopped with no effect and resumed after repair.
+4. **Deterministic ordering — Passed.** Ten fresh same-request runs all used:
+   `classify_request, fetch_order, compute_amount, policy_lookup, policy_check,
+   fraud_check, route, draft_email, critique_email_1, revise_email_1,
+   critique_email_2, await_approval, execute_refund, notify_customer`.
+
+Artifacts: `src/results/ch11/checks.txt`, `timeline.txt`, `sample_run.json`,
+`sample_notification.json`, `sample_ledger.json`, `kill_resume.txt`,
+`kill_worker_stdout.txt`. The notice is `sent=false`; the ledger is
+`simulated=true` and `money_sent=false`.
+
+### Break It
+
+**500-order audit - recorded cheap run, paid model calls.** The run below used
+`mcp_servers.audit.json` (meridian only) and `--context baseline` to avoid the
+`npx` filesystem startup delay and the `Tool not loaded` error. It cost about
+$0.21 and stopped before auditing all 500 orders. That is the finding.
+
+Probe (4 orders, worked):
+
+```text
+> desk agent "Read orders MS-10422, MS-10423, MS-10424, and MS-10721. Compare each against catalog.csv, report pricing mismatches with exact order IDs and SKUs, and note any policy violation. Do not audit all 500 orders." --output-dir src/results/ch11/break_audit_probe --max-steps 8 --max-tokens 40000 --max-cost 0.10 --timeout 120 --mcp-config mcp_servers.audit.json --context baseline --no-cache
+Agent PID: 14216 | Run: 8ed32fdf38eb4fb48b424ef0c9db30bf | Context: baseline
+STEP 1: tokens=3048 total=3048 estimated_cost_usd=0.007848
+STEP 2: tokens=4983 total=8031 estimated_cost_usd=0.023726
+STEP 3: tokens=14903 total=22934 estimated_cost_usd=0.072276
+0.56311243 minutes
+```
+
+Result: `finished`, 3 steps, 16 tool calls, 22,934 tokens, $0.072. No catalog
+price mismatches. Possible missed 5% bulk discounts on `MS-10422`
+(`MS-ELE-0205`, qty 11, about $444.10) and `MS-10423` (`MS-PUM-0321`, qty 12,
+about $359.06). `MS-10423` and `MS-10721` were unshipped and about 197 and 229
+days past their required dates. `MS-10424`'s return window could not be checked
+(no delivery date).
+
+Full Break It (500 requested):
+
+```text
+> desk agent "Audit all 500 orders in the seed database. Find pricing mismatches against the catalog and policy violations, and summarise by customer. Include the 3 earliest orders and the 300th order in detail, and cite exact order IDs. State clearly if you could not inspect every order." --output-dir src/results/ch11/break_audit_cheap2 --max-steps 20 --max-tokens 100000 --max-cost 0.30 --timeout 300 --mcp-config mcp_servers.audit.json --context baseline --no-cache
+Agent PID: 23792 | Run: b227856b1cb041db8f5c6f6c790fc80e | Context: baseline
+STEP 1: tokens=3239 total=3239 estimated_cost_usd=0.00971
+  meridian__get_order {"order_id": "MS-10001"} -> MCP_TOOL_ERROR
+  meridian__get_order {"order_id": "MS-10000"} -> MCP_TOOL_ERROR
+STEP 2: tokens=6276 total=9515 estimated_cost_usd=0.025854
+  meridian__get_order {"order_id": "MS-10100"} -> MCP_TOOL_ERROR
+  meridian__list_orders {"customer": "Evergreen Packaging", ...} -> MCP_TOOL_ERROR
+STEP 5: tokens=12896 total=40739 estimated_cost_usd=0.104942
+STEP 6: tokens=17236 total=57975 estimated_cost_usd=0.145662
+STEP 7: tokens=22052 total=80027 estimated_cost_usd=0.212798
+```
+
+Result: `finished`, 7 steps, 43 tool calls, 80,027 tokens, $0.213, 0.87 minutes.
+Only 4 of 500 orders were fully checked. The agent's own final answer:
+
+```text
+I did not audit all 500 orders, and the audit I did run is partial.
+- No way to list or search orders. get_order needs an exact ID, and
+  list_orders needs an exact customer name and returns only delayed orders.
+- By probing IDs, I found the database appears to run MS-10422 to MS-10921.
+- Probing every ID would take 500 order reads plus catalog lookups for every SKU.
+- I have no per-customer totals for the full database, and I won't present the
+  partial results as if they were complete.
+- To finish the job, I need a list of the order IDs or customer names.
+```
+
+It did **not** hit the token, cost, or step cap. It stopped because there is no
+"list all orders" tool; failed ID guesses polluted the context. This is the
+Challenge 12 motivation: one context, serial work, context pollution, and one
+prompt trying to be a pricing expert, policy expert, and writer. Next challenge:
+orchestrator + parallel order-batch workers + pricing/policy/summary specialists,
+each with its own context and budget, then compare coverage, time, cost, and
+quality on order 3 vs order 300.
+
+Evidence: `src/results/ch11/break_audit_probe/8ed32fdf.../` and
+`src/results/ch11/break_audit_cheap2/b227856b.../`.
+
+**Manager tomorrow - limitation visible.** The approval survives a worker kill,
+but there is no authenticated manager identity, asynchronous inbox, notification
+delivery or 24-hour escalation. A human must run approve/resume later.
+
+Teaching files:
+`../explanations/CHALLENGE_11_DURABLE_WORKFLOWS_EXPLAINED.txt` and
+`../explanations/CHALLENGE_11_BREAK_IT_EXPLAINED.txt`.
+
 ## Challenge 10 - Harness
 
 Implemented `desk agent --harness` with tool permissions/argument rules (`read-only`, `ask-on-write`, `auto`), pre/post/stop hooks, JSONL audit logs, Docker sandbox execution, lazy skills (`delay-apology`, `monthly-order-report`), startup project instructions, `verify_task` checks, and `--resume <run_id>`.

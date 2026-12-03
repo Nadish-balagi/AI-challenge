@@ -315,6 +315,57 @@ def main():
     eval_parser.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
     eval_parser.add_argument("--judge", action="store_true", help="Also generate answers, judge faithfulness, and prepare five manual checks")
     eval_parser.add_argument("--report", action="store_true", help="Print a saved report without model calls")
+    workflow_parser = subparsers.add_parser("workflow", help="Run the durable refund workflow (Challenge 11)")
+    workflow_sub = workflow_parser.add_subparsers(dest="workflow_command", required=True)
+    workflow_home = project / ".harness/ch11"
+
+    def add_workflow_paths(target):
+        target.add_argument("--db", type=Path, default=workflow_home / "workflows.sqlite3")
+        target.add_argument("--data-dir", type=Path, default=project / ".harness/data")
+        target.add_argument("--outbox", type=Path, default=workflow_home / "outbox")
+        target.add_argument("--policy", type=Path, default=project / "harness_policy.json")
+        target.add_argument("--llm", choices=("rule", "bedrock"), default="rule")
+        target.add_argument("--model", default=os.getenv("ANTHROPIC_MODEL"))
+
+    workflow_start = workflow_sub.add_parser("start", help="Start a refund workflow run")
+    workflow_start.add_argument("--request", help="Free-text refund request")
+    workflow_start.add_argument("--order", help="Order reference such as MS-99001")
+    workflow_start.add_argument("--amount", help="Requested refund amount")
+    workflow_start.add_argument("--currency", default="INR")
+    workflow_start.add_argument("--reason", default="")
+    workflow_start.add_argument("--run-id")
+    add_workflow_paths(workflow_start)
+    for name, help_text in (("resume", "Resume a durable run"), ("status", "Show one run"),
+                            ("timeline", "Show steps and events for one run")):
+        command = workflow_sub.add_parser(name, help=help_text)
+        command.add_argument("run_id")
+        add_workflow_paths(command)
+    workflow_approve = workflow_sub.add_parser("approve", help="Approve a paused refund and resume")
+    workflow_approve.add_argument("run_id")
+    workflow_approve.add_argument("--amount", help="Optional lower approved amount")
+    workflow_approve.add_argument("--note", default="")
+    add_workflow_paths(workflow_approve)
+    workflow_edit = workflow_sub.add_parser("edit", help="Approve a paused refund with a lower amount")
+    workflow_edit.add_argument("run_id")
+    workflow_edit.add_argument("--amount", required=True)
+    workflow_edit.add_argument("--note", default="")
+    add_workflow_paths(workflow_edit)
+    workflow_reject = workflow_sub.add_parser("reject", help="Reject a paused refund and resume")
+    workflow_reject.add_argument("run_id")
+    workflow_reject.add_argument("--note", default="")
+    add_workflow_paths(workflow_reject)
+    workflow_wait = workflow_sub.add_parser("wait", help="Keep a worker alive while a run waits for approval")
+    workflow_wait.add_argument("run_id")
+    workflow_wait.add_argument("--timeout", type=float, default=3600)
+    workflow_wait.add_argument("--poll", type=float, default=2)
+    add_workflow_paths(workflow_wait)
+    workflow_list = workflow_sub.add_parser("list", help="List durable runs")
+    add_workflow_paths(workflow_list)
+    workflow_sweep = workflow_sub.add_parser("sweep", help="Mark stale running runs as resumable")
+    workflow_sweep.add_argument("--older-than", type=float, default=60)
+    add_workflow_paths(workflow_sweep)
+    workflow_checks = workflow_sub.add_parser("checks", help="Run Challenge 11 offline checks")
+    workflow_checks.add_argument("rest", nargs=argparse.REMAINDER)
 
     for command_parser in (ask_parser, chat_parser):
 
@@ -344,6 +395,96 @@ def main():
         try:
             report(args.baseline, args.managed, args.task)
         except (OSError, ValueError, KeyError) as error:
+            logging.error("%s", error)
+            sys.exit(1)
+        return
+
+    if args.command == "workflow":
+        if __package__:
+            from . import refund_flow
+            from .workflow import StepFailed, format_timeline
+            if args.workflow_command == "checks":
+                from .workflow_checks import main as checks_main
+            else:
+                checks_main = None
+        else:
+            import refund_flow
+            from workflow import StepFailed, format_timeline
+            if args.workflow_command == "checks":
+                from workflow_checks import main as checks_main
+            else:
+                checks_main = None
+
+        def show(run):
+            state = json.loads(run["state"])
+            print(f"run {run['run_id']} status={run['status']} next={run['next_node']}")
+            print(f"  order={state.get('order_id')} amount={state.get('requested_amount')} "
+                  f"currency={state.get('currency')} outcome={state.get('outcome')}")
+            print(f"  policy={state.get('policy', {}).get('decision')} draft_version={state.get('draft_version')} "
+                  f"refund={bool(state.get('refund'))}")
+            if state.get("approved_amount"):
+                print(f"  approved_amount={state.get('approved_amount')}")
+            if state.get("refund"):
+                print(f"  recorded_refund={state['refund'].get('amount')} {state['refund'].get('currency')}")
+            if run["status"] == "awaiting_approval":
+                pause = state.get("_interrupt", {})
+                print(f"  approval required: {pause.get('amount')} {pause.get('currency')} "
+                      f"for {pause.get('order_id')} ({pause.get('reason')})")
+                print(f"  next: desk workflow approve {run['run_id']} --amount {pause.get('amount')} "
+                      f"--note \"checked\"")
+            if run["error"]:
+                print(f"  error: {run['error'].splitlines()[-1]}")
+
+        try:
+            if args.workflow_command == "checks":
+                sys.exit(checks_main(args.rest or ["all"]))
+            engine = refund_flow.build_engine(db=args.db, data_dir=args.data_dir, outbox=args.outbox,
+                                              llm=args.llm, policy_path=args.policy, model=args.model)
+            if args.workflow_command == "start":
+                if args.request:
+                    request = args.request
+                elif args.order:
+                    request = {"order_id": args.order, "amount": args.amount, "currency": args.currency,
+                               "reason": args.reason or "customer requested a refund",
+                               "text": f"Refund {args.amount or ''} {args.currency} for order {args.order}: "
+                                       f"{args.reason or 'customer requested a refund'}"}
+                else:
+                    parser.error("Supply --request or --order for workflow start")
+                show(engine.start(request, run_id=args.run_id))
+            elif args.workflow_command == "resume":
+                show(engine.resume(args.run_id))
+            elif args.workflow_command == "approve":
+                show(engine.decide(args.run_id, "approve", amount=args.amount, note=args.note))
+            elif args.workflow_command == "edit":
+                show(engine.decide(args.run_id, "approve", amount=args.amount, note=args.note or "amount edited"))
+            elif args.workflow_command == "reject":
+                show(engine.decide(args.run_id, "reject", note=args.note))
+            elif args.workflow_command == "wait":
+                deadline = time.monotonic() + args.timeout
+                print(f"worker pid={os.getpid()} waiting for run {args.run_id}", flush=True)
+                while time.monotonic() < deadline:
+                    current = engine.store.get_run(args.run_id)
+                    if current["status"] != "awaiting_approval":
+                        show(current)
+                        break
+                    time.sleep(args.poll)
+                else:
+                    print(f"still awaiting approval: {args.run_id}")
+                    sys.exit(2)
+            elif args.workflow_command == "status":
+                show(engine.store.get_run(args.run_id))
+            elif args.workflow_command == "timeline":
+                print(format_timeline(engine.timeline(args.run_id)))
+            elif args.workflow_command == "list":
+                for row in engine.store.runs():
+                    print(f"{row['run_id']} {row['status']:<18} {row['workflow']:<8} {row['created_at']} "
+                          f"{row['next_node'] or ''}")
+            elif args.workflow_command == "sweep":
+                found = engine.store.sweep(args.older_than)
+                print(f"swept {len(found)} stale run(s)")
+                for row in found:
+                    print(f"  {row['run_id']} {row['status']}")
+        except (OSError, ValueError, ImportError, StepFailed) as error:
             logging.error("%s", error)
             sys.exit(1)
         return

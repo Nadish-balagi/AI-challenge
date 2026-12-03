@@ -1,0 +1,496 @@
+{
+  "run": {
+    "run_id": "074043a972384015afac3551e0b52cbe",
+    "workflow": "refund",
+    "request": "{\"order_id\": \"MS-99001\", \"amount\": \"6000\", \"currency\": \"INR\", \"reason\": \"damaged item on arrival\", \"text\": \"Refund 6000 INR for order MS-99001: damaged item on arrival\"}",
+    "status": "completed",
+    "next_node": null,
+    "error": null,
+    "created_at": "2026-12-03T13:36:03.490197+00:00",
+    "updated_at": "2026-12-03T13:36:10.947619+00:00",
+    "heartbeat_ts": 1796304970.958421
+  },
+  "state": {
+    "request": {
+      "order_id": "MS-99001",
+      "amount": "6000",
+      "currency": "INR",
+      "reason": "damaged item on arrival",
+      "text": "Refund 6000 INR for order MS-99001: damaged item on arrival"
+    },
+    "_done": [
+      "classify_request",
+      "fetch_order",
+      "compute_amount",
+      "policy_lookup",
+      "policy_check",
+      "fraud_check",
+      "route",
+      "draft_email",
+      "critique_email_1",
+      "revise_email_1",
+      "critique_email_2",
+      "await_approval",
+      "execute_refund",
+      "notify_customer"
+    ],
+    "intent": "refund",
+    "reason": "damaged item on arrival",
+    "text": "Refund 6000 INR for order MS-99001: damaged item on arrival",
+    "order_id": "MS-99001",
+    "requested_amount": "6000",
+    "currency": "INR",
+    "order": {
+      "id": "MS-99001",
+      "customer": "CH10 Harness Test",
+      "status": "Confirmed",
+      "order_date": "2026-12-01",
+      "required_date": "2026-12-02",
+      "shipped_date": null,
+      "carrier": null,
+      "total": 20000,
+      "currency": "INR"
+    },
+    "prior_refunded": "0",
+    "remaining": "20000",
+    "policy_evidence": [
+      {
+        "citation": "policies/03_warranty.md#1",
+        "title": "Limited Warranty",
+        "effective_date": "2026-01-01",
+        "excerpt": "# Limited Warranty **Effective date:** 2026-01-01 **Document ID:** POL-03 Manufacturing defects are covered for 12 months after delivery. Wear, incorrect installation and chemical incompatibility are excluded. Claims require order ID and photographs. For exceptions, escalate to Customer Operations.",
+        "score": 2.3105
+      }
+    ],
+    "policy": {
+      "decision": "ask",
+      "reason": "Manager approval required above INR 5000",
+      "remaining": "20000",
+      "amount": "6000",
+      "evidence": [
+        "policies/03_warranty.md#1"
+      ]
+    },
+    "fraud": {
+      "risk": "low",
+      "score": 0,
+      "reasons": [
+        "no elevated signal"
+      ]
+    },
+    "outcome": "human",
+    "draft": "Dear CH10 Harness Test,\n\nThank you for contacting Meridian about order MS-99001. You told us: damaged item on arrival.\n\nWe are reviewing your request and will follow up.\n\nMeridian Support\n\nRefund amount: INR 6000.00 for order MS-99001. A manager has approved this refund.",
+    "draft_version": 2,
+    "critique": {
+      "score": 1.0,
+      "issues": [],
+      "needs_revision": false,
+      "version": 2,
+      "evaluator": "rule"
+    },
+    "approval": {
+      "run_id": "074043a972384015afac3551e0b52cbe",
+      "node": "await_approval",
+      "decision": "approve",
+      "amount": "2500",
+      "note": "manager reduced amount",
+      "decided_at": "2026-12-03T13:36:10.070132+00:00"
+    },
+    "refund": {
+      "operation": "refund",
+      "order_id": "MS-99001",
+      "amount": "2500",
+      "currency": "INR",
+      "simulated": true,
+      "money_sent": false
+    },
+    "refund_request_id": "074043a972384015afac3551e0b52cbe:refund",
+    "refund_replayed": false,
+    "approved_amount": "2500",
+    "notification": {
+      "to": "CH10 Harness Test",
+      "subject": "Meridian order MS-99001 update",
+      "body": "Dear CH10 Harness Test,\n\nThank you for contacting Meridian about order MS-99001. You told us: damaged item on arrival.\n\nWe are reviewing your request and will follow up.\n\nMeridian Support\n\nRefund amount: INR 2500.00 for order MS-99001. A manager has approved this refund.\n\nRecorded refund: 2500 INR (simulated; no money moved).\n\nFinal outcome: refund recorded in the test ledger.",
+      "sent": false,
+      "outcome": "human",
+      "order_id": "MS-99001",
+      "refund": {
+        "operation": "refund",
+        "order_id": "MS-99001",
+        "amount": "2500",
+        "currency": "INR",
+        "simulated": true,
+        "money_sent": false
+      },
+      "path": "C:\\Users\\Hi\\Desktop\\AI\\desk-ai\\.harness\\ch11\\demo_outbox\\074043a972384015afac3551e0b52cbe\\notification_83cf91bb81fe.json"
+    }
+  },
+  "steps": [
+    {
+      "node": "classify_request",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"intent\": \"refund\", \"reason\": \"damaged item on arrival\", \"text\": \"Refund 6000 INR for order MS-99001: damaged item on arrival\", \"order_id\": \"MS-99001\", \"requested_amount\": \"6000\", \"currency\": \"INR\"}",
+      "error": null
+    },
+    {
+      "node": "fetch_order",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"order\": {\"id\": \"MS-99001\", \"customer\": \"CH10 Harness Test\", \"status\": \"Confirmed\", \"order_date\": \"2026-12-01\", \"required_date\": \"2026-12-02\", \"shipped_date\": null, \"carrier\": null, \"total\": 20000, \"currency\": \"INR\"}, \"order_id\": \"MS-99001\", \"prior_refunded\": \"0\", \"remaining\": \"20000\", \"currency\": \"INR\"}",
+      "error": null
+    },
+    {
+      "node": "compute_amount",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"requested_amount\": \"6000\", \"currency\": \"INR\"}",
+      "error": null
+    },
+    {
+      "node": "policy_lookup",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"policy_evidence\": [{\"citation\": \"policies/03_warranty.md#1\", \"title\": \"Limited Warranty\", \"effective_date\": \"2026-01-01\", \"excerpt\": \"# Limited Warranty **Effective date:** 2026-01-01 **Document ID:** POL-03 Manufacturing defects are covered for 12 months after delivery. Wear, incorrect installation and chemical incompatibility are excluded. Claims require order ID and photographs. For exceptions, escalate to Customer Operations.\", \"score\": 2.3105}]}",
+      "error": null
+    },
+    {
+      "node": "policy_check",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"policy\": {\"decision\": \"ask\", \"reason\": \"Manager approval required above INR 5000\", \"remaining\": \"20000\", \"amount\": \"6000\", \"evidence\": [\"policies/03_warranty.md#1\"]}}",
+      "error": null
+    },
+    {
+      "node": "fraud_check",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"fraud\": {\"risk\": \"low\", \"score\": 0, \"reasons\": [\"no elevated signal\"]}}",
+      "error": null
+    },
+    {
+      "node": "route",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"outcome\": \"human\"}",
+      "error": null
+    },
+    {
+      "node": "draft_email",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"draft\": \"Dear CH10 Harness Test,\\n\\nThank you for contacting Meridian about order MS-99001. You told us: damaged item on arrival.\\n\\nWe are reviewing your request and will follow up.\\n\\nMeridian Support\", \"draft_version\": 1, \"critique\": null}",
+      "error": null
+    },
+    {
+      "node": "critique_email_1",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"critique\": {\"score\": 0.4, \"issues\": [\"missing refund amount\", \"missing currency\", \"missing decision statement\"], \"needs_revision\": true, \"version\": 1, \"evaluator\": \"rule\"}}",
+      "error": null
+    },
+    {
+      "node": "revise_email_1",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"draft\": \"Dear CH10 Harness Test,\\n\\nThank you for contacting Meridian about order MS-99001. You told us: damaged item on arrival.\\n\\nWe are reviewing your request and will follow up.\\n\\nMeridian Support\\n\\nRefund amount: INR 6000.00 for order MS-99001. A manager has approved this refund.\", \"draft_version\": 2, \"critique\": null}",
+      "error": null
+    },
+    {
+      "node": "critique_email_2",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"critique\": {\"score\": 1.0, \"issues\": [], \"needs_revision\": false, \"version\": 2, \"evaluator\": \"rule\"}}",
+      "error": null
+    },
+    {
+      "node": "await_approval",
+      "attempt": 1,
+      "status": "interrupted",
+      "output": null,
+      "error": "approval required"
+    },
+    {
+      "node": "await_approval",
+      "attempt": 2,
+      "status": "done",
+      "output": "{\"approval\": {\"run_id\": \"074043a972384015afac3551e0b52cbe\", \"node\": \"await_approval\", \"decision\": \"approve\", \"amount\": \"2500\", \"note\": \"manager reduced amount\", \"decided_at\": \"2026-12-03T13:36:10.070132+00:00\"}}",
+      "error": null
+    },
+    {
+      "node": "execute_refund",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"refund\": {\"operation\": \"refund\", \"order_id\": \"MS-99001\", \"amount\": \"2500\", \"currency\": \"INR\", \"simulated\": true, \"money_sent\": false}, \"refund_request_id\": \"074043a972384015afac3551e0b52cbe:refund\", \"refund_replayed\": false, \"approved_amount\": \"2500\"}",
+      "error": null
+    },
+    {
+      "node": "notify_customer",
+      "attempt": 1,
+      "status": "done",
+      "output": "{\"notification\": {\"to\": \"CH10 Harness Test\", \"subject\": \"Meridian order MS-99001 update\", \"body\": \"Dear CH10 Harness Test,\\n\\nThank you for contacting Meridian about order MS-99001. You told us: damaged item on arrival.\\n\\nWe are reviewing your request and will follow up.\\n\\nMeridian Support\\n\\nRefund amount: INR 2500.00 for order MS-99001. A manager has approved this refund.\\n\\nRecorded refund: 2500 INR (simulated; no money moved).\\n\\nFinal outcome: refund recorded in the test ledger.\", \"sent\": false, \"outcome\": \"human\", \"order_id\": \"MS-99001\", \"refund\": {\"operation\": \"refund\", \"order_id\": \"MS-99001\", \"amount\": \"2500\", \"currency\": \"INR\", \"simulated\": true, \"money_sent\": false}, \"path\": \"C:\\\\Users\\\\Hi\\\\Desktop\\\\AI\\\\desk-ai\\\\.harness\\\\ch11\\\\demo_outbox\\\\074043a972384015afac3551e0b52cbe\\\\notification_83cf91bb81fe.json\"}}",
+      "error": null
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "at": "2026-12-03T13:36:03.542677+00:00",
+      "kind": "run_created",
+      "node": null,
+      "data": "{\"workflow\": \"refund\"}"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-03T13:36:03.641027+00:00",
+      "kind": "run_resumed",
+      "node": null,
+      "data": "{\"from\": \"running\"}"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-03T13:36:03.735740+00:00",
+      "kind": "classified",
+      "node": "classify_request",
+      "data": "{\"intent\": \"refund\"}"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-03T13:36:03.810419+00:00",
+      "kind": "step_completed",
+      "node": "classify_request",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-03T13:36:03.964846+00:00",
+      "kind": "order_loaded",
+      "node": "fetch_order",
+      "data": "{\"order_id\": \"MS-99001\", \"remaining\": \"20000\"}"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-03T13:36:04.045539+00:00",
+      "kind": "step_completed",
+      "node": "fetch_order",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-03T13:36:04.171029+00:00",
+      "kind": "amount_computed",
+      "node": "compute_amount",
+      "data": "{\"amount\": \"6000\", \"currency\": \"INR\", \"remaining\": \"20000\"}"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-03T13:36:04.244319+00:00",
+      "kind": "step_completed",
+      "node": "compute_amount",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-03T13:36:04.460235+00:00",
+      "kind": "policy_retrieved",
+      "node": "policy_lookup",
+      "data": "{\"citations\": [\"policies/03_warranty.md#1\"]}"
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-03T13:36:04.532756+00:00",
+      "kind": "step_completed",
+      "node": "policy_lookup",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-03T13:36:04.626767+00:00",
+      "kind": "policy_checked",
+      "node": "policy_check",
+      "data": "{\"decision\": \"ask\", \"reason\": \"Manager approval required above INR 5000\", \"remaining\": \"20000\", \"amount\": \"6000\", \"evidence\": [\"policies/03_warranty.md#1\"]}"
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-03T13:36:04.691631+00:00",
+      "kind": "fraud_checked",
+      "node": "fraud_check",
+      "data": "{\"risk\": \"low\", \"score\": 0, \"reasons\": [\"no elevated signal\"]}"
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-03T13:36:04.707594+00:00",
+      "kind": "step_completed",
+      "node": "policy_check",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-03T13:36:04.744437+00:00",
+      "kind": "step_completed",
+      "node": "fraud_check",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-03T13:36:04.875939+00:00",
+      "kind": "routed",
+      "node": "route",
+      "data": "{\"outcome\": \"human\"}"
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-03T13:36:04.963027+00:00",
+      "kind": "step_completed",
+      "node": "route",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-03T13:36:05.058357+00:00",
+      "kind": "draft_ready",
+      "node": "draft_email",
+      "data": "{\"version\": 1, \"chars\": 187}"
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-03T13:36:05.112267+00:00",
+      "kind": "step_completed",
+      "node": "draft_email",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-03T13:36:05.203797+00:00",
+      "kind": "draft_critiqued",
+      "node": "critique_email_1",
+      "data": "{\"score\": 0.4, \"issues\": [\"missing refund amount\", \"missing currency\", \"missing decision statement\"], \"needs_revision\": true, \"version\": 1, \"evaluator\": \"rule\"}"
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-03T13:36:05.265392+00:00",
+      "kind": "step_completed",
+      "node": "critique_email_1",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-03T13:36:05.397686+00:00",
+      "kind": "draft_revised",
+      "node": "revise_email_1",
+      "data": "{\"version\": 2}"
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-03T13:36:05.468730+00:00",
+      "kind": "step_completed",
+      "node": "revise_email_1",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-03T13:36:05.570262+00:00",
+      "kind": "draft_critiqued",
+      "node": "critique_email_2",
+      "data": "{\"score\": 1.0, \"issues\": [], \"needs_revision\": false, \"version\": 2, \"evaluator\": \"rule\"}"
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-03T13:36:05.627193+00:00",
+      "kind": "step_completed",
+      "node": "critique_email_2",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-03T13:36:05.724112+00:00",
+      "kind": "approval_requested",
+      "node": "await_approval",
+      "data": "{\"amount\": \"6000\", \"currency\": \"INR\"}"
+    },
+    {
+      "seq": 26,
+      "at": "2026-12-03T13:36:05.814269+00:00",
+      "kind": "run_paused",
+      "node": "await_approval",
+      "data": "{\"kind\": \"refund_approval\", \"run_id\": \"074043a972384015afac3551e0b52cbe\", \"order_id\": \"MS-99001\", \"customer\": \"CH10 Harness Test\", \"amount\": \"6000\", \"currency\": \"INR\", \"reason\": \"damaged item on arrival\", \"policy\": {\"decision\": \"ask\", \"reason\": \"Manager approval required above INR 5000\", \"remaining\": \"20000\", \"amount\": \"6000\", \"evidence\": [\"policies/03_warranty.md#1\"]}, \"fraud\": {\"risk\": \"low\", \"score\": 0, \"reasons\": [\"no elevated signal\"]}, \"draft\": \"Dear CH10 Harness Test,\\n\\nThank you for contacting Meridian about order MS-99001. You told us: damaged item on arrival.\\n\\nWe are reviewing your request and will follow up.\\n\\nMeridian Support\\n\\nRefund amount: INR 6000.00 for order MS-99001. A manager has approved this refund.\", \"instructions\": \"Approve, reject, or approve with a lower amount, then resume.\"}"
+    },
+    {
+      "seq": 27,
+      "at": "2026-12-03T13:36:10.098598+00:00",
+      "kind": "approval_recorded",
+      "node": "await_approval",
+      "data": "{\"decision\": \"approve\", \"amount\": \"2500\", \"note\": \"manager reduced amount\"}"
+    },
+    {
+      "seq": 28,
+      "at": "2026-12-03T13:36:10.184459+00:00",
+      "kind": "run_resumed",
+      "node": null,
+      "data": "{\"from\": \"awaiting_approval\"}"
+    },
+    {
+      "seq": 29,
+      "at": "2026-12-03T13:36:10.268270+00:00",
+      "kind": "approval_found",
+      "node": "await_approval",
+      "data": "{\"run_id\": \"074043a972384015afac3551e0b52cbe\", \"node\": \"await_approval\", \"decision\": \"approve\", \"amount\": \"2500\", \"note\": \"manager reduced amount\", \"decided_at\": \"2026-12-03T13:36:10.070132+00:00\"}"
+    },
+    {
+      "seq": 30,
+      "at": "2026-12-03T13:36:10.319414+00:00",
+      "kind": "step_completed",
+      "node": "await_approval",
+      "data": "{\"attempt\": 2}"
+    },
+    {
+      "seq": 31,
+      "at": "2026-12-03T13:36:10.474584+00:00",
+      "kind": "effect_committed",
+      "node": "execute_refund",
+      "data": "{\"key\": \"refund\", \"result\": {\"operation\": \"refund\", \"order_id\": \"MS-99001\", \"amount\": \"2500\", \"currency\": \"INR\", \"simulated\": true, \"money_sent\": false}}"
+    },
+    {
+      "seq": 32,
+      "at": "2026-12-03T13:36:10.502822+00:00",
+      "kind": "refund_recorded",
+      "node": "execute_refund",
+      "data": "{\"request_id\": \"074043a972384015afac3551e0b52cbe:refund\", \"replayed\": false}"
+    },
+    {
+      "seq": 33,
+      "at": "2026-12-03T13:36:10.560196+00:00",
+      "kind": "step_completed",
+      "node": "execute_refund",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 34,
+      "at": "2026-12-03T13:36:10.756708+00:00",
+      "kind": "effect_committed",
+      "node": "notify_customer",
+      "data": "{\"key\": \"notify\", \"result\": {\"to\": \"CH10 Harness Test\", \"subject\": \"Meridian order MS-99001 update\", \"body\": \"Dear CH10 Harness Test,\\n\\nThank you for contacting Meridian about order MS-99001. You told us: damaged item on arrival.\\n\\nWe are reviewing your request and will follow up.\\n\\nMeridian Support\\n\\nRefund amount: INR 2500.00 for order MS-99001. A manager has approved this refund.\\n\\nRecorded refund: 2500 INR (simulated; no money moved).\\n\\nFinal outcome: refund recorded in the test ledger.\", \"sent\": false, \"outcome\": \"human\", \"order_id\": \"MS-99001\", \"refund\": {\"operation\": \"refund\", \"order_id\": \"MS-99001\", \"amount\": \"2500\", \"currency\": \"INR\", \"simulated\": true, \"money_sent\": false}, \"path\": \"C:\\\\Users\\\\Hi\\\\Desktop\\\\AI\\\\desk-ai\\\\.harness\\\\ch11\\\\demo_outbox\\\\074043a972384015afac3551e0b52cbe\\\\notification_83cf91bb81fe.json\"}}"
+    },
+    {
+      "seq": 35,
+      "at": "2026-12-03T13:36:10.794723+00:00",
+      "kind": "customer_notified",
+      "node": "notify_customer",
+      "data": "{\"path\": \"C:\\\\Users\\\\Hi\\\\Desktop\\\\AI\\\\desk-ai\\\\.harness\\\\ch11\\\\demo_outbox\\\\074043a972384015afac3551e0b52cbe\\\\notification_83cf91bb81fe.json\", \"replayed\": false, \"outcome\": \"human\"}"
+    },
+    {
+      "seq": 36,
+      "at": "2026-12-03T13:36:10.871479+00:00",
+      "kind": "step_completed",
+      "node": "notify_customer",
+      "data": "{\"attempt\": 1}"
+    },
+    {
+      "seq": 37,
+      "at": "2026-12-03T13:36:10.996573+00:00",
+      "kind": "run_completed",
+      "node": null,
+      "data": "{\"steps\": [\"classify_request\", \"fetch_order\", \"compute_amount\", \"policy_lookup\", \"policy_check\", \"fraud_check\", \"route\", \"draft_email\", \"critique_email_1\", \"revise_email_1\", \"critique_email_2\", \"await_approval\", \"execute_refund\", \"notify_customer\"], \"outcome\": \"human\"}"
+    }
+  ]
+}
